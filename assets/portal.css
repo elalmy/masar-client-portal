@@ -1,0 +1,1441 @@
+/* Bundled Arabic font: Cairo (SIL Open Font License, see assets/fonts/OFL.txt). */
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-arabic-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-arabic-600.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-arabic-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-latin-400.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-latin-600.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+	font-family: 'Masar Cairo';
+	src: url('fonts/cairo-latin-700.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+}
+
+/* Masar client portal styles. */
+:root {
+	--masar-bg: #f6f7f9;
+	--masar-surface: #ffffff;
+	--masar-text: #0f172a;
+	--masar-muted: #64748b;
+	--masar-border: #e2e8f0;
+	--masar-accent: #2563eb;
+	--masar-good: #16a34a;
+	--masar-bad: #dc2626;
+	--masar-warn: #d97706;
+	--masar-radius: 14px;
+	--masar-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] {
+	--masar-bg: #0b1220;
+	--masar-surface: #131c2e;
+	--masar-text: #e6ecf5;
+	--masar-muted: #94a3b8;
+	--masar-border: #24314a;
+	--masar-accent: #60a5fa;
+	--masar-good: #4ade80;
+	--masar-bad: #f87171;
+	--masar-warn: #fbbf24;
+	--masar-shadow: none;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body.masar-portal {
+	margin: 0;
+	background: var(--masar-bg);
+	color: var(--masar-text);
+	font-family: 'Masar Cairo', "Segoe UI", system-ui, -apple-system, "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.masar-portal h1,
+.masar-portal h2,
+.masar-portal h3 {
+	margin: 0 0 0.4em;
+	line-height: 1.3;
+	font-weight: 650;
+}
+
+.masar-portal h2 {
+	font-size: 1.05rem;
+}
+
+.masar-portal h3 {
+	font-size: 0.95rem;
+}
+
+.masar-portal a {
+	color: var(--masar-accent);
+}
+
+.masar-portal img {
+	max-width: 100%;
+	height: auto;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.masar-skip {
+	position: absolute;
+	inset-inline-start: -9999px;
+	top: 0;
+	background: var(--masar-surface);
+	padding: 0.5rem 1rem;
+	z-index: 99;
+}
+
+.masar-skip:focus {
+	inset-inline-start: 0;
+}
+
+.masar-header {
+	background: var(--masar-surface);
+	border-block-end: 1px solid var(--masar-border);
+	padding: 1rem 1.25rem;
+}
+
+.masar-header-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 1120px;
+	margin: 0 auto;
+}
+
+.masar-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.masar-logo {
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	border-radius: 10px;
+	background: var(--masar-bg);
+}
+
+.masar-client-name {
+	font-size: 1.25rem;
+	margin: 0;
+}
+
+.masar-updated {
+	margin: 0;
+	color: var(--masar-muted);
+	font-size: 0.8rem;
+}
+
+.masar-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.masar-project-name {
+	font-size: 0.85rem;
+	color: var(--masar-muted);
+}
+
+.masar-project-switch select {
+	max-width: 220px;
+	padding: 0.35rem 0.5rem;
+	border-radius: 8px;
+	border: 1px solid var(--masar-border);
+	background: var(--masar-surface);
+	color: var(--masar-text);
+	font: inherit;
+}
+
+.masar-health {
+	font-size: 0.78rem;
+	font-weight: 600;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+}
+
+.masar-health-green {
+	color: var(--masar-good);
+}
+
+.masar-health-yellow {
+	color: var(--masar-warn);
+}
+
+.masar-health-red {
+	color: var(--masar-bad);
+}
+
+.masar-health-reason {
+	max-width: 1120px;
+	margin: 0.5rem auto 0;
+	color: var(--masar-muted);
+	font-size: 0.85rem;
+}
+
+.masar-icon-button {
+	border: 1px solid var(--masar-border);
+	background: var(--masar-surface);
+	color: var(--masar-text);
+	border-radius: 10px;
+	width: 36px;
+	height: 36px;
+	cursor: pointer;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.masar-icon-button:hover {
+	border-color: var(--masar-accent);
+}
+
+.masar-main {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 1.25rem;
+	display: grid;
+	/* minmax(0, 1fr) keeps wide content such as the budget table from
+	   widening the whole page on a phone. */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.masar-card {
+	min-width: 0;
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	padding: 1rem 1.15rem;
+	box-shadow: var(--masar-shadow);
+}
+
+.masar-summary-list {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+	display: grid;
+	gap: 0.25rem;
+}
+
+.masar-two-col {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.masar-now {
+	border-inline-start: 4px solid var(--masar-accent);
+}
+
+.masar-now-title,
+.masar-next-title {
+	font-size: 1.05rem;
+	font-weight: 650;
+	margin: 0 0 0.35rem;
+}
+
+.masar-muted {
+	color: var(--masar-muted);
+	font-size: 0.85rem;
+	margin: 0.25rem 0;
+}
+
+.masar-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.masar-list > li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: baseline;
+	justify-content: space-between;
+	padding-block-end: 0.5rem;
+	border-block-end: 1px solid var(--masar-border);
+}
+
+.masar-list > li:last-child {
+	border-block-end: 0;
+	padding-block-end: 0;
+}
+
+.masar-list-title {
+	font-weight: 550;
+}
+
+.masar-badge {
+	font-size: 0.72rem;
+	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	background: var(--masar-bg);
+	color: var(--masar-muted);
+	border: 1px solid var(--masar-border);
+	white-space: nowrap;
+}
+
+.masar-badge.is-done {
+	color: var(--masar-good);
+	border-color: currentColor;
+}
+
+.masar-badge.is-progress {
+	color: var(--masar-accent);
+	border-color: currentColor;
+}
+
+.masar-badge.is-waiting {
+	color: var(--masar-warn);
+	border-color: currentColor;
+}
+
+.masar-badge.is-late {
+	color: var(--masar-bad);
+	border-color: currentColor;
+}
+
+.masar-progress {
+	height: 10px;
+	border-radius: 999px;
+	background: var(--masar-bg);
+	border: 1px solid var(--masar-border);
+	overflow: hidden;
+	margin: 0.5rem 0;
+}
+
+.masar-progress > span {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--masar-accent), var(--masar-good));
+}
+
+.masar-lanes {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.masar-lane {
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	padding: 0.85rem 1rem;
+}
+
+.masar-lane h3 {
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--masar-muted);
+}
+
+.masar-task.is-done .masar-list-title {
+	text-decoration: line-through;
+	color: var(--masar-text);
+}
+
+.masar-task-meta {
+	display: inline-flex;
+	gap: 0.4rem;
+	align-items: center;
+}
+
+.masar-date {
+	font-size: 0.75rem;
+	color: var(--masar-muted);
+}
+
+.masar-timeline-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.9rem;
+}
+
+.masar-update {
+	border-inline-start: 3px solid var(--masar-border);
+	padding-inline-start: 0.85rem;
+}
+
+.masar-update-experiment {
+	border-inline-start-color: var(--masar-warn);
+}
+
+.masar-update-decision {
+	border-inline-start-color: var(--masar-accent);
+}
+
+.masar-update-deliverable {
+	border-inline-start-color: var(--masar-good);
+}
+
+.masar-update-head {
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+	font-size: 0.75rem;
+	color: var(--masar-muted);
+}
+
+.masar-type {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-weight: 600;
+}
+
+.masar-update-body p {
+	margin: 0.35rem 0;
+}
+
+.masar-meta {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.2rem 0.75rem;
+	margin: 0.5rem 0;
+	font-size: 0.85rem;
+}
+
+.masar-meta dt {
+	font-weight: 600;
+	color: var(--masar-muted);
+}
+
+.masar-meta dd {
+	margin: 0;
+}
+
+.masar-attachments {
+	list-style: none;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.masar-attachments a {
+	font-size: 0.82rem;
+	border: 1px solid var(--masar-border);
+	border-radius: 8px;
+	padding: 0.2rem 0.55rem;
+	text-decoration: none;
+	display: inline-block;
+}
+
+.masar-kpi-grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	margin-block-start: 0.75rem;
+}
+
+.masar-kpi-latest {
+	font-size: 1.8rem;
+	font-weight: 700;
+	margin: 0;
+	line-height: 1.1;
+}
+
+.masar-kpi-change {
+	margin: 0.15rem 0 0.5rem;
+	font-weight: 650;
+}
+
+.masar-kpi-change.is-good {
+	color: var(--masar-good);
+}
+
+.masar-kpi-change.is-bad {
+	color: var(--masar-bad);
+}
+
+.masar-kpi-change.is-flat {
+	color: var(--masar-muted);
+}
+
+.masar-kpi-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.15rem 0.6rem;
+	margin: 0 0 0.5rem;
+	font-size: 0.8rem;
+}
+
+.masar-kpi-facts dt {
+	color: var(--masar-muted);
+}
+
+.masar-kpi-facts dd {
+	margin: 0;
+	font-weight: 550;
+}
+
+.masar-chart-wrap {
+	position: relative;
+	min-height: 220px;
+}
+
+.masar-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.85rem;
+}
+
+.masar-table th,
+.masar-table td {
+	text-align: start;
+	padding: 0.45rem 0.5rem;
+	border-block-end: 1px solid var(--masar-border);
+}
+
+.masar-table tfoot th {
+	border-block-end: 0;
+	border-block-start: 2px solid var(--masar-border);
+}
+
+.masar-nps-form {
+	display: grid;
+	gap: 0.6rem;
+	max-width: 640px;
+}
+
+.masar-nps-form fieldset {
+	border: 1px solid var(--masar-border);
+	border-radius: 10px;
+	padding: 0.6rem 0.75rem;
+	margin: 0;
+}
+
+.masar-nps-form legend {
+	font-size: 0.82rem;
+	color: var(--masar-muted);
+	padding-inline: 0.3rem;
+}
+
+.masar-scale {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+}
+
+.masar-scale label {
+	display: inline-flex;
+}
+
+.masar-scale input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.masar-scale span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border: 1px solid var(--masar-border);
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 0.85rem;
+}
+
+.masar-scale input:checked + span {
+	background: var(--masar-accent);
+	border-color: var(--masar-accent);
+	color: #fff;
+}
+
+.masar-scale input:focus-visible + span {
+	outline: 2px solid var(--masar-accent);
+	outline-offset: 2px;
+}
+
+.masar-nps-form textarea,
+.masar-gate input[type="password"] {
+	width: 100%;
+	padding: 0.5rem;
+	border: 1px solid var(--masar-border);
+	border-radius: 8px;
+	font: inherit;
+	background: var(--masar-surface);
+	color: var(--masar-text);
+}
+
+.masar-checkbox {
+	display: flex;
+	gap: 0.45rem;
+	align-items: center;
+	font-size: 0.85rem;
+}
+
+.masar-button {
+	justify-self: start;
+	background: var(--masar-accent);
+	color: #fff;
+	border: 0;
+	border-radius: 10px;
+	padding: 0.55rem 1.1rem;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.masar-button[disabled],
+.masar-button[aria-disabled="true"] {
+	background: var(--masar-bg);
+	border-color: var(--masar-border);
+	color: var(--masar-muted);
+	cursor: not-allowed;
+}
+
+.masar-footer {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 0.5rem 1.25rem 2rem;
+	color: var(--masar-muted);
+	font-size: 0.78rem;
+	text-align: center;
+}
+
+.masar-empty {
+	font-style: italic;
+}
+
+.masar-gate {
+	display: grid;
+	place-items: center;
+	min-height: 100vh;
+	padding: 1.5rem;
+}
+
+.masar-gate-box {
+	width: 100%;
+	max-width: 380px;
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	padding: 1.5rem;
+	box-shadow: var(--masar-shadow);
+	display: grid;
+	gap: 0.6rem;
+}
+
+.masar-gate-box form {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.masar-error {
+	color: var(--masar-bad);
+	font-size: 0.85rem;
+	margin: 0;
+}
+
+.masar-thanks {
+	color: var(--masar-good);
+	font-weight: 600;
+}
+
+@media print {
+	:root {
+		--masar-bg: #ffffff;
+		--masar-surface: #ffffff;
+		--masar-text: #000000;
+		--masar-muted: #333333;
+		--masar-border: #cccccc;
+		--masar-shadow: none;
+	}
+
+	.masar-icon-button,
+	.masar-nps,
+	.masar-skip,
+	.masar-project-switch,
+	.masar-footer {
+		display: none !important;
+	}
+
+	body.masar-portal {
+		font-size: 11pt;
+	}
+
+	.masar-main {
+		display: block;
+		padding: 0;
+	}
+
+	.masar-card,
+	.masar-lane {
+		break-inside: avoid;
+		page-break-inside: avoid;
+		border: 1px solid #cccccc;
+		margin-block-end: 0.6rem;
+		box-shadow: none;
+	}
+
+	.masar-lanes,
+	.masar-kpi-grid,
+	.masar-two-col {
+		display: block;
+	}
+
+	a {
+		color: #000000;
+		text-decoration: none;
+	}
+
+	.masar-chart-wrap canvas {
+		max-width: 100%;
+	}
+}
+
+.masar-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* Brand tokens. The portal head overrides these per client; the values here
+ * keep the base theme usable if the inline block is ever missing. */
+:root {
+	--masar-brand: #2563eb;
+	--masar-on-brand: #ffffff;
+	--masar-brand-soft: #e8efff;
+	--masar-accent-soft: #e8efff;
+}
+
+.masar-monogram {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 10px;
+	background: var(--masar-brand);
+	color: var(--masar-on-brand);
+	font-weight: 700;
+	font-size: 1.05rem;
+	letter-spacing: 0.02em;
+	flex: 0 0 auto;
+}
+
+.masar-theme-bold .masar-monogram {
+	border-radius: 0;
+	background: var(--masar-on-brand);
+	color: var(--masar-brand);
+}
+
+.masar-theme-editorial .masar-monogram {
+	border-radius: 0;
+	background: transparent;
+	color: var(--masar-text);
+	border: 1px solid var(--masar-border);
+	font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Naskh Arabic", serif;
+}
+
+/* ------------------------------------------------ Section headings, icons ---
+ * One type scale for every section heading, with a small inline icon that
+ * inherits the accent colour. Icons are SVG markup, never an icon font.
+ */
+.masar-section-title {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin: 0 0 0.85rem;
+	font-size: 1.18rem;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	color: var(--masar-text);
+}
+
+.masar-section-title .masar-icon {
+	flex: 0 0 auto;
+	color: var(--masar-accent);
+}
+
+.masar-icon {
+	display: inline-block;
+	vertical-align: -0.15em;
+}
+
+.masar-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 0.3rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--masar-muted);
+}
+
+/* --------------------------------------------------------------- Hero card ---
+ * The primary KPI as a chart: value, delta and target in one card.
+ */
+.masar-hero-card {
+	display: grid;
+	gap: 0.85rem;
+	padding: 1.3rem 1.35rem 1.15rem;
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+}
+
+.masar-hero-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+}
+
+.masar-hero-title h2 {
+	margin: 0;
+	font-size: 1.45rem;
+	letter-spacing: -0.015em;
+	color: var(--masar-text);
+}
+
+.masar-hero-figures {
+	text-align: end;
+}
+
+.masar-hero-value {
+	margin: 0;
+	font-size: clamp(1.9rem, 5vw, 2.6rem);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--masar-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.masar-hero-delta {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.4rem;
+	margin: 0.4rem 0 0;
+	font-weight: 600;
+}
+
+.masar-hero-delta span {
+	font-size: 0.8rem;
+	font-weight: 400;
+	color: var(--masar-muted);
+}
+
+.masar-hero-canvas {
+	color: var(--masar-accent);
+}
+
+.masar-hero-chart {
+	display: block;
+	width: 100%;
+	height: clamp(180px, 26vw, 260px);
+}
+
+.masar-hero-line {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.masar-hero-grid {
+	stroke: var(--masar-border);
+	stroke-width: 1;
+}
+
+.masar-hero-target {
+	stroke: var(--masar-muted);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+
+.masar-hero-now {
+	stroke: var(--masar-accent);
+	stroke-width: 2;
+	stroke-dasharray: 3 3;
+}
+
+.masar-hero-axis {
+	display: flex;
+	direction: ltr;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 0.35rem;
+	font-size: 0.76rem;
+	color: var(--masar-muted);
+}
+
+.masar-hero-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 0.65rem 1rem;
+	margin: 0.2rem 0 0;
+	padding: 0.85rem 0 0;
+	list-style: none;
+	border-block-start: 1px solid var(--masar-border);
+}
+
+.masar-hero-facts span {
+	display: block;
+	font-size: 0.76rem;
+	color: var(--masar-muted);
+}
+
+.masar-hero-facts strong {
+	font-size: 1.02rem;
+	font-weight: 650;
+	color: var(--masar-text);
+}
+
+/* -------------------------------------------------------------- Sparklines --- */
+.masar-spark {
+	display: block;
+	width: 100%;
+	height: 46px;
+	margin: 0.55rem 0 0.15rem;
+	color: var(--masar-accent);
+	overflow: visible;
+}
+
+.masar-spark-area {
+	fill: currentColor;
+	opacity: 0.14;
+}
+
+.masar-spark-line {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.masar-spark-dot {
+	fill: currentColor;
+}
+
+/* ------------------------------------------------------- Ring and doughnut --- */
+.masar-phase-figures {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem 2rem;
+	margin-top: 0.9rem;
+}
+
+.masar-figure {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.masar-figure-label {
+	margin: 0;
+	max-width: 12ch;
+	font-size: 0.86rem;
+	color: var(--masar-muted);
+}
+
+.masar-ring-track {
+	stroke: var(--masar-border);
+}
+
+.masar-ring-arc {
+	stroke: var(--masar-accent);
+}
+
+.masar-ring-value {
+	fill: var(--masar-text);
+	font-size: 1.55rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.masar-donut-done {
+	stroke: var(--masar-good);
+}
+
+.masar-donut-progress {
+	stroke: var(--masar-accent);
+}
+
+.masar-donut-waiting {
+	stroke: var(--masar-warn);
+}
+
+.masar-donut-planned {
+	stroke: var(--masar-muted);
+}
+
+.masar-donut-total {
+	fill: var(--masar-text);
+	font-size: 1.3rem;
+	font-weight: 700;
+}
+
+.masar-donut-legend {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.86rem;
+	color: var(--masar-text);
+}
+
+.masar-donut-legend li {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.masar-donut-legend strong {
+	margin-inline-start: auto;
+	font-variant-numeric: tabular-nums;
+}
+
+.masar-donut-key {
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 2px;
+	background: var(--masar-muted);
+}
+
+.masar-donut-key.is-done {
+	background: var(--masar-good);
+}
+
+.masar-donut-key.is-progress {
+	background: var(--masar-accent);
+}
+
+.masar-donut-key.is-waiting {
+	background: var(--masar-warn);
+}
+
+/* ------------------------------------------------------------- Budget bars --- */
+.masar-budget-grid {
+	display: grid;
+	gap: 1.25rem;
+	align-items: start;
+}
+
+@media (min-width: 900px) {
+	.masar-budget-grid {
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	}
+}
+
+.masar-budget-bars h3 {
+	margin: 0 0 0.75rem;
+	font-size: 0.95rem;
+	color: var(--masar-text);
+}
+
+.masar-bars {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.masar-bar-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"label value"
+		"track track";
+	gap: 0.25rem 0.6rem;
+	font-size: 0.86rem;
+}
+
+.masar-bar-label {
+	grid-area: label;
+	color: var(--masar-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.masar-bar-value {
+	grid-area: value;
+	color: var(--masar-text);
+	font-variant-numeric: tabular-nums;
+}
+
+.masar-bar-track {
+	grid-area: track;
+	display: block;
+	height: 10px;
+	border-radius: 999px;
+	background: var(--masar-bg);
+	border: 1px solid var(--masar-border);
+	overflow: hidden;
+}
+
+.masar-bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--masar-accent);
+}
+
+.masar-budget-remaining {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+	margin: 0.9rem 0 0;
+	padding-top: 0.7rem;
+	border-block-start: 1px solid var(--masar-border);
+	font-size: 0.9rem;
+	color: var(--masar-muted);
+}
+
+.masar-budget-remaining strong {
+	font-size: 1.1rem;
+	color: var(--masar-text);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+	.masar-hero-card {
+		padding: 1.1rem 1rem 1rem;
+	}
+
+	.masar-hero-chart {
+		height: 220px;
+	}
+
+	.masar-hero-figures {
+		text-align: start;
+	}
+
+	.masar-phase-figures {
+		gap: 1.1rem;
+	}
+
+	.masar-figure {
+		width: 100%;
+	}
+}
+
+/* ---------------------------------------------------- Client responses ---
+ * Two plain form buttons per waiting item: they post without JavaScript.
+ */
+.masar-waiting-list {
+	gap: 0.9rem;
+}
+
+.masar-waiting-item {
+	display: grid;
+	gap: 0.6rem;
+}
+
+.masar-waiting-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+
+.masar-response {
+	display: grid;
+	gap: 0.45rem;
+	padding: 0.75rem 0.85rem;
+	background: var(--masar-bg);
+	border: 1px solid var(--masar-border);
+	border-radius: 10px;
+}
+
+.masar-response-label {
+	font-size: 0.78rem;
+	color: var(--masar-muted);
+}
+
+.masar-response textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 0.9rem;
+	padding: 0.5rem 0.6rem;
+	border: 1px solid var(--masar-border);
+	border-radius: 8px;
+	background: var(--masar-surface);
+	color: var(--masar-text);
+}
+
+.masar-response-actions {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.masar-button-quiet {
+	background: transparent;
+	color: var(--masar-text);
+	border: 1px solid var(--masar-border);
+}
+
+.masar-notice {
+	margin: 0 0 0.85rem;
+	padding: 0.6rem 0.8rem;
+	border-radius: 8px;
+	font-size: 0.9rem;
+	border: 1px solid var(--masar-border);
+	color: var(--masar-text);
+}
+
+.masar-notice.is-good {
+	border-color: var(--masar-good);
+	background: color-mix(in srgb, var(--masar-good) 10%, transparent);
+}
+
+.masar-notice.is-warn {
+	border-color: var(--masar-warn);
+	background: color-mix(in srgb, var(--masar-warn) 12%, transparent);
+}
+
+/* Monthly wins and the before/after page. */
+.masar-wins {
+	background: var(--masar-surface, #fff);
+	border: 1px solid var(--masar-border, #e2e8f0);
+	border-radius: 14px;
+	padding: 1.1rem 1.2rem;
+}
+
+.masar-wins-period {
+	margin: 0 0 0.6rem;
+	font-weight: 700;
+	color: var(--masar-text, #0f172a);
+}
+
+.masar-wins-numbers {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin-bottom: 1rem;
+}
+
+.masar-wins-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.7rem 0.8rem;
+	background: rgba(148, 163, 184, 0.16);
+	border-radius: 10px;
+}
+
+.masar-wins-value {
+	font-size: 1.7rem;
+	font-weight: 800;
+	line-height: 1.1;
+	color: var(--masar-primary, #7c3aed);
+}
+
+.masar-wins-label {
+	font-size: 0.82rem;
+	color: var(--masar-muted, #475569);
+}
+
+.masar-wins-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.masar-wins-caption {
+	text-align: start;
+	font-size: 0.85rem;
+	color: var(--masar-muted, #475569);
+	padding-bottom: 0.35rem;
+}
+
+.masar-wins-table th,
+.masar-wins-table td {
+	text-align: start;
+	padding: 0.5rem 0.35rem;
+	border-bottom: 1px solid var(--masar-border, #e2e8f0);
+	font-size: 0.9rem;
+}
+
+.masar-wins-abs {
+	display: block;
+	font-weight: 700;
+}
+
+.masar-wins-arrow {
+	color: var(--masar-muted, #475569);
+	width: 1.2rem;
+}
+
+.masar-wins-change {
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.masar-wins-change.is-up {
+	color: var(--masar-success, #047857);
+}
+
+.masar-wins-change.is-down {
+	color: var(--masar-danger, #b91c1c);
+}
+
+.masar-wins-note {
+	margin: 0.7rem 0 0;
+}
+
+.masar-share-main {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 2rem 1.1rem 3rem;
+}
+
+.masar-share-head {
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+	margin-bottom: 1.4rem;
+}
+
+.masar-share-head h1 {
+	margin: 0;
+	font-size: 1.3rem;
+}
+
+.masar-share-head p {
+	margin: 0.1rem 0 0;
+	color: var(--masar-muted, #475569);
+}
+
+.masar-share-foot {
+	margin-top: 1.2rem;
+}
+
+@media (max-width: 560px) {
+	.masar-wins-numbers {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Client uploads. */
+.masar-file-list {
+	list-style: none;
+	margin: 0.35rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.9rem;
+	font-size: 0.85rem;
+}
+
+.masar-file-list a {
+	color: var(--masar-accent, #0f766e);
+	font-weight: 600;
+}
+
+.masar-upload {
+	margin-top: 0.6rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.masar-upload input[type="file"] {
+	font-size: 0.8rem;
+	max-width: 100%;
+}
+
+.masar-platform-logo img,
+.masar-share-credit img {
+	height: 22px;
+	width: auto;
+	display: inline-block;
+	vertical-align: middle;
+	margin-inline-end: 6px;
+}
+
+.masar-share-credit {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 0.4rem;
+}

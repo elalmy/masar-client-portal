@@ -1,0 +1,608 @@
+/* Masar portal themes.
+ *
+ * Each theme is a body class that changes layout and typography, not only
+ * colours. Everything is driven by the custom properties printed in the portal
+ * head, so a client's brand colours flow through every theme.
+ */
+
+/* ---------------------------------------------------------------- Cards ---
+ * The base stylesheet is the Cards theme. Only the shared pieces that the
+ * other themes reuse live here.
+ */
+.masar-theme-cards .masar-lane {
+	border-radius: var(--masar-radius);
+}
+
+/* ------------------------------------------------------------- Midnight ---
+ * Dark dashboard: sticky glass header, tighter type, two-column KPI wall,
+ * lanes stacked with a coloured top edge.
+ */
+.masar-theme-midnight {
+	color-scheme: dark;
+}
+
+.masar-theme-midnight .masar-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: color-mix(in srgb, var(--masar-bg) 82%, transparent);
+	border-block-end: 1px solid var(--masar-border);
+	backdrop-filter: saturate(140%) blur(10px);
+	padding-block: 0.85rem;
+}
+
+.masar-theme-midnight .masar-client-name {
+	font-size: 1.05rem;
+	letter-spacing: 0.01em;
+}
+
+.masar-theme-midnight .masar-updated {
+	font-size: 0.78rem;
+	letter-spacing: 0.02em;
+}
+
+.masar-theme-midnight .masar-health-reason {
+	color: var(--masar-muted);
+	font-size: 0.85rem;
+}
+
+.masar-theme-midnight .masar-card {
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.masar-theme-midnight .masar-card > h2:not(.masar-section-title),
+.masar-theme-midnight .masar-kpis > h2:not(.masar-section-title),
+.masar-theme-midnight .masar-lanes > h2:not(.masar-section-title) {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: var(--masar-muted);
+	font-weight: 600;
+}
+
+.masar-theme-midnight .masar-kpi-grid {
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 0.85rem;
+}
+
+.masar-theme-midnight .masar-kpi {
+	background: linear-gradient(180deg, var(--masar-brand-soft), var(--masar-surface) 55%);
+	border-color: var(--masar-border);
+}
+
+.masar-theme-midnight .masar-kpi h3 {
+	color: var(--masar-text);
+}
+
+.masar-theme-midnight .masar-kpi-latest {
+	font-size: 2rem;
+	letter-spacing: -0.01em;
+}
+
+.masar-theme-midnight .masar-lanes {
+	gap: 0.85rem;
+}
+
+.masar-theme-midnight .masar-lane {
+	background: var(--masar-surface);
+	border: 1px solid var(--masar-border);
+	border-block-start: 3px solid var(--masar-accent);
+	padding-block-start: 0.85rem;
+}
+
+.masar-theme-midnight .masar-lane:nth-child(2) {
+	border-block-start-color: var(--masar-brand);
+}
+
+.masar-theme-midnight .masar-lane:nth-child(3) {
+	border-block-start-color: var(--masar-border);
+}
+
+.masar-theme-midnight .masar-task {
+	background: var(--masar-brand-soft);
+	border-color: transparent;
+}
+
+.masar-theme-midnight .masar-task.is-done {
+	background: transparent;
+	border: 1px dashed var(--masar-border);
+}
+
+.masar-theme-midnight .masar-timeline-list li {
+	border-inline-start: 2px solid var(--masar-border);
+	padding-inline-start: 0.9rem;
+}
+
+.masar-theme-midnight .masar-table th,
+.masar-theme-midnight .masar-table td {
+	border-color: var(--masar-border);
+}
+
+.masar-theme-midnight .masar-button,
+.masar-theme-midnight .masar-nps-form button {
+	background: var(--masar-brand);
+	border-color: var(--masar-brand);
+	color: var(--masar-on-brand);
+}
+
+.masar-theme-midnight .masar-chart-wrap canvas {
+	filter: saturate(115%);
+}
+
+/* ------------------------------------------------------------ Editorial ---
+ * Printed-report feel: narrow measure, serif headlines, hairline rules,
+ * no card boxes, KPI facts as a definition list.
+ */
+.masar-theme-editorial {
+	--masar-editorial-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Naskh Arabic", "Times New Roman", serif;
+}
+
+.masar-theme-editorial .masar-header {
+	background: transparent;
+	border-block-end: 2px solid var(--masar-text);
+	padding-block: 1.6rem 0.9rem;
+}
+
+.masar-theme-editorial .masar-header-inner {
+	max-width: 820px;
+}
+
+.masar-theme-editorial .masar-client-name {
+	font-family: var(--masar-editorial-serif);
+	font-size: 2.1rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.masar-theme-editorial .masar-updated,
+.masar-theme-editorial .masar-health-reason {
+	font-style: italic;
+	color: var(--masar-muted);
+}
+
+.masar-theme-editorial .masar-main {
+	max-width: 820px;
+	gap: 2rem;
+	padding-block: 2rem;
+}
+
+.masar-theme-editorial .masar-card {
+	background: transparent;
+	border: 0;
+	border-block-start: 1px solid var(--masar-border);
+	border-radius: 0;
+	box-shadow: none;
+	padding: 1.2rem 0 0;
+}
+
+.masar-theme-editorial .masar-card > h2:not(.masar-section-title),
+.masar-theme-editorial .masar-kpis > h2:not(.masar-section-title),
+.masar-theme-editorial .masar-lanes > h2:not(.masar-section-title) {
+	font-family: var(--masar-editorial-serif);
+	font-size: 1.35rem;
+	font-weight: 600;
+	border-block-end: 1px solid var(--masar-border);
+	padding-block-end: 0.35rem;
+	margin-block-end: 0.9rem;
+}
+
+.masar-theme-editorial .masar-two-col {
+	grid-template-columns: 1fr;
+	gap: 2rem;
+}
+
+.masar-theme-editorial .masar-lanes {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 1.4rem;
+}
+
+.masar-theme-editorial .masar-lane {
+	background: transparent;
+	border: 0;
+	border-inline-start: 1px solid var(--masar-border);
+	border-radius: 0;
+	padding-inline-start: 1rem;
+}
+
+.masar-theme-editorial .masar-lane h3 {
+	font-family: var(--masar-editorial-serif);
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.72rem;
+	color: var(--masar-muted);
+}
+
+.masar-theme-editorial .masar-task {
+	background: transparent;
+	border: 0;
+	border-block-end: 1px dotted var(--masar-border);
+	border-radius: 0;
+	padding-inline: 0;
+}
+
+.masar-theme-editorial .masar-kpi-grid {
+	grid-template-columns: 1fr;
+	gap: 0;
+}
+
+.masar-theme-editorial .masar-kpi {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: baseline;
+	column-gap: 1.5rem;
+	background: transparent;
+	border: 0;
+	border-block-end: 1px solid var(--masar-border);
+	border-radius: 0;
+	padding: 1rem 0;
+}
+
+.masar-theme-editorial .masar-kpi h3 {
+	font-family: var(--masar-editorial-serif);
+	font-size: 1.1rem;
+	margin: 0;
+}
+
+.masar-theme-editorial .masar-kpi-latest {
+	font-family: var(--masar-editorial-serif);
+	font-size: 2.2rem;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.masar-theme-editorial .masar-kpi-change,
+.masar-theme-editorial .masar-kpi-facts {
+	grid-column: 1 / -1;
+}
+
+.masar-theme-editorial .masar-chart-wrap {
+	margin-block-start: 1rem;
+}
+
+.masar-theme-editorial .masar-summary-list {
+	font-size: 1.05rem;
+	border-block-end: 1px solid var(--masar-border);
+	padding-block-end: 0.6rem;
+}
+
+.masar-theme-editorial .masar-table th,
+.masar-theme-editorial .masar-table td {
+	border-block-end: 1px solid var(--masar-border);
+	border-block-start: 0;
+}
+
+.masar-theme-editorial .masar-footer {
+	border-block-start: 1px solid var(--masar-border);
+	font-style: italic;
+}
+
+/* ---------------------------------------------------------------- Bold ---
+ * Colour-block layout: full-bleed brand header, hard 2px borders, filled
+ * section bars, oversized figures, square corners.
+ */
+.masar-theme-bold .masar-header {
+	background: var(--masar-brand);
+	color: var(--masar-on-brand);
+	border: 0;
+	padding-block: 2.2rem 1.6rem;
+}
+
+.masar-theme-bold .masar-header a,
+.masar-theme-bold .masar-header .masar-updated,
+.masar-theme-bold .masar-header .masar-health-reason {
+	color: var(--masar-on-brand);
+}
+
+.masar-theme-bold .masar-header-inner {
+	align-items: flex-end;
+}
+
+.masar-theme-bold .masar-client-name {
+	font-size: clamp(1.8rem, 4vw, 2.9rem);
+	font-weight: 800;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+.masar-theme-bold .masar-header .masar-icon-button {
+	border-color: color-mix(in srgb, var(--masar-on-brand) 45%, transparent);
+	color: var(--masar-on-brand);
+	background: transparent;
+}
+
+.masar-theme-bold .masar-header .masar-health {
+	background: var(--masar-on-brand);
+	color: var(--masar-brand);
+}
+
+.masar-theme-bold .masar-main {
+	gap: 1.4rem;
+	padding-block-start: 1.6rem;
+}
+
+.masar-theme-bold .masar-card {
+	border: 2px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	box-shadow: 6px 6px 0 var(--masar-brand-soft);
+}
+
+.masar-theme-bold .masar-card > h2:not(.masar-section-title),
+.masar-theme-bold .masar-kpis > h2:not(.masar-section-title),
+.masar-theme-bold .masar-lanes > h2:not(.masar-section-title) {
+	display: inline-block;
+	background: var(--masar-brand);
+	color: var(--masar-on-brand);
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	padding: 0.3rem 0.7rem;
+	margin-block-end: 1rem;
+}
+
+.masar-theme-bold .masar-summary-list {
+	font-weight: 600;
+	font-size: 1.02rem;
+}
+
+.masar-theme-bold .masar-kpi-latest {
+	font-size: 2.6rem;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.masar-theme-bold .masar-lanes {
+	gap: 1rem;
+}
+
+.masar-theme-bold .masar-lane {
+	border: 2px solid var(--masar-border);
+	border-radius: var(--masar-radius);
+	padding: 0;
+	overflow: hidden;
+}
+
+.masar-theme-bold .masar-lane h3 {
+	background: var(--masar-accent);
+	color: #ffffff;
+	margin: 0;
+	padding: 0.45rem 0.75rem;
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.masar-theme-bold .masar-lane .masar-list {
+	padding: 0.7rem;
+}
+
+.masar-theme-bold .masar-task {
+	border: 1px solid var(--masar-border);
+	border-radius: 0;
+}
+
+.masar-theme-bold .masar-timeline-list li {
+	border-inline-start: 6px solid var(--masar-accent);
+	padding-inline-start: 0.9rem;
+}
+
+.masar-theme-bold .masar-button,
+.masar-theme-bold .masar-nps-form button {
+	background: var(--masar-brand);
+	border: 2px solid var(--masar-border);
+	border-radius: 0;
+	color: var(--masar-on-brand);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.masar-theme-bold .masar-footer {
+	border-block-start: 2px solid var(--masar-border);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------- Graphics per theme ---
+ * The same markup, tuned to each layout: a glowing hero on Midnight, a
+ * hairline print-style figure on Editorial, oversized type on Bold blocks.
+ */
+.masar-theme-midnight .masar-hero-card {
+	background: linear-gradient(160deg, var(--masar-brand-soft), var(--masar-surface) 60%);
+	box-shadow: 0 18px 40px -28px var(--masar-accent);
+}
+
+.masar-theme-midnight .masar-hero-chart {
+	color: var(--masar-accent);
+	filter: drop-shadow(0 0 12px color-mix(in srgb, var(--masar-accent) 45%, transparent));
+}
+
+.masar-theme-midnight .masar-bar-track {
+	background: color-mix(in srgb, var(--masar-bg) 70%, transparent);
+}
+
+.masar-theme-editorial .masar-hero-card {
+	background: transparent;
+	border: 0;
+	border-block-start: 2px solid var(--masar-text);
+	border-radius: 0;
+	padding-inline: 0;
+}
+
+.masar-theme-editorial .masar-hero-title h2 {
+	font-family: var(--masar-editorial-serif);
+	font-weight: 600;
+	font-size: 1.7rem;
+}
+
+.masar-theme-editorial .masar-hero-value {
+	font-family: var(--masar-editorial-serif);
+	font-weight: 600;
+}
+
+.masar-theme-editorial .masar-hero-facts {
+	border-block-start-style: dotted;
+}
+
+.masar-theme-editorial .masar-bar-track {
+	border-radius: 0;
+	height: 8px;
+}
+
+.masar-theme-editorial .masar-bar-fill {
+	border-radius: 0;
+}
+
+.masar-theme-bold .masar-hero-card {
+	border-width: 2px;
+	border-radius: 0;
+}
+
+.masar-theme-bold .masar-hero-value {
+	font-size: clamp(2.3rem, 7vw, 3.4rem);
+	letter-spacing: -0.03em;
+}
+
+.masar-theme-bold .masar-hero-title h2,
+.masar-theme-bold .masar-section-title span {
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	font-weight: 800;
+}
+
+.masar-theme-bold .masar-bar-track,
+.masar-theme-bold .masar-bar-fill {
+	border-radius: 0;
+}
+
+.masar-theme-bold .masar-bar-track {
+	height: 14px;
+	border-width: 2px;
+}
+
+.masar-theme-bold .masar-donut-key {
+	border-radius: 0;
+}
+
+/* ----------------------------------------------------------------- Print ---
+ * Everything prints on white with dark text, whatever the on-screen theme.
+ */
+@media print {
+	.masar-theme-midnight,
+	.masar-theme-bold {
+		--masar-bg: #ffffff;
+		--masar-surface: #ffffff;
+		--masar-text: #111111;
+		--masar-muted: #444444;
+		--masar-border: #cccccc;
+		--masar-brand-soft: #f2f2f2;
+		--masar-on-brand: #111111;
+	}
+
+	.masar-theme-midnight .masar-header,
+	.masar-theme-bold .masar-header {
+		position: static;
+		background: none;
+		color: #111111;
+		border-block-end: 2px solid #111111;
+	}
+
+	.masar-theme-bold .masar-header .masar-client-name,
+	.masar-theme-bold .masar-header a,
+	.masar-theme-bold .masar-header .masar-updated {
+		color: #111111;
+	}
+
+	.masar-theme-bold .masar-card {
+		box-shadow: none;
+	}
+
+	.masar-theme-bold .masar-card > h2:not(.masar-section-title),
+	.masar-theme-bold .masar-lanes > h2:not(.masar-section-title),
+	.masar-theme-bold .masar-kpis > h2:not(.masar-section-title) {
+		background: none;
+		color: #111111;
+		padding: 0;
+	}
+
+	.masar-logo,
+	.masar-monogram {
+		display: block !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+}
+
+@media print {
+	.masar-hero-chart,
+	.masar-spark,
+	.masar-ring,
+	.masar-donut,
+	.masar-bar-track,
+	.masar-bar-fill {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.masar-hero-line,
+	.masar-hero-now,
+	.masar-spark-line,
+	.masar-ring-arc {
+		stroke: #111111;
+		fill: none;
+	}
+
+	.masar-spark-dot {
+		fill: #111111;
+		stroke: none;
+	}
+
+	.masar-hero-area,
+	.masar-spark-area {
+		fill: #d9d9d9;
+		opacity: 1;
+	}
+
+	.masar-hero-grid {
+		stroke: #dddddd;
+	}
+
+	.masar-hero-target {
+		stroke: #111111;
+	}
+
+	.masar-ring-track {
+		stroke: #dddddd;
+	}
+
+	.masar-donut-done {
+		stroke: #111111;
+	}
+
+	.masar-donut-progress {
+		stroke: #555555;
+	}
+
+	.masar-donut-waiting {
+		stroke: #888888;
+	}
+
+	.masar-donut-planned {
+		stroke: #cccccc;
+	}
+
+	.masar-bar-fill {
+		background: #111111;
+	}
+
+	.masar-bar-track {
+		background: #eeeeee;
+	}
+
+	.masar-hero-delta.is-good,
+	.masar-hero-delta.is-bad {
+		color: #111111;
+	}
+}

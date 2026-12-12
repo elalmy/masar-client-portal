@@ -1,0 +1,4133 @@
+# Masar - Client Portal - Client Portal
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Masar - Client Portal 1.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masar-client-portal\n"
+"POT-Creation-Date: 2026-12-09T14:05:00+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Masar build\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: includes/class-helpers.php:344
+msgid "%1$s %2$s %3$s"
+msgstr ""
+
+#: includes/portal/class-data.php:207
+msgid "%1$s %2$s vs baseline"
+msgstr ""
+
+#: includes/telegram/class-commands.php:512
+msgid "%1$s budget. Planned %2$s, spent %3$s. Send the new spent amount."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:131
+msgid "%1$s days late · %2$s"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:150
+msgid "%1$s days · %2$s"
+msgstr ""
+
+#: templates/portal/sections.php:204, templates/portal/report.php:89
+msgid "%1$s of %2$s tasks done"
+msgstr ""
+
+#: includes/portal/class-data.php:201
+msgid "%1$s of %2$s tasks done this phase"
+msgstr ""
+
+#: includes/portal/class-graphics.php:337
+msgid "%1$s spent of %2$s, %3$s percent"
+msgstr ""
+
+#: templates/portal/sections.php:165
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:62
+msgid "%1$s%% of %2$s"
+msgstr ""
+
+#: includes/class-weekly-report.php:217
+msgid "%1$s: %2$s (%3$s → %4$s)"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:464
+msgid "%s client has not opened the portal for a while."
+msgstr ""
+
+#: includes/class-helpers.php:86
+msgid "%s day ago"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:271
+msgid "%s days late"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:286
+msgid "%s days waiting"
+msgstr ""
+
+#: includes/portal/class-data.php:214
+msgid "%s item waiting on you"
+msgstr ""
+
+#: templates/portal/sections.php:362
+msgid "%s over time"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:99
+msgid "%s portal link"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:73
+msgid "%s task overdue"
+msgstr ""
+
+#: templates/portal/sections.php:413
+msgid "%s trend"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:83
+msgid "%s waiting on client"
+msgstr ""
+
+#: templates/portal/report.php:74
+msgid "(%1$s to %2$s)"
+msgstr ""
+
+#: includes/admin/class-forms.php:384
+msgid "(copy)"
+msgstr ""
+
+#: includes/models/class-snapshots.php:75
+msgid "A client and a month are required."
+msgstr ""
+
+#: includes/rest/class-controller.php:185
+msgid "A client_id is required."
+msgstr ""
+
+#: includes/class-demo.php:155
+msgid "A demo client already exists. Delete it first if you want a fresh one."
+msgstr ""
+
+#: includes/models/class-templates.php:46
+msgid "A four week SEO sprint: technical audit, on-page work, then content and authority."
+msgstr ""
+
+#: includes/rest/class-controller.php:450
+msgid "A label is required."
+msgstr ""
+
+#: includes/admin/class-client-reports.php:32
+msgid "A locked snapshot keeps the numbers exactly as they were. Later edits never change it."
+msgstr ""
+
+#: includes/models/class-templates.php:241
+msgid "A one week audit of structure, tracking, creative and audiences."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:214
+msgid "A phase was completed"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:95
+msgid "A public page with anonymized results. Only what you select here is published."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:126
+msgid "A read-only page with the monthly wins. Anyone with the link can open it, search engines are told to ignore it, and you can revoke it at any time."
+msgstr ""
+
+#: includes/telegram/class-api.php:171
+msgid "A temporary file could not be created."
+msgstr ""
+
+#: includes/rest/class-controller.php:263
+msgid "A title is required."
+msgstr ""
+
+#: includes/admin/class-menu.php:60, includes/admin/class-menu.php:60
+msgid "API Keys"
+msgstr ""
+
+#: includes/admin/class-forms.php:1119
+msgid "API key"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:34
+msgid "API keys"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:139
+msgid "Absolute path for client files, outside the site root. Leave empty to use a folder beside the WordPress root. A path inside the site root can be downloaded by anyone who learns it."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:128
+msgid "Absolute values"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:385
+msgid "Accent colour"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:123
+msgid "Accent colour for clients that have none of their own. Leave empty to use each theme accent. Contrast is checked per theme in the client appearance panel."
+msgstr ""
+
+#: includes/class-portal-themes.php:359
+msgid "Accent on cards"
+msgstr ""
+
+#: includes/class-portal-themes.php:353
+msgid "Accent on the page background"
+msgstr ""
+
+#: includes/admin/class-client-links.php:79
+msgid "Access"
+msgstr ""
+
+#: includes/models/class-templates.php:302
+msgid "Access and assets"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:35
+msgid "Access links"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:500, includes/admin/class-activity-screen.php:64
+msgid "Action"
+msgstr ""
+
+#: includes/admin/class-forms.php:1274
+msgid "Action undone."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:78
+msgid "Actions"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:123
+msgid "Activate"
+msgstr ""
+
+#: includes/class-helpers.php:825, includes/admin/class-client-links.php:109, includes/admin/class-client-plan.php:117
+msgid "Active"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1076
+msgid "Active client: %s."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1062
+msgid "Active client: %s. Which project?"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:271
+msgid "Active links: %s"
+msgstr ""
+
+#: includes/telegram/class-commands.php:176
+msgid "Active:"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:39, includes/admin/class-client-screen.php:493
+msgid "Activity"
+msgstr ""
+
+#: includes/admin/class-menu.php:61, includes/admin/class-menu.php:61
+msgid "Activity Log"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:46
+msgid "Activity log"
+msgstr ""
+
+#: includes/models/class-templates.php:313
+msgid "Ad account access"
+msgstr ""
+
+#: includes/models/class-templates.php:240
+msgid "Ad account audit"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:117
+msgid "Add KPI"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:45
+msgid "Add a KPI"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:137
+msgid "Add a KPI reading"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:138
+msgid "Add a chart annotation"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:156
+msgid "Add a client"
+msgstr ""
+
+#: templates/portal/sections.php:113
+msgid "Add a note for us (optional)"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:133
+msgid "Add a phase"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:48
+msgid "Add a project"
+msgstr ""
+
+#: includes/admin/class-client-budget.php:47
+msgid "Add a project first."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:132, includes/admin/class-client-plan.php:162
+msgid "Add a task"
+msgstr ""
+
+#: includes/admin/class-client-events.php:33
+msgid "Add an event"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:34
+msgid "Add an update"
+msgstr ""
+
+#: includes/class-case-study.php:48
+msgid "Add case study"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:59, includes/admin/class-dashboard.php:41
+msgid "Add client"
+msgstr ""
+
+#: includes/admin/class-client-events.php:68
+msgid "Add event"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:184
+msgid "Add or update reading"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:142
+msgid "Add phase"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:54
+msgid "Add project"
+msgstr ""
+
+#: includes/models/class-templates.php:92
+msgid "Add schema markup"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:227
+msgid "Add task"
+msgstr ""
+
+#: includes/class-helpers.php:752
+msgid "Ads"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:67, includes/admin/class-tools-screen.php:36, includes/admin/class-api-keys-screen.php:95
+msgid "All clients"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:74
+msgid "All templates"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:64
+msgid "Allowed"
+msgstr ""
+
+#: includes/models/class-templates.php:343
+msgid "Analytics access"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:66
+msgid "Any health"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:51
+msgid "Any source"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:65
+msgid "Any status"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:53
+msgid "Any user"
+msgstr ""
+
+#: templates/portal/sections.php:551
+msgid "Anything you want to add?"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:35
+msgid "Apply a template"
+msgstr ""
+
+#: includes/class-helpers.php:310
+msgid "April"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:182, includes/admin/class-clients-list.php:191, includes/admin/class-settings-screen.php:51
+msgid "Arabic"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:72
+msgid "Arabic-Indic digits (١٢٣٤)"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:123
+msgid "Archive"
+msgstr ""
+
+#: includes/class-helpers.php:827, includes/admin/class-client-screen.php:71
+msgid "Archived"
+msgstr ""
+
+#: includes/admin/class-menu.php:191
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:300
+msgid "Assign clients to a team member from Users → Profile."
+msgstr ""
+
+#: includes/admin/class-menu.php:341
+msgid "Assigned clients"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:221, includes/admin/class-client-plan.php:380
+msgid "Assignee"
+msgstr ""
+
+#: includes/admin/class-forms.php:1261
+msgid "Assignments saved."
+msgstr ""
+
+#: includes/class-helpers.php:741
+msgid "At risk"
+msgstr ""
+
+#: templates/portal/sections.php:139
+msgid "Attach a file (up to %s MB)"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1112
+msgid "Attached to \"%s\"."
+msgstr ""
+
+#: includes/models/class-attachments.php:107
+msgid "Attachment"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:121
+msgid "Attachment ID of a logo to show next to it, 0 for none."
+msgstr ""
+
+#: includes/models/class-templates.php:245
+msgid "Audit"
+msgstr ""
+
+#: includes/class-demo.php:180
+msgid "Audit and setup"
+msgstr ""
+
+#: includes/class-helpers.php:314
+msgid "August"
+msgstr ""
+
+#: includes/class-helpers.php:756
+msgid "Automation"
+msgstr ""
+
+#: includes/models/class-templates.php:137
+msgid "Average position"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:39
+msgid "Average score: %s out of 10"
+msgstr ""
+
+#: includes/telegram/class-commands.php:441
+msgid "Back"
+msgstr ""
+
+#: includes/class-charts.php:113, includes/admin/class-client-kpis.php:74, includes/admin/class-client-kpis.php:216
+msgid "Baseline"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:80, includes/admin/class-client-kpis.php:222
+msgid "Baseline date"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:129
+msgid "Batch KPI readings"
+msgstr ""
+
+#: includes/models/class-access-links.php:109, includes/admin/class-client-screen.php:124
+msgid "Before / after page"
+msgstr ""
+
+#: includes/admin/class-forms.php:1000
+msgid "Before / after page is ready. Copy the link from the panel."
+msgstr ""
+
+#: includes/admin/class-forms.php:1027
+msgid "Before / after page revoked."
+msgstr ""
+
+#: includes/class-monthly-wins.php:139, templates/portal/before-after.php:34, templates/portal/before-after.php:49
+msgid "Before and after"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:127
+msgid "Before and after link"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:56, includes/admin/class-client-updates.php:203
+msgid "Body"
+msgstr ""
+
+#: includes/class-portal-themes.php:377
+msgid "Body text on the page background"
+msgstr ""
+
+#: includes/class-portal-themes.php:77
+msgid "Bold blocks"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:72
+msgid "Bot"
+msgstr ""
+
+#: includes/admin/class-forms.php:1171
+msgid "Bot configured."
+msgstr ""
+
+#: includes/admin/class-forms.php:1210
+msgid "Bot disconnected."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:39
+msgid "Bot token"
+msgstr ""
+
+#: includes/models/class-templates.php:331
+msgid "Brand assets: logo, fonts and colors"
+msgstr ""
+
+#: includes/class-portal-themes.php:365
+msgid "Brand colour against the page background"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:33, includes/admin/class-client-links.php:101, includes/admin/class-client-budget.php:36
+msgid "Budget"
+msgstr ""
+
+#: includes/admin/class-forms.php:869
+msgid "Budget saved."
+msgstr ""
+
+#: includes/telegram/class-commands.php:958
+msgid "Budget updated for %s."
+msgstr ""
+
+#: includes/class-demo.php:181
+msgid "Build and launch"
+msgstr ""
+
+#: includes/models/class-templates.php:167
+msgid "Build the audiences"
+msgstr ""
+
+#: includes/class-monthly-wins.php:160
+msgid "Built from the recorded tasks, phases and KPI readings for this month."
+msgstr ""
+
+#: includes/models/class-templates.php:307
+msgid "Business Manager access"
+msgstr ""
+
+#: includes/admin/class-client-reports.php:50
+msgid "By"
+msgstr ""
+
+#: includes/class-helpers.php:814
+msgid "CSV import"
+msgstr ""
+
+#: includes/telegram/class-bot.php:210, includes/telegram/class-commands.php:602, includes/admin/class-templates-screen.php:67
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:149
+msgid "Cancel the current step"
+msgstr ""
+
+#: includes/telegram/class-bot.php:166, includes/telegram/class-commands.php:1278
+msgid "Cancelled."
+msgstr ""
+
+#: includes/class-portal-themes.php:29
+msgid "Cards"
+msgstr ""
+
+#: includes/class-case-study.php:46
+msgid "Case studies"
+msgstr ""
+
+#: includes/class-case-study.php:47, includes/admin/class-client-screen.php:38, includes/admin/class-client-feedback.php:94
+msgid "Case study"
+msgstr ""
+
+#: includes/admin/class-forms.php:1371
+msgid "Case study saved."
+msgstr ""
+
+#: templates/portal/report.php:108
+msgid "Change"
+msgstr ""
+
+#: includes/class-helpers.php:728, includes/telegram/class-commands.php:1379, includes/admin/class-client-plan.php:265
+msgid "Change request"
+msgstr ""
+
+#: templates/portal/sections.php:492
+msgid "Change requests"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:108
+msgid "Chat"
+msgstr ""
+
+#: includes/models/class-templates.php:268
+msgid "Check audience overlap and frequency"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:66
+msgid "Check storage now"
+msgstr ""
+
+#: includes/class-demo.php:289
+msgid "Checkout fix shipped"
+msgstr ""
+
+#: includes/admin/class-forms.php:1302
+msgid "Choose a JSON file first."
+msgstr ""
+
+#: includes/admin/class-forms.php:1221
+msgid "Choose a user first."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:107
+msgid "Choose files"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:221
+msgid "Choose logo"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:129
+msgid "Choose the active client and project"
+msgstr ""
+
+#: includes/class-privacy.php:94, includes/admin/class-clients-list.php:73, includes/admin/class-api-keys-screen.php:66
+msgid "Client"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:307
+msgid "Client activity today"
+msgstr ""
+
+#: includes/class-demo.php:310
+msgid "Client asked about a bigger retainer"
+msgstr ""
+
+#: includes/models/class-task-responses.php:122
+msgid "Client asked for clarification"
+msgstr ""
+
+#: includes/admin/class-forms.php:440
+msgid "Client cloned."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:148
+msgid "Client details"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:53
+msgid "Client file storage"
+msgstr ""
+
+#: includes/class-uploads.php:379
+msgid "Client files are reachable by URL. A direct request to %1$s returned the probe file at %2$s. Move the folder outside the site root in Settings."
+msgstr ""
+
+#: includes/telegram/class-commands.php:979
+msgid "Client health updated."
+msgstr ""
+
+#: includes/models/class-access-links.php:73, includes/admin/class-forms.php:951
+msgid "Client link"
+msgstr ""
+
+#: includes/models/class-task-responses.php:123
+msgid "Client marked it done"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:160
+msgid "Client name"
+msgstr ""
+
+#: includes/class-case-study.php:144, includes/telegram/class-commands.php:968, includes/admin/class-forms.php:379
+msgid "Client not found."
+msgstr ""
+
+#: templates/portal/layout.php:44
+msgid "Client portal"
+msgstr ""
+
+#: includes/class-privacy.php:90
+msgid "Client records"
+msgstr ""
+
+#: includes/admin/class-forms.php:350
+msgid "Client saved."
+msgstr ""
+
+#: includes/admin/class-forms.php:455
+msgid "Client status updated."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:127
+msgid "Client uploads"
+msgstr ""
+
+#: includes/telegram/class-commands.php:247, includes/admin/class-today-screen.php:90, includes/admin/class-clients-list.php:58
+msgid "Clients"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:570
+msgid "Clients who have not opened the portal"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:128
+msgid "Clients with health and progress"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:118
+msgid "Clone"
+msgstr ""
+
+#: includes/class-portal-themes.php:78
+msgid "Colour-block header, hard edges, oversized numbers. Loudest of the four."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:36
+msgid "Columns: kpi_name,date,value. The first row may be a header. Dates use YYYY-MM-DD."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:124
+msgid "Commands"
+msgstr ""
+
+#: includes/class-privacy.php:127, includes/admin/class-client-feedback.php:54
+msgid "Comment"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:425
+msgid "Component states by theme"
+msgstr ""
+
+#: includes/class-privacy.php:102, includes/admin/class-client-screen.php:165, includes/admin/class-clients-list.php:172
+msgid "Contact email"
+msgstr ""
+
+#: includes/class-privacy.php:98, includes/admin/class-client-screen.php:159, includes/admin/class-clients-list.php:166
+msgid "Contact name"
+msgstr ""
+
+#: includes/models/class-templates.php:100
+msgid "Content and authority"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:418
+msgid "Contrast check"
+msgstr ""
+
+#: includes/class-demo.php:247
+msgid "Conversion rate"
+msgstr ""
+
+#: includes/admin/class-menu.php:189
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/class-client-links.php:95
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/class-menu.php:190
+msgid "Copy link"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:38
+msgid "Copy this key now. It is shown only once."
+msgstr ""
+
+#: includes/models/class-templates.php:67
+msgid "Core Web Vitals report"
+msgstr ""
+
+#: includes/models/class-templates.php:232, includes/models/class-templates.php:284
+msgid "Cost per acquisition"
+msgstr ""
+
+#: includes/class-demo.php:248
+msgid "Cost per order"
+msgstr ""
+
+#: includes/models/class-templates.php:55
+msgid "Crawl the site and list technical issues"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:40
+msgid "Create a bot with @BotFather, paste the token and save. The webhook and the command menu are configured automatically."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:43
+msgid "Create a key"
+msgstr ""
+
+#: includes/admin/class-client-links.php:32
+msgid "Create a link"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:139
+msgid "Create a read-only page that shows the client what changed, without opening the portal."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:131
+msgid "Create a task"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:478
+msgid "Create an access link to see the live preview."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:218
+msgid "Create client"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:74
+msgid "Create demo client"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:73
+msgid "Create key"
+msgstr ""
+
+#: includes/admin/class-client-links.php:64, includes/admin/class-clients-list.php:111
+msgid "Create link"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:43
+msgid "Create project from template"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:62
+msgid "Create template"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:141
+msgid "Create the page"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:203
+msgid "Creates a project with phases, tasks and KPI definitions."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:72
+msgid "Creates a realistic demo client with projects, tasks, 90 days of KPI readings, events, budget, updates, an experiment and a locked snapshot."
+msgstr ""
+
+#: includes/models/class-templates.php:175
+msgid "Creative and launch"
+msgstr ""
+
+#: includes/models/class-templates.php:211
+msgid "Creative refresh"
+msgstr ""
+
+#: includes/class-helpers.php:813
+msgid "Cron"
+msgstr ""
+
+#: includes/class-helpers.php:797, includes/class-privacy.php:106, includes/admin/class-client-screen.php:171
+msgid "Currency"
+msgstr ""
+
+#: templates/portal/sections.php:158
+msgid "Current phase"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:545
+msgid "Daily digest"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:95
+msgid "Daily digest time"
+msgstr ""
+
+#: includes/class-portal-themes.php:46
+msgid "Dark dashboard with glowing accents. Always dark, no day mode."
+msgstr ""
+
+#: includes/admin/class-menu.php:55, includes/admin/class-menu.php:55
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:104, includes/admin/class-client-kpis.php:246
+msgid "Data source label"
+msgstr ""
+
+#: includes/admin/class-client-events.php:44, includes/admin/class-client-events.php:78, includes/admin/class-client-kpis.php:159
+msgid "Date"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:79
+msgid "Date format"
+msgstr ""
+
+#: includes/telegram/class-commands.php:790, includes/telegram/class-commands.php:814
+msgid "Date? YYYY-MM-DD, or - for today."
+msgstr ""
+
+#: includes/admin/class-client-plan.php:101
+msgid "Dates"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:377
+msgid "Day of the month for monthly tasks, 0 uses the due date day."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:106
+msgid "Days before a waiting item is flagged in the digest."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:162
+msgid "Days without a portal visit before a client is flagged."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:113
+msgid "Days without a reading before a KPI is flagged."
+msgstr ""
+
+#: includes/class-helpers.php:318
+msgid "December"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:98, includes/admin/class-client-kpis.php:240
+msgid "Decimals"
+msgstr ""
+
+#: includes/class-helpers.php:770, includes/admin/class-client-updates.php:149, templates/portal/sections.php:284
+msgid "Decision"
+msgstr ""
+
+#: includes/telegram/class-commands.php:893
+msgid "Decision logged."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:98
+msgid "Decision: reason"
+msgstr ""
+
+#: includes/telegram/class-commands.php:917
+msgid "Decision? Send - to skip."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:46
+msgid "Default portal language"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:59
+msgid "Default portal theme"
+msgstr ""
+
+#: includes/admin/class-forms.php:1107
+msgid "Default templates restored."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:136, includes/admin/class-client-events.php:92, includes/admin/class-client-kpis.php:171
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:262
+msgid "Delete KPI"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:179
+msgid "Delete all Masar data when the plugin is uninstalled"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:93
+msgid "Delete project"
+msgstr ""
+
+#: includes/models/class-templates.php:274
+msgid "Deliver the audit report and roadmap"
+msgstr ""
+
+#: includes/class-helpers.php:772
+msgid "Deliverable"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:101
+msgid "Demo"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:71
+msgid "Demo client"
+msgstr ""
+
+#: includes/class-demo.php:134
+msgid "Demo contact"
+msgstr ""
+
+#: includes/class-demo.php:345
+msgid "Demo link"
+msgstr ""
+
+#: includes/admin/class-client-events.php:50, includes/admin/class-client-events.php:80, includes/admin/class-templates-screen.php:48
+msgid "Description"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:462
+msgid "Desktop"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:61, includes/admin/class-client-kpis.php:203
+msgid "Direction"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:95
+msgid "Disconnect bot"
+msgstr ""
+
+#: includes/class-helpers.php:783
+msgid "Does not repeat"
+msgstr ""
+
+#: includes/models/class-templates.php:325
+msgid "Domain verification"
+msgstr ""
+
+#: includes/class-helpers.php:690, includes/admin/class-client-plan.php:118
+msgid "Done"
+msgstr ""
+
+#: includes/class-portal-themes.php:455
+msgid "Done task meta line"
+msgstr ""
+
+#: includes/class-portal-themes.php:445
+msgid "Done task title"
+msgstr ""
+
+#: includes/class-weekly-report.php:138
+msgid "Done this week: %s task"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:37
+msgid "Download JSON"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:152
+msgid "Drop tasks here"
+msgstr ""
+
+#: templates/portal/sections.php:41
+msgid "Due %s"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:209, includes/admin/class-client-plan.php:361
+msgid "Due date"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1366
+msgid "Due date? YYYY-MM-DD, or - to skip."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:165, includes/admin/class-today-screen.php:172, includes/admin/class-dashboard.php:110
+msgid "Due today"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:548
+msgid "Due today %1$s · overdue %2$s · waiting %3$s"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:130
+msgid "Due today and overdue across my clients"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:181, includes/admin/class-clients-list.php:115, includes/admin/class-templates-screen.php:92
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:187
+msgid "Edit KPI"
+msgstr ""
+
+#: includes/class-case-study.php:49
+msgid "Edit case study"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:38
+msgid "Edit template"
+msgstr ""
+
+#: includes/class-portal-themes.php:61
+msgid "Editorial"
+msgstr ""
+
+#: includes/class-demo.php:288
+msgid "Email flows launched"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:232
+msgid "Email the client"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:173
+msgid "Email the client when a monthly report is locked"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:171
+msgid "Email the client when a phase is completed"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:169
+msgid "Email when a client opens the portal (max once per link per 6 hours)"
+msgstr ""
+
+#: includes/telegram/class-commands.php:760
+msgid "End date? YYYY-MM-DD, or - to skip."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:158
+msgid "Engagement alert"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:183, includes/admin/class-clients-list.php:192, includes/admin/class-settings-screen.php:52
+msgid "English"
+msgstr ""
+
+#: includes/telegram/class-commands.php:833
+msgid "Event added to the charts."
+msgstr ""
+
+#: includes/admin/class-forms.php:835
+msgid "Event added."
+msgstr ""
+
+#: includes/admin/class-forms.php:850
+msgid "Event deleted."
+msgstr ""
+
+#: includes/telegram/class-commands.php:101
+msgid "Event label? For example: Launched retargeting."
+msgstr ""
+
+#: includes/admin/class-client-events.php:73, includes/admin/class-client-screen.php:32
+msgid "Events"
+msgstr ""
+
+#: includes/admin/class-client-events.php:34
+msgid "Events appear as vertical markers on the KPI charts."
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:46
+msgid "Every change from the admin, Telegram and the REST API."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:178
+msgid "Every client opened the portal recently."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:40
+msgid "Every client, what is late, and what is waiting on them."
+msgstr ""
+
+#: includes/cron/class-cron.php:53
+msgid "Every minute (Masar)"
+msgstr ""
+
+#: includes/models/class-templates.php:298
+msgid "Everything needed before work starts: access, tracking, assets and analytics."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:79
+msgid "Existing demo clients"
+msgstr ""
+
+#: includes/class-helpers.php:771
+msgid "Experiment"
+msgstr ""
+
+#: includes/telegram/class-commands.php:129
+msgid "Experiment hypothesis?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:934
+msgid "Experiment logged."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:92
+msgid "Experiment: decision"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:68
+msgid "Experiment: hypothesis"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:86
+msgid "Experiment: result"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:74
+msgid "Experiment: variant A"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:80
+msgid "Experiment: variant B"
+msgstr ""
+
+#: includes/class-case-study.php:291
+msgid "Experiments"
+msgstr ""
+
+#: includes/admin/class-client-links.php:57
+msgid "Expires"
+msgstr ""
+
+#: includes/admin/class-client-links.php:114
+msgid "Expires %s"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:34
+msgid "Export"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:31
+msgid "Export, import and seed demo data."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:102
+msgid "Fashion store in Riyadh"
+msgstr ""
+
+#: includes/class-helpers.php:308
+msgid "February"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:37, includes/admin/class-client-feedback.php:34
+msgid "Feedback"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:135
+msgid "File storage folder"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:328
+msgid "File upload"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:104
+msgid "Files"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:67, includes/admin/class-activity-screen.php:58
+msgid "Filter"
+msgstr ""
+
+#: includes/models/class-templates.php:205
+msgid "First optimization round"
+msgstr ""
+
+#: includes/models/class-templates.php:61
+msgid "Fix broken links and redirect chains"
+msgstr ""
+
+#: includes/class-demo.php:205
+msgid "Fix checkout steps on mobile"
+msgstr ""
+
+#: includes/class-demo.php:310
+msgid "Follow up next week with a proposal."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:108
+msgid "For example: Meta Ads Manager, Search Console, manual."
+msgstr ""
+
+#: includes/rest/class-telegram-webhook.php:61
+msgid "Forbidden."
+msgstr ""
+
+#: includes/class-helpers.php:799
+msgid "Free text"
+msgstr ""
+
+#: includes/admin/class-client-reports.php:31
+msgid "Generate a monthly report"
+msgstr ""
+
+#: includes/telegram/class-commands.php:601
+msgid "Generate and lock"
+msgstr ""
+
+#: includes/admin/class-client-reports.php:35
+msgid "Generate and lock month"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:146
+msgid "Generate and lock this month"
+msgstr ""
+
+#: includes/models/class-templates.php:155
+msgid "Get Business Manager access"
+msgstr ""
+
+#: templates/portal/layout.php:87
+msgid "Go"
+msgstr ""
+
+#: includes/class-demo.php:140
+msgid "Grow online revenue 25% in one quarter through better product pages, email flows and a cleaner checkout."
+msgstr ""
+
+#: includes/class-demo.php:309
+msgid "Growth plan PDF"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:381
+msgid "Header bands, buttons and accents on the Bold and Midnight themes."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:196, includes/admin/class-clients-list.php:75
+msgid "Health"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:202
+msgid "Health reason"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:140
+msgid "Hidden from client"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:66, includes/admin/class-client-kpis.php:138, includes/admin/class-client-kpis.php:208
+msgid "Higher is better"
+msgstr ""
+
+#: templates/portal/sections.php:523
+msgid "How are we doing?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:533
+msgid "How is this client?"
+msgstr ""
+
+#: templates/portal/sections.php:541
+msgid "How likely are you to recommend us? 0 is not likely, 10 is very likely."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:113
+msgid "How to use the API"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:145, templates/portal/sections.php:280
+msgid "Hypothesis"
+msgstr ""
+
+#: includes/class-demo.php:307
+msgid "Hypothesis: average order value rises more than shipping cost. Running for two weeks."
+msgstr ""
+
+#: templates/portal/sections.php:117
+msgid "I need clarification"
+msgstr ""
+
+#: includes/class-privacy.php:41
+msgid "If you configure a Telegram bot, messages you send to the bot are processed by Telegram according to their privacy policy, and the bot replies are stored in your WordPress database. No data is sent anywhere else."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:42
+msgid "Import"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:40
+msgid "Import CSV"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:46
+msgid "Import JSON"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:35
+msgid "Import readings from CSV"
+msgstr ""
+
+#: includes/admin/class-forms.php:804
+msgid "Imported %1$s readings, skipped %2$s."
+msgstr ""
+
+#: includes/admin/class-forms.php:1327
+msgid "Imported %1$s rows, skipped %2$s."
+msgstr ""
+
+#: includes/class-demo.php:206
+msgid "Improve the product page on mobile"
+msgstr ""
+
+#: includes/class-helpers.php:689
+msgid "In progress"
+msgstr ""
+
+#: includes/class-weekly-report.php:149
+msgid "In progress: %s task"
+msgstr ""
+
+#: includes/class-helpers.php:727, includes/telegram/class-commands.php:1378
+msgid "In scope"
+msgstr ""
+
+#: includes/admin/class-client-links.php:111
+msgid "Inactive"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:125
+msgid "Include experiments"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:123
+msgid "Include selected events"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:127
+msgid "Include the testimonial from feedback"
+msgstr ""
+
+#: includes/class-helpers.php:716, includes/telegram/class-commands.php:729, includes/admin/class-client-updates.php:132
+msgid "Internal"
+msgstr ""
+
+#: includes/models/class-templates.php:86
+msgid "Internal linking pass"
+msgstr ""
+
+#: includes/class-helpers.php:769, includes/telegram/class-bot.php:206, includes/admin/class-telegram-screen.php:140
+msgid "Internal note"
+msgstr ""
+
+#: includes/telegram/class-commands.php:871, includes/telegram/class-commands.php:1313
+msgid "Internal note saved."
+msgstr ""
+
+#: includes/admin/class-client-plan.php:200
+msgid "Internal tasks never appear in the portal."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:107
+msgid "Intro"
+msgstr ""
+
+#: includes/models/class-nps.php:74
+msgid "Invalid month."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1375
+msgid "Is it in scope or a change request?"
+msgstr ""
+
+#: includes/class-helpers.php:307
+msgid "January"
+msgstr ""
+
+#: includes/class-helpers.php:313
+msgid "July"
+msgstr ""
+
+#: includes/class-helpers.php:312
+msgid "June"
+msgstr ""
+
+#: templates/portal/report.php:105
+msgid "KPI"
+msgstr ""
+
+#: includes/admin/class-forms.php:714
+msgid "KPI created."
+msgstr ""
+
+#: includes/admin/class-forms.php:729
+msgid "KPI deleted."
+msgstr ""
+
+#: includes/class-weekly-report.php:170
+msgid "KPI movement:"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1128, includes/rest/class-controller.php:381, includes/admin/class-forms.php:742
+msgid "KPI not found."
+msgstr ""
+
+#: includes/admin/class-forms.php:711
+msgid "KPI saved."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:31, includes/admin/class-today-screen.php:131, includes/admin/class-client-links.php:100
+msgid "KPIs"
+msgstr ""
+
+#: includes/class-monthly-wins.php:133
+msgid "KPIs moved in the right direction"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:113
+msgid "KPIs to include"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:84
+msgid "Key"
+msgstr ""
+
+#: includes/admin/class-forms.php:1124
+msgid "Key created. Copy it now, it is shown only once."
+msgstr ""
+
+#: includes/admin/class-forms.php:1135
+msgid "Key revoked."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:78
+msgid "Keys"
+msgstr ""
+
+#: includes/class-demo.php:286
+msgid "Kickoff"
+msgstr ""
+
+#: includes/models/class-templates.php:349
+msgid "Kickoff call notes"
+msgstr ""
+
+#: includes/admin/class-client-events.php:38, includes/admin/class-client-events.php:79, includes/admin/class-client-links.php:36
+msgid "Label"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:184, includes/admin/class-client-plan.php:337
+msgid "Lane"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:132
+msgid "Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:59
+msgid "Last check: %1$s. Probe request: HTTP %2$s. Control request: HTTP %3$s."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:77
+msgid "Last error"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:105
+msgid "Last portal open"
+msgstr ""
+
+#: templates/portal/sections.php:375, templates/portal/sections.php:425
+msgid "Last reading"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:78
+msgid "Last update"
+msgstr ""
+
+#: templates/portal/layout.php:69
+msgid "Last updated %s"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:87
+msgid "Last used"
+msgstr ""
+
+#: includes/class-helpers.php:704
+msgid "Later"
+msgstr ""
+
+#: templates/portal/report.php:107
+msgid "Latest"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:147
+msgid "Latest %1$s · %2$s vs baseline · target %3$s"
+msgstr ""
+
+#: includes/class-demo.php:207
+msgid "Launch a retargeting campaign"
+msgstr ""
+
+#: includes/class-demo.php:208
+msgid "Launch the abandoned cart flow"
+msgstr ""
+
+#: includes/models/class-templates.php:192
+msgid "Launch the campaign"
+msgstr ""
+
+#: includes/admin/class-client-events.php:40
+msgid "Launched retargeting"
+msgstr ""
+
+#: includes/admin/class-client-links.php:61
+msgid "Leave empty for no expiry."
+msgstr ""
+
+#: includes/admin/class-client-links.php:44
+msgid "Leave empty for no password"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:48
+msgid "Leave empty to keep the stored token."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:70
+msgid "Leave on \"all clients\" to let the key reach every client."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:34
+msgid "Let n8n, Make or Google Apps Script push readings and tasks."
+msgstr ""
+
+#: includes/class-portal-themes.php:30
+msgid "Light cards on a soft background. The default, easiest to scan."
+msgstr ""
+
+#: includes/admin/class-client-links.php:78
+msgid "Link"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:102
+msgid "Link a user"
+msgstr ""
+
+#: includes/admin/class-forms.php:963
+msgid "Link created. Copy it from the list below."
+msgstr ""
+
+#: includes/admin/class-menu.php:329
+msgid "Link my Telegram"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1174
+msgid "Link not found."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:126
+msgid "Link or show help"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1182, includes/admin/class-forms.php:1033
+msgid "Link revoked."
+msgstr ""
+
+#: includes/telegram/class-bot.php:229
+msgid "Link your account first."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:109
+msgid "Linked"
+msgstr ""
+
+#: includes/admin/class-menu.php:307
+msgid "Linked to chat %s."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:79
+msgid "Linked users"
+msgstr ""
+
+#: includes/telegram/class-bot.php:123
+msgid "Linked. Send /help to see what I can do."
+msgstr ""
+
+#: includes/admin/class-client-links.php:69
+msgid "Links"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:41
+msgid "Links look like %s"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:395
+msgid "Links, percentages and highlighted numbers."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:127
+msgid "List every command"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:461
+msgid "Live preview"
+msgstr ""
+
+#: includes/telegram/class-commands.php:596
+msgid "Lock the report for %s? A locked month never changes again."
+msgstr ""
+
+#: includes/admin/class-client-reports.php:49
+msgid "Locked"
+msgstr ""
+
+#: includes/admin/class-client-reports.php:40
+msgid "Locked months"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:141
+msgid "Log a decision with a reason"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:142
+msgid "Log an experiment"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:215, includes/admin/class-client-screen.php:399
+msgid "Logo"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:182
+msgid "Longest without opening the portal first."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:67, includes/admin/class-client-kpis.php:138, includes/admin/class-client-kpis.php:209
+msgid "Lower is better"
+msgstr ""
+
+#: templates/portal/sections.php:338, templates/portal/sections.php:343
+msgid "Main result"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:36
+msgid "Manage clients, tasks and KPIs from Telegram."
+msgstr ""
+
+#: includes/class-demo.php:264
+msgid "Manual"
+msgstr ""
+
+#: includes/class-helpers.php:309
+msgid "March"
+msgstr ""
+
+#: includes/class-demo.php:308
+msgid "Margin dropped below the floor we agreed, so we stopped it early."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:136
+msgid "Mark a task as waiting on the client"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:134
+msgid "Mark a task done"
+msgstr ""
+
+#: templates/portal/sections.php:116
+msgid "Mark as done"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:307
+msgid "Mark as working on now"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1247
+msgid "Marked as waiting on the client."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1239
+msgid "Marked done."
+msgstr ""
+
+#: includes/admin/class-menu.php:47, includes/admin/class-menu.php:297
+msgid "Masar"
+msgstr ""
+
+#: includes/class-roles.php:31
+msgid "Masar Team Member"
+msgstr ""
+
+#: includes/class-case-study.php:74
+msgid "Masar case study"
+msgstr ""
+
+#: includes/telegram/class-commands.php:167
+msgid "Masar commands"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:40
+msgid "Masar dashboard"
+msgstr ""
+
+#: includes/telegram/class-setup.php:334
+msgid "Masar is connected. Send /help to see what I can do."
+msgstr ""
+
+#: includes/class-privacy.php:53, includes/class-privacy.php:67, includes/admin/class-menu.php:46
+msgid "Masar – Client Portal"
+msgstr ""
+
+#: includes/class-privacy.php:40
+msgid "Masar – Client Portal stores the client name, contact name, contact email, project plans, tasks, KPIs and monthly reports you enter. The client portal records a salted hash of the visitor IP address and the browser user agent for each view; the raw IP address is never stored."
+msgstr ""
+
+#: includes/admin/class-menu.php:251
+msgid "Masar: client file storage"
+msgstr ""
+
+#: includes/class-helpers.php:311
+msgid "May"
+msgstr ""
+
+#: includes/models/class-templates.php:145
+msgid "Meta ads campaign launch"
+msgstr ""
+
+#: includes/class-portal-themes.php:45
+msgid "Midnight"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:463
+msgid "Mobile"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:51, includes/admin/class-telegram-screen.php:74
+msgid "Mode"
+msgstr ""
+
+#: includes/class-privacy.php:119, includes/admin/class-client-reports.php:48, includes/admin/class-client-feedback.php:52
+msgid "Month"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1196, includes/admin/class-forms.php:1048
+msgid "Month locked."
+msgstr ""
+
+#: includes/models/class-templates.php:217
+msgid "Month one report"
+msgstr ""
+
+#: includes/class-helpers.php:785
+msgid "Monthly"
+msgstr ""
+
+#: includes/models/class-templates.php:45
+msgid "Monthly SEO plan"
+msgstr ""
+
+#: templates/portal/report.php:49
+msgid "Monthly report for %1$s, locked %2$s"
+msgstr ""
+
+#: includes/class-demo.php:212
+msgid "Monthly report for the client"
+msgstr ""
+
+#: templates/portal/sections.php:509
+msgid "Monthly reports"
+msgstr ""
+
+#: includes/class-demo.php:245
+msgid "Monthly revenue"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:118
+msgid "Monthly wins"
+msgstr ""
+
+#: includes/telegram/class-commands.php:447
+msgid "More"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:153, includes/admin/class-client-kpis.php:49, includes/admin/class-client-kpis.php:191
+msgid "Name"
+msgstr ""
+
+#: includes/class-helpers.php:740
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-helpers.php:81
+msgid "Never opened"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:104
+msgid "Never use the real client name unless the client approved it."
+msgstr ""
+
+#: includes/models/class-templates.php:297
+msgid "New client onboarding checklist"
+msgstr ""
+
+#: includes/class-demo.php:287
+msgid "New product pages live"
+msgstr ""
+
+#: includes/telegram/class-bot.php:209
+msgid "New task"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:38
+msgid "New template"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1179, includes/admin/class-forms.php:974
+msgid "New token generated. The old link stopped working."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1142
+msgid "New value for %s?"
+msgstr ""
+
+#: includes/class-helpers.php:703
+msgid "Next"
+msgstr ""
+
+#: templates/portal/sections.php:53
+msgid "Next step"
+msgstr ""
+
+#: includes/class-demo.php:132
+msgid "Nile Fashion (demo)"
+msgstr ""
+
+#: includes/class-monthly-wins.php:137
+msgid "No KPI readings this month yet."
+msgstr ""
+
+#: includes/telegram/class-commands.php:470
+msgid "No KPIs for this client yet."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:147
+msgid "No KPIs match."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:122
+msgid "No KPIs yet."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:495
+msgid "No activity recorded for this client yet."
+msgstr ""
+
+#: includes/telegram/class-api.php:30, includes/telegram/class-api.php:152
+msgid "No bot token is saved."
+msgstr ""
+
+#: includes/class-case-study.php:51
+msgid "No case studies yet."
+msgstr ""
+
+#: includes/telegram/class-setup.php:327
+msgid "No chat is linked yet. Link your Telegram from your profile first."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:333
+msgid "No client activity yet today."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:82
+msgid "No clients match these filters."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:92
+msgid "No clients match."
+msgstr ""
+
+#: includes/telegram/class-commands.php:244, includes/telegram/class-commands.php:290, includes/admin/class-menu.php:347
+msgid "No clients yet."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:44
+msgid "No clients yet. Add your first client to get started."
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:71
+msgid "No entries."
+msgstr ""
+
+#: includes/admin/class-client-events.php:75
+msgid "No events yet."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:46
+msgid "No feedback yet."
+msgstr ""
+
+#: includes/class-uploads.php:548
+msgid "No file arrived. Try again."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:80
+msgid "No keys yet."
+msgstr ""
+
+#: includes/admin/class-client-links.php:71
+msgid "No links yet."
+msgstr ""
+
+#: includes/admin/class-client-reports.php:42
+msgid "No locked months yet."
+msgstr ""
+
+#: includes/telegram/class-setup.php:340
+msgid "No message could be delivered."
+msgstr ""
+
+#: includes/telegram/class-commands.php:709
+msgid "No phase"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:135
+msgid "No phases yet."
+msgstr ""
+
+#: includes/telegram/class-commands.php:556
+msgid "No portal links yet. Create one in WP Admin."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:201
+msgid "No portal views yet."
+msgstr ""
+
+#: includes/admin/class-client-plan.php:59
+msgid "No projects yet. Apply a template or add a project."
+msgstr ""
+
+#: includes/rest/class-controller.php:425
+msgid "No reading could be saved."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:178
+msgid "No readings yet."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:123
+msgid "No tasks match."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:298
+msgid "No team members assigned yet."
+msgstr ""
+
+#: includes/class-weekly-report.php:175
+msgid "No updates this week."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:120
+msgid "No updates yet."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:66
+msgid "Not allowed"
+msgstr ""
+
+#: includes/telegram/class-bot.php:235
+msgid "Not allowed."
+msgstr ""
+
+#: includes/admin/class-menu.php:313
+msgid "Not linked yet."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:410
+msgid "Not square, so it is left out of the phone app icon."
+msgstr ""
+
+#: includes/telegram/class-commands.php:324
+msgid "Nothing due and nothing overdue."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:112
+msgid "Nothing due today."
+msgstr ""
+
+#: includes/telegram/class-commands.php:635
+msgid "Nothing found."
+msgstr ""
+
+#: templates/portal/sections.php:238
+msgid "Nothing here yet."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:234
+msgid "Nothing here."
+msgstr ""
+
+#: templates/portal/sections.php:48
+msgid "Nothing is in progress right now."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:143
+msgid "Nothing is waiting on a client."
+msgstr ""
+
+#: includes/admin/class-dashboard.php:124
+msgid "Nothing overdue. Good."
+msgstr ""
+
+#: includes/admin/class-ajax.php:71
+msgid "Nothing to move."
+msgstr ""
+
+#: includes/telegram/class-commands.php:649
+msgid "Nothing to undo."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:165
+msgid "Notifications"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:167
+msgid "Notify once when a task becomes overdue"
+msgstr ""
+
+#: includes/class-helpers.php:317
+msgid "November"
+msgstr ""
+
+#: includes/class-helpers.php:702
+msgid "Now"
+msgstr ""
+
+#: includes/class-helpers.php:796
+msgid "Number"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:66
+msgid "Numbers"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:65
+msgid "Object"
+msgstr ""
+
+#: includes/class-helpers.php:316
+msgid "October"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:181
+msgid "Off by default. Data is always kept on deactivation."
+msgstr ""
+
+#: includes/class-helpers.php:739, includes/class-demo.php:139
+msgid "On track"
+msgstr ""
+
+#: includes/models/class-templates.php:75
+msgid "On-page optimization"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:442
+msgid "One of these pairs is too low to read comfortably. Pick a stronger colour or a different theme."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:302
+msgid "Only managers can change team assignments."
+msgstr ""
+
+#: includes/admin/class-client-links.php:97
+msgid "Open"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:103
+msgid "Open Users → Profile, press \"Link my Telegram\" and send the code to the bot. Codes expire after 10 minutes."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:489, includes/notifications/class-notifier.php:599
+msgid "Open dashboard"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:143, includes/notifications/class-notifier.php:330, includes/notifications/class-notifier.php:389
+msgid "Open in WP"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:103
+msgid "Open plan"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:109, templates/portal/password.php:47
+msgid "Open portal"
+msgstr ""
+
+#: includes/admin/class-menu.php:254
+msgid "Open settings"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:464
+msgid "Open the portal"
+msgstr ""
+
+#: includes/models/class-templates.php:200
+msgid "Optimization"
+msgstr ""
+
+#: includes/models/class-templates.php:80
+msgid "Optimize the 10 highest value pages"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:119
+msgid "Options"
+msgstr ""
+
+#: includes/class-demo.php:246
+msgid "Orders per month"
+msgstr ""
+
+#: includes/models/class-templates.php:132
+msgid "Organic conversions"
+msgstr ""
+
+#: includes/models/class-templates.php:127
+msgid "Organic sessions"
+msgstr ""
+
+#: includes/class-helpers.php:757
+msgid "Other"
+msgstr ""
+
+#: includes/models/class-templates.php:111
+msgid "Outreach for five backlinks"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:166, includes/admin/class-today-screen.php:171, includes/admin/class-dashboard.php:122
+msgid "Overdue"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:257
+msgid "Overdue tasks: %s"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:29
+msgid "Overview"
+msgstr ""
+
+#: includes/admin/class-client-links.php:38
+msgid "Owner, Marketing manager…"
+msgstr ""
+
+#: templates/portal/not-found.php:16, templates/portal/not-found.php:19
+msgid "Page not found"
+msgstr ""
+
+#: includes/class-portal-themes.php:62
+msgid "Paper background, serif headlines, hairline rules. Reads like a printed report."
+msgstr ""
+
+#: includes/admin/class-client-links.php:42, includes/admin/class-client-links.php:102, templates/portal/password.php:44
+msgid "Password"
+msgstr ""
+
+#: includes/admin/class-forms.php:985
+msgid "Password updated."
+msgstr ""
+
+#: includes/admin/class-forms.php:798
+msgid "Paste a CSV or choose a file."
+msgstr ""
+
+#: includes/class-helpers.php:826
+msgid "Paused"
+msgstr ""
+
+#: includes/class-demo.php:308
+msgid "Paused the discount code test"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:76
+msgid "Pending updates"
+msgstr ""
+
+#: includes/class-helpers.php:798
+msgid "Percent"
+msgstr ""
+
+#: includes/admin/class-client-links.php:49
+msgid "Permissions"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:100, includes/admin/class-client-plan.php:178, includes/admin/class-client-plan.php:331
+msgid "Phase"
+msgstr ""
+
+#: includes/telegram/class-commands.php:780, includes/admin/class-forms.php:559
+msgid "Phase created."
+msgstr ""
+
+#: includes/admin/class-forms.php:602
+msgid "Phase deleted."
+msgstr ""
+
+#: includes/admin/class-forms.php:573, includes/admin/class-forms.php:577
+msgid "Phase not found."
+msgstr ""
+
+#: templates/portal/sections.php:199
+msgid "Phase progress"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:250
+msgid "Phase progress: %s%%"
+msgstr ""
+
+#: includes/admin/class-forms.php:556
+msgid "Phase saved."
+msgstr ""
+
+#: includes/admin/class-client-plan.php:139
+msgid "Phase title"
+msgstr ""
+
+#: includes/telegram/class-commands.php:82
+msgid "Phase title? Send it now, or /cancel."
+msgstr ""
+
+#: includes/admin/class-forms.php:584
+msgid "Phase updated."
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:78
+msgid "Phases"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:97
+msgid "Phases and sprints"
+msgstr ""
+
+#: includes/class-monthly-wins.php:131
+msgid "Phases finished"
+msgstr ""
+
+#: includes/telegram/class-commands.php:215
+msgid "Pick a client first with /client."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:343
+msgid "Pick a layout for this client, then set the logo and brand colours. Every theme uses the same colours."
+msgstr ""
+
+#: includes/models/class-templates.php:319
+msgid "Pixel and Conversions API access"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:30, templates/portal/sections.php:229
+msgid "Plan"
+msgstr ""
+
+#: includes/class-helpers.php:688, includes/admin/class-client-budget.php:54, includes/admin/class-client-plan.php:116
+msgid "Planned"
+msgstr ""
+
+#: includes/admin/class-client-budget.php:93
+msgid "Planned %1$s · Spent %2$s · Remaining %3$s"
+msgstr ""
+
+#: templates/portal/sections.php:61
+msgid "Planned for %s"
+msgstr ""
+
+#: templates/portal/sections.php:474
+msgid "Planned vs spent"
+msgstr ""
+
+#: includes/models/class-kpi-readings.php:66
+msgid "Please provide a numeric value."
+msgstr ""
+
+#: includes/models/class-kpi-readings.php:63
+msgid "Please provide a valid date."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:74
+msgid "Polling"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:57
+msgid "Polling (every minute)"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:77
+msgid "Portal"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:38
+msgid "Portal URL base"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:342
+msgid "Portal appearance"
+msgstr ""
+
+#: includes/admin/class-forms.php:306
+msgid "Portal appearance saved."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:103, includes/admin/class-dashboard.php:160
+msgid "Portal engagement"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:461
+msgid "Portal engagement alert"
+msgstr ""
+
+#: includes/class-privacy.php:115
+msgid "Portal feedback"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:177, includes/admin/class-clients-list.php:186
+msgid "Portal language"
+msgstr ""
+
+#: includes/telegram/class-commands.php:559
+msgid "Portal links"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:145
+msgid "Portal links for the active client"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:473
+msgid "Portal preview"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:347
+msgid "Portal theme"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:112, includes/admin/class-dashboard.php:191
+msgid "Portal views in the last 30 days"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1257
+msgid "Postponed to %s."
+msgstr ""
+
+#: templates/portal/before-after.php:66
+msgid "Powered by %s"
+msgstr ""
+
+#: includes/models/class-templates.php:117
+msgid "Prepare the monthly report"
+msgstr ""
+
+#: includes/class-demo.php:214
+msgid "Prepare the next quarter proposal"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:61
+msgid "Press / or Ctrl+K to jump here."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:371
+msgid "Primary colour"
+msgstr ""
+
+#: templates/portal/layout.php:103, templates/portal/report.php:59
+msgid "Print or save as PDF"
+msgstr ""
+
+#: includes/admin/class-client-reports.php:63
+msgid "Printable view"
+msgstr ""
+
+#: templates/portal/layout.php:121
+msgid "Private client portal. Do not share this link. Powered by %s."
+msgstr ""
+
+#: includes/class-uploads.php:392
+msgid "Private: %s is outside the site root, so a direct request cannot reach a stored file."
+msgstr ""
+
+#: includes/models/class-templates.php:180
+msgid "Produce six ad creatives"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:76, includes/admin/class-client-plan.php:103
+msgid "Progress"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:62, includes/admin/class-client-events.php:56, includes/admin/class-client-budget.php:53
+msgid "Project"
+msgstr ""
+
+#: includes/admin/class-forms.php:682
+msgid "Project created from the template."
+msgstr ""
+
+#: includes/admin/class-forms.php:517
+msgid "Project created."
+msgstr ""
+
+#: includes/admin/class-forms.php:532
+msgid "Project deleted."
+msgstr ""
+
+#: includes/admin/class-forms.php:634
+msgid "Project not found."
+msgstr ""
+
+#: includes/class-privacy.php:173
+msgid "Project plans, tasks and reports are kept because they are the work record for the account."
+msgstr ""
+
+#: includes/admin/class-forms.php:514
+msgid "Project saved."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1089
+msgid "Project selected."
+msgstr ""
+
+#: includes/admin/class-client-plan.php:50
+msgid "Project title"
+msgstr ""
+
+#: includes/class-charts.php:137
+msgid "Projection"
+msgstr ""
+
+#: templates/portal/password.php:24
+msgid "Protected portal"
+msgstr ""
+
+#: includes/class-helpers.php:715, includes/telegram/class-commands.php:728
+msgid "Public"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:100
+msgid "Public display name"
+msgstr ""
+
+#: includes/telegram/class-commands.php:725
+msgid "Public or internal?"
+msgstr ""
+
+#: includes/telegram/class-bot.php:205
+msgid "Public update"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:139
+msgid "Public update to the client"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:135
+msgid "Publish"
+msgstr ""
+
+#: includes/models/class-templates.php:105
+msgid "Publish four articles"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:113
+msgid "Publish update"
+msgstr ""
+
+#: includes/class-demo.php:169
+msgid "Q1 growth plan"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:168, includes/admin/class-today-screen.php:176
+msgid "Quiet clients"
+msgstr ""
+
+#: includes/class-helpers.php:812
+msgid "REST API"
+msgstr ""
+
+#: includes/models/class-templates.php:227, includes/models/class-templates.php:289
+msgid "ROAS"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:141
+msgid "Re-enable the link"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:88
+msgid "Re-run setup"
+msgstr ""
+
+#: includes/models/class-api-keys.php:41
+msgid "Read"
+msgstr ""
+
+#: includes/admin/class-forms.php:766
+msgid "Reading deleted."
+msgstr ""
+
+#: includes/telegram/class-commands.php:804, includes/admin/class-forms.php:748
+msgid "Reading saved."
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:156
+msgid "Readings"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:150
+msgid "Reason"
+msgstr ""
+
+#: templates/portal/sections.php:297
+msgid "Reason:"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1165
+msgid "Reason? Send - to leave it empty."
+msgstr ""
+
+#: includes/class-demo.php:203
+msgid "Rebuild 12 product pages"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:198
+msgid "Recent portal views"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:215, includes/admin/class-client-plan.php:367
+msgid "Recurrence"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:373
+msgid "Recurrence day"
+msgstr ""
+
+#: includes/telegram/class-commands.php:570, includes/admin/class-client-links.php:119
+msgid "Regenerate"
+msgstr ""
+
+#: includes/admin/class-client-budget.php:56, templates/portal/sections.php:450, templates/portal/sections.php:477
+msgid "Remaining"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:131
+msgid "Remaining steps for the active client"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:222
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:36
+msgid "Reports"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:102
+msgid "Restore the four default templates"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:148, templates/portal/sections.php:283
+msgid "Result"
+msgstr ""
+
+#: includes/telegram/class-commands.php:911
+msgid "Result? Send - if it is still running."
+msgstr ""
+
+#: templates/portal/sections.php:383, templates/portal/report.php:101
+msgid "Results"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:35
+msgid "Reusable plans: phases, tasks and KPI definitions."
+msgstr ""
+
+#: includes/class-demo.php:306
+msgid "Revenue is up 18% against the baseline. The cart flow is the biggest single win so far."
+msgstr ""
+
+#: includes/class-demo.php:213
+msgid "Review ad budget internally"
+msgstr ""
+
+#: includes/class-demo.php:201
+msgid "Review analytics and ad accounts"
+msgstr ""
+
+#: includes/models/class-templates.php:262
+msgid "Review creative performance"
+msgstr ""
+
+#: includes/models/class-templates.php:250
+msgid "Review the account structure"
+msgstr ""
+
+#: includes/telegram/class-commands.php:574, includes/admin/class-client-links.php:128, includes/admin/class-api-keys-screen.php:100
+msgid "Revoke"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:135
+msgid "Revoke the link"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:103
+msgid "Revoked"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:43
+msgid "Rewrite rules are refreshed automatically when this changes."
+msgstr ""
+
+#: includes/class-demo.php:210
+msgid "Run a landing page test"
+msgstr ""
+
+#: includes/class-helpers.php:753
+msgid "SEO"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:131, includes/admin/class-client-budget.php:82
+msgid "Save"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:258
+msgid "Save KPI"
+msgstr ""
+
+#: includes/telegram/class-setup.php:251, includes/telegram/class-setup.php:368
+msgid "Save a bot token first."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:64
+msgid "Save and configure"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:446
+msgid "Save appearance"
+msgstr ""
+
+#: includes/admin/class-menu.php:360
+msgid "Save assignments"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:131
+msgid "Save case study"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:240
+msgid "Save client"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:185
+msgid "Save settings"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:386
+msgid "Save task"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:62
+msgid "Save template"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:217
+msgid "Save update"
+msgstr ""
+
+#: includes/admin/class-menu.php:193
+msgid "Saved"
+msgstr ""
+
+#: includes/telegram/class-files.php:98
+msgid "Saved and attached to \"%s\"."
+msgstr ""
+
+#: includes/telegram/class-files.php:136
+msgid "Saved to the media library. Which task should it go to?"
+msgstr ""
+
+#: includes/class-demo.php:182
+msgid "Scale"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:203, includes/admin/class-client-plan.php:355
+msgid "Scope"
+msgstr ""
+
+#: includes/class-demo.php:286
+msgid "Scope agreed and access handed over."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:209, includes/admin/class-clients-list.php:212
+msgid "Scope of the package"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:53, includes/admin/class-api-keys-screen.php:85
+msgid "Scopes"
+msgstr ""
+
+#: includes/class-privacy.php:123, includes/admin/class-client-feedback.php:53
+msgid "Score"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:60
+msgid "Search"
+msgstr ""
+
+#: includes/class-case-study.php:50
+msgid "Search case studies"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:64
+msgid "Search clients"
+msgstr ""
+
+#: includes/admin/class-today-screen.php:58, includes/admin/class-today-screen.php:59
+msgid "Search clients, tasks and KPIs"
+msgstr ""
+
+#: includes/telegram/class-commands.php:617, includes/admin/class-today-screen.php:78
+msgid "Search results"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:147
+msgid "Search tasks and updates"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:58
+msgid "Search, filter and open a client workspace."
+msgstr ""
+
+#: includes/class-portal-themes.php:475
+msgid "Secondary text such as dates and captions"
+msgstr ""
+
+#: includes/admin/class-forms.php:1232
+msgid "Send /start %s to the bot within 10 minutes."
+msgstr ""
+
+#: includes/telegram/class-commands.php:718, includes/telegram/class-commands.php:755, includes/telegram/class-commands.php:766
+msgid "Send a date like 2026-12-20, or - to skip."
+msgstr ""
+
+#: includes/telegram/class-commands.php:785
+msgid "Send a number."
+msgstr ""
+
+#: includes/rest/class-controller.php:346
+msgid "Send a title or a body."
+msgstr ""
+
+#: includes/rest/class-controller.php:167
+msgid "Send an X-Masar-Key header."
+msgstr ""
+
+#: templates/portal/sections.php:557
+msgid "Send feedback"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:234
+msgid "Send phase and report emails to the contact email"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:91
+msgid "Send test message"
+msgstr ""
+
+#: includes/telegram/class-setup.php:387
+msgid "Send the code from your profile."
+msgstr ""
+
+#: includes/telegram/class-commands.php:809
+msgid "Send the event label as text."
+msgstr ""
+
+#: templates/portal/sections.php:146
+msgid "Send the file"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1103
+msgid "Send the file again first."
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:114
+msgid "Send the key in the X-Masar-Key header. The namespace is masar/v1."
+msgstr ""
+
+#: includes/telegram/class-commands.php:858
+msgid "Send the note as text."
+msgstr ""
+
+#: includes/telegram/class-commands.php:743
+msgid "Send the phase title as text."
+msgstr ""
+
+#: includes/telegram/class-commands.php:939
+msgid "Send the spent amount as a number."
+msgstr ""
+
+#: includes/telegram/class-commands.php:683
+msgid "Send the task title as text."
+msgstr ""
+
+#: includes/telegram/class-commands.php:839
+msgid "Send the update as text."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:236
+msgid "Send this client a weekly report email"
+msgstr ""
+
+#: includes/admin/class-menu.php:321
+msgid "Send this code to the bot within 10 minutes: %s"
+msgstr ""
+
+#: includes/class-helpers.php:315
+msgid "September"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:122
+msgid "Set"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:144
+msgid "Set health and reason"
+msgstr ""
+
+#: includes/admin/class-client-links.php:124
+msgid "Set password"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:135
+msgid "Set the working-on-now task"
+msgstr ""
+
+#: includes/models/class-templates.php:186
+msgid "Set up the campaign structure"
+msgstr ""
+
+#: includes/class-demo.php:204
+msgid "Set up three email flows"
+msgstr ""
+
+#: includes/admin/class-menu.php:63, includes/admin/class-menu.php:63, includes/admin/class-settings-screen.php:33
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-forms.php:1147
+msgid "Settings saved."
+msgstr ""
+
+#: includes/models/class-templates.php:150
+msgid "Setup and tracking"
+msgstr ""
+
+#: includes/models/class-templates.php:146
+msgid "Setup and tracking, creative and launch, then the first optimization round."
+msgstr ""
+
+#: includes/admin/class-forms.php:1185
+msgid "Setup completed."
+msgstr ""
+
+#: includes/admin/class-forms.php:1017
+msgid "Share page updated."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:136
+msgid "Shortcode:"
+msgstr ""
+
+#: includes/admin/class-client-links.php:51
+msgid "Show KPIs and charts"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:130
+msgid "Show absolute values next to the percentages"
+msgstr ""
+
+#: includes/admin/class-client-budget.php:43
+msgid "Show month"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:121
+msgid "Show percent change only, hide absolute numbers"
+msgstr ""
+
+#: includes/admin/class-client-links.php:53
+msgid "Show the budget"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:113, includes/admin/class-client-kpis.php:254
+msgid "Show this KPI in the portal"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:119
+msgid "Shown to clients in the portal footer, the before/after page and the weekly email. Leave empty to use the site name."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:206
+msgid "Shown to the client next to the health badge."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:99
+msgid "Site timezone. Sent to Telegram when linked, otherwise by email."
+msgstr ""
+
+#: templates/portal/layout.php:53
+msgid "Skip to content"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:245
+msgid "Snapshot"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:157
+msgid "Someone opened your Masar portal on %s."
+msgstr ""
+
+#: includes/admin/class-menu.php:194
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:501, includes/admin/class-client-kpis.php:161, includes/admin/class-activity-screen.php:66
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-client-budget.php:55, templates/portal/sections.php:449, templates/portal/report.php:157
+msgid "Spent"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:409
+msgid "Square, so it is also used as the phone app icon."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:109
+msgid "Stale KPI alert"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:577
+msgid "Stale KPIs"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:206
+msgid "Start date"
+msgstr ""
+
+#: includes/telegram/class-commands.php:749
+msgid "Start date? YYYY-MM-DD, or - to skip."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:199
+msgid "Start from template"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:190, includes/admin/class-client-links.php:81, includes/admin/class-clients-list.php:74
+msgid "Status"
+msgstr ""
+
+#: includes/class-portal-themes.php:465
+msgid "Status badge text, worst of the four states"
+msgstr ""
+
+#: includes/admin/class-forms.php:122
+msgid "Storage check: private. A probe file written to the storage folder was not reachable by URL."
+msgstr ""
+
+#: includes/class-helpers.php:754
+msgid "Store"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:54
+msgid "Structure (JSON)"
+msgstr ""
+
+#: templates/portal/sections.php:19
+msgid "Summary"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:507, includes/admin/class-activity-screen.php:79
+msgid "System"
+msgstr ""
+
+#: includes/class-charts.php:125, includes/admin/class-client-kpis.php:86, includes/admin/class-client-kpis.php:228
+msgid "Target"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:92, includes/admin/class-client-kpis.php:234
+msgid "Target date"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1407, includes/admin/class-forms.php:653
+msgid "Task created."
+msgstr ""
+
+#: includes/admin/class-forms.php:667
+msgid "Task deleted."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1227, includes/rest/class-controller.php:305, includes/admin/class-forms.php:642
+msgid "Task not found."
+msgstr ""
+
+#: includes/admin/class-forms.php:648
+msgid "Task saved."
+msgstr ""
+
+#: templates/portal/sections.php:212
+msgid "Task status in this phase"
+msgstr ""
+
+#: includes/telegram/class-commands.php:75
+msgid "Task title? Send it now, or /cancel."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:107
+msgid "Tasks"
+msgstr ""
+
+#: includes/class-monthly-wins.php:129
+msgid "Tasks completed"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:277
+msgid "Team members"
+msgstr ""
+
+#: includes/models/class-templates.php:50
+msgid "Technical audit"
+msgstr ""
+
+#: includes/class-helpers.php:811, includes/admin/class-menu.php:300
+msgid "Telegram"
+msgstr ""
+
+#: includes/admin/class-menu.php:59, includes/admin/class-menu.php:59
+msgid "Telegram Bot"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:36
+msgid "Telegram bot"
+msgstr ""
+
+#: includes/telegram/class-files.php:176
+msgid "Telegram did not return the file."
+msgstr ""
+
+#: includes/telegram/class-api.php:54
+msgid "Telegram rejected the request."
+msgstr ""
+
+#: includes/telegram/class-setup.php:142
+msgid "Telegram rejected the token: %s"
+msgstr ""
+
+#: includes/telegram/class-api.php:51
+msgid "Telegram returned an unreadable response."
+msgstr ""
+
+#: includes/admin/class-forms.php:1248
+msgid "Telegram unlinked."
+msgstr ""
+
+#: includes/admin/class-forms.php:1077
+msgid "Template created."
+msgstr ""
+
+#: includes/admin/class-forms.php:1088
+msgid "Template deleted."
+msgstr ""
+
+#: includes/admin/class-forms.php:1074
+msgid "Template saved."
+msgstr ""
+
+#: includes/admin/class-menu.php:58, includes/admin/class-menu.php:58, includes/admin/class-templates-screen.php:35
+msgid "Templates"
+msgstr ""
+
+#: includes/class-demo.php:211
+msgid "Test bundle pricing"
+msgstr ""
+
+#: includes/admin/class-forms.php:1199
+msgid "Test message sent."
+msgstr ""
+
+#: includes/class-demo.php:307
+msgid "Test: free shipping over 750 EGP"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:55
+msgid "Testimonial"
+msgstr ""
+
+#: includes/class-portal-themes.php:371
+msgid "Text on the brand colour"
+msgstr ""
+
+#: templates/portal/sections.php:78
+msgid "Thank you. It is marked as done on our side and we will pick it up from here."
+msgstr ""
+
+#: templates/portal/sections.php:525
+msgid "Thank you. Your feedback was saved."
+msgstr ""
+
+#: templates/portal/sections.php:80
+msgid "Thank you. Your question reached us and we will answer it here."
+msgstr ""
+
+#: includes/models/class-kpi-readings.php:59
+msgid "That KPI does not exist."
+msgstr ""
+
+#: includes/telegram/class-setup.php:398
+msgid "That account cannot use Masar."
+msgstr ""
+
+#: includes/class-logger.php:105, includes/class-logger.php:119
+msgid "That action cannot be undone."
+msgstr ""
+
+#: includes/class-logger.php:100
+msgid "That action was already undone."
+msgstr ""
+
+#: includes/rest/class-controller.php:189, includes/models/class-templates.php:399, includes/admin/class-client-screen.php:53
+msgid "That client does not exist."
+msgstr ""
+
+#: includes/telegram/class-setup.php:391, includes/telegram/class-setup.php:395
+msgid "That code is invalid or expired."
+msgstr ""
+
+#: includes/telegram/class-setup.php:133
+msgid "That does not look like a bot token. It looks like 123456:ABC-DEF…"
+msgstr ""
+
+#: templates/portal/sections.php:92
+msgid "That file could not be sent. Check its type and size, then try again."
+msgstr ""
+
+#: includes/class-uploads.php:556
+msgid "That file is empty."
+msgstr ""
+
+#: includes/class-uploads.php:564
+msgid "That file is larger than %s MB."
+msgstr ""
+
+#: includes/telegram/class-files.php:76
+msgid "That file is larger than the 20 MB bot limit."
+msgstr ""
+
+#: includes/class-uploads.php:696
+msgid "That file is no longer available."
+msgstr ""
+
+#: includes/admin/class-forms.php:1321
+msgid "That file is not a valid Masar export."
+msgstr ""
+
+#: includes/portal/class-route.php:446, includes/admin/class-forms.php:70
+msgid "That file is not available."
+msgstr ""
+
+#: includes/class-uploads.php:572
+msgid "That file type is not accepted."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1339
+msgid "That flow expired. Start again with /add."
+msgstr ""
+
+#: templates/portal/sections.php:90
+msgid "That is a lot of files in one hour. Please try again later."
+msgstr ""
+
+#: templates/portal/sections.php:82
+msgid "That is a lot of updates in one hour. Please try again later."
+msgstr ""
+
+#: includes/rest/class-controller.php:171
+msgid "That key is invalid or revoked."
+msgstr ""
+
+#: includes/class-logger.php:97
+msgid "That log entry no longer exists."
+msgstr ""
+
+#: includes/models/class-snapshots.php:79
+msgid "That month is already locked."
+msgstr ""
+
+#: includes/rest/class-controller.php:273
+msgid "That project does not belong to the client."
+msgstr ""
+
+#: includes/models/class-templates.php:395
+msgid "That template does not exist."
+msgstr ""
+
+#: templates/portal/sections.php:84
+msgid "That update could not be saved. Reload the page and try again."
+msgstr ""
+
+#: includes/class-uploads.php:552
+msgid "That upload could not be read."
+msgstr ""
+
+#: includes/admin/class-forms.php:707
+msgid "The KPI needs a name."
+msgstr ""
+
+#: includes/rest/class-telegram-webhook.php:57
+msgid "The bot is not configured."
+msgstr ""
+
+#: includes/admin/class-forms.php:388
+msgid "The client could not be cloned."
+msgstr ""
+
+#: includes/admin/class-forms.php:355
+msgid "The client could not be created."
+msgstr ""
+
+#: includes/admin/class-forms.php:341
+msgid "The client needs a name."
+msgstr ""
+
+#: includes/class-demo.php:163
+msgid "The demo client could not be created."
+msgstr ""
+
+#: includes/admin/class-forms.php:823
+msgid "The event needs a label."
+msgstr ""
+
+#: templates/portal/sections.php:88
+msgid "The file arrived. Thank you."
+msgstr ""
+
+#: includes/telegram/class-api.php:160
+msgid "The file could not be downloaded."
+msgstr ""
+
+#: includes/class-uploads.php:577, includes/class-uploads.php:603, includes/class-uploads.php:616
+msgid "The file could not be stored."
+msgstr ""
+
+#: includes/portal/class-route.php:569
+msgid "The form expired. Please reload the page."
+msgstr ""
+
+#: includes/portal/class-auth.php:135
+msgid "The form expired. Please try again."
+msgstr ""
+
+#: includes/class-demo.php:309
+msgid "The full plan with the quarter timeline."
+msgstr ""
+
+#: includes/admin/class-forms.php:958
+msgid "The link could not be created."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:401
+msgid "The logo comes from the Logo field above. Without one, the client name shows as initials."
+msgstr ""
+
+#: templates/portal/sections.php:68
+msgid "The next step will appear here."
+msgstr ""
+
+#: includes/admin/class-forms.php:997
+msgid "The page could not be created."
+msgstr ""
+
+#: includes/admin/class-forms.php:1007
+msgid "The page does not exist yet."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:218
+msgid "The phase \"%s\" is complete. Open your portal to see what is next."
+msgstr ""
+
+#: includes/admin/class-forms.php:552
+msgid "The phase needs a title."
+msgstr ""
+
+#: includes/portal/class-route.php:306
+msgid "The portal template is missing."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:475
+msgid "The preview shows this client’s real data and is never counted as a visit."
+msgstr ""
+
+#: includes/admin/class-forms.php:510
+msgid "The project needs a title."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:255
+msgid "The report for %s is locked and ready to read."
+msgstr ""
+
+#: includes/models/class-nps.php:77
+msgid "The score must be between 0 and 10."
+msgstr ""
+
+#: includes/portal/class-route.php:329
+msgid "The share page template is missing."
+msgstr ""
+
+#: includes/class-uploads.php:386
+msgid "The storage folder %s sits inside the site root. Server rules decide whether it is served, so move it outside the site root in Settings."
+msgstr ""
+
+#: includes/class-uploads.php:373
+msgid "The storage folder could not be created at %s, so client uploads are refused until it exists."
+msgstr ""
+
+#: includes/admin/class-forms.php:1062
+msgid "The structure must be valid JSON."
+msgstr ""
+
+#: includes/admin/class-forms.php:629
+msgid "The task needs a title."
+msgstr ""
+
+#: includes/admin/class-forms.php:1070
+msgid "The template needs a name."
+msgstr ""
+
+#: includes/admin/class-forms.php:904
+msgid "The update could not be saved."
+msgstr ""
+
+#: includes/telegram/class-setup.php:273
+msgid "The webhook could not be set: %s"
+msgstr ""
+
+#: includes/telegram/class-commands.php:421
+msgid "There are no open tasks."
+msgstr ""
+
+#: includes/telegram/class-bot.php:90
+msgid "This bot is private. Ask your account manager for an invite code."
+msgstr ""
+
+#: includes/telegram/class-commands.php:363, includes/telegram/class-commands.php:397, includes/telegram/class-commands.php:497
+msgid "This client has no project yet."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1243
+msgid "This is now the working-on-now task."
+msgstr ""
+
+#: includes/rest/class-controller.php:192
+msgid "This key is limited to another client."
+msgstr ""
+
+#: includes/rest/class-controller.php:152
+msgid "This key is missing the required scope."
+msgstr ""
+
+#: templates/portal/not-found.php:20
+msgid "This link is not available. Please ask your account manager for a new one."
+msgstr ""
+
+#: templates/portal/before-after.php:56
+msgid "This page is read only and is not indexed. The link can be revoked at any time."
+msgstr ""
+
+#: templates/portal/password.php:38
+msgid "This portal is protected. Enter the password you received."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:183
+msgid "Three letter code such as EGP, SAR, AED or USD."
+msgstr ""
+
+#: templates/portal/sections.php:262
+msgid "Timeline"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:50, includes/admin/class-client-updates.php:197, includes/admin/class-client-plan.php:166
+msgid "Title"
+msgstr ""
+
+#: includes/telegram/class-commands.php:322, includes/admin/class-today-screen.php:35, includes/admin/class-menu.php:56
+msgid "Today"
+msgstr ""
+
+#: templates/portal/layout.php:98
+msgid "Toggle dark mode"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:44, includes/admin/class-telegram-screen.php:73
+msgid "Token"
+msgstr ""
+
+#: includes/portal/class-auth.php:137
+msgid "Too many attempts. Please wait 15 minutes and try again."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:31, includes/admin/class-menu.php:62, includes/admin/class-menu.php:62
+msgid "Tools"
+msgstr ""
+
+#: templates/portal/sections.php:465
+msgid "Total"
+msgstr ""
+
+#: includes/class-demo.php:287
+msgid "Twelve pages rebuilt and published."
+msgstr ""
+
+#: includes/class-demo.php:289
+msgid "Two steps removed on mobile."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:38, includes/admin/class-client-updates.php:185
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:88
+msgid "Undo"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:148
+msgid "Undo my last action"
+msgstr ""
+
+#: includes/admin/class-activity-screen.php:85
+msgid "Undone"
+msgstr ""
+
+#: includes/telegram/class-commands.php:661
+msgid "Undone: %s"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:177
+msgid "Uninstall"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:55, includes/admin/class-client-kpis.php:197
+msgid "Unit"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:324
+msgid "Unknown KPI: %s"
+msgstr ""
+
+#: includes/admin/class-forms.php:273
+msgid "Unknown action."
+msgstr ""
+
+#: includes/telegram/class-commands.php:155
+msgid "Unknown command. Send /help."
+msgstr ""
+
+#: includes/admin/class-ajax.php:66
+msgid "Unknown lane."
+msgstr ""
+
+#: includes/admin/class-forms.php:452, includes/admin/class-ajax.php:98
+msgid "Unknown status."
+msgstr ""
+
+#: includes/admin/class-menu.php:334
+msgid "Unlink"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:150
+msgid "Unlink this chat"
+msgstr ""
+
+#: includes/telegram/class-bot.php:171
+msgid "Unlinked. Send a new code from your profile to connect again."
+msgstr ""
+
+#: includes/class-helpers.php:768
+msgid "Update"
+msgstr ""
+
+#: includes/admin/class-forms.php:935
+msgid "Update deleted."
+msgstr ""
+
+#: includes/telegram/class-commands.php:852, includes/telegram/class-commands.php:1298
+msgid "Update published to the portal."
+msgstr ""
+
+#: includes/admin/class-forms.php:920
+msgid "Update published."
+msgstr ""
+
+#: includes/admin/class-forms.php:899
+msgid "Update saved."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:143
+msgid "Update spent for this month"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:118, includes/admin/class-client-screen.php:34
+msgid "Updates"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:43
+msgid "Upload a JSON file produced by the export above. Existing rows are skipped by id."
+msgstr ""
+
+#: includes/admin/class-client-updates.php:110
+msgid "Uploaded to the media library and shown to the client as downloads."
+msgstr ""
+
+#: includes/telegram/class-commands.php:737
+msgid "Use the buttons above to choose the scope."
+msgstr ""
+
+#: includes/telegram/class-commands.php:989
+msgid "Use the buttons above to choose what to do."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:379, includes/admin/class-client-screen.php:393
+msgid "Use the theme default"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:63
+msgid "Used for new clients until you pick a theme on the client screen."
+msgstr ""
+
+#: includes/admin/class-clients-list.php:176
+msgid "Used for portal and report notifications when enabled."
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:107, includes/admin/class-activity-screen.php:63
+msgid "User"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:160
+msgid "Value"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:146, templates/portal/sections.php:281
+msgid "Variant A"
+msgstr ""
+
+#: includes/telegram/class-commands.php:899
+msgid "Variant A?"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:147, templates/portal/sections.php:282
+msgid "Variant B"
+msgstr ""
+
+#: includes/telegram/class-commands.php:905
+msgid "Variant B?"
+msgstr ""
+
+#: includes/models/class-templates.php:161
+msgid "Verify pixel and Conversions API"
+msgstr ""
+
+#: includes/models/class-templates.php:256
+msgid "Verify tracking and attribution"
+msgstr ""
+
+#: includes/admin/class-client-links.php:135
+msgid "View history"
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:139
+msgid "View page"
+msgstr ""
+
+#: includes/admin/class-client-links.php:80
+msgid "Views"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:113
+msgid "Views in the last 30 days"
+msgstr ""
+
+#: includes/admin/class-client-updates.php:44, includes/admin/class-client-updates.php:191, includes/admin/class-client-events.php:62
+msgid "Visibility"
+msgstr ""
+
+#: includes/admin/class-client-kpis.php:111, includes/admin/class-client-kpis.php:252
+msgid "Visible to client"
+msgstr ""
+
+#: includes/admin/class-client-links.php:46
+msgid "Visitors must enter it once; the session is remembered for 30 days."
+msgstr ""
+
+#: includes/class-helpers.php:810
+msgid "WP Admin"
+msgstr ""
+
+#: templates/portal/sections.php:104
+msgid "Waiting %s day"
+msgstr ""
+
+#: includes/class-helpers.php:691
+msgid "Waiting on client"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:102
+msgid "Waiting on client alert"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:264
+msgid "Waiting on client: %s"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:562, includes/admin/class-today-screen.php:167, includes/admin/class-today-screen.php:173
+msgid "Waiting on clients"
+msgstr ""
+
+#: includes/class-demo.php:209
+msgid "Waiting on product photos from the client"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:141
+msgid "Waiting on the client"
+msgstr ""
+
+#: templates/portal/sections.php:75
+msgid "Waiting on you"
+msgstr ""
+
+#: includes/class-weekly-report.php:160
+msgid "Waiting on you: %s item"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:74
+msgid "Webhook"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:56
+msgid "Webhook (recommended, needs HTTPS)"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:75
+msgid "Webhook URL"
+msgstr ""
+
+#: includes/class-helpers.php:755
+msgid "Website"
+msgstr ""
+
+#: includes/models/class-templates.php:337
+msgid "Website admin access"
+msgstr ""
+
+#: includes/class-demo.php:306
+msgid "Week 6 summary"
+msgstr ""
+
+#: includes/class-helpers.php:784
+msgid "Weekly"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:142
+msgid "Weekly client report"
+msgstr ""
+
+#: includes/class-demo.php:288
+msgid "Welcome, abandoned cart and win-back."
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:71
+msgid "Western digits (1234)"
+msgstr ""
+
+#: includes/telegram/class-commands.php:149
+msgid "What are you looking for?"
+msgstr ""
+
+#: includes/class-case-study.php:271, templates/portal/report.php:129
+msgid "What happened"
+msgstr ""
+
+#: templates/portal/sections.php:487
+msgid "What is included"
+msgstr ""
+
+#: includes/telegram/class-bot.php:202
+msgid "What should I do with this?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:122
+msgid "What was decided?"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:498, includes/admin/class-activity-screen.php:62
+msgid "When"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:155
+msgid "When the weekly report email goes out to clients who have it switched on."
+msgstr ""
+
+#: includes/telegram/class-commands.php:482
+msgid "Which KPI?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:308
+msgid "Which client are you working on?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:1356
+msgid "Which lane?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:712
+msgid "Which phase?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:411
+msgid "Which task are you working on now?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:410
+msgid "Which task is done?"
+msgstr ""
+
+#: includes/telegram/class-commands.php:412
+msgid "Which task is waiting on the client?"
+msgstr ""
+
+#: includes/admin/class-settings-screen.php:116
+msgid "White-label"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:499
+msgid "Who"
+msgstr ""
+
+#: includes/telegram/class-commands.php:877
+msgid "Why? Send the reason."
+msgstr ""
+
+#: templates/portal/sections.php:30
+msgid "Working on now"
+msgstr ""
+
+#: includes/models/class-api-keys.php:42
+msgid "Write KPI readings"
+msgstr ""
+
+#: includes/models/class-api-keys.php:43
+msgid "Write tasks"
+msgstr ""
+
+#: includes/class-demo.php:202
+msgid "Write the growth plan"
+msgstr ""
+
+#: includes/telegram/class-commands.php:115
+msgid "Write the internal note. The client never sees it."
+msgstr ""
+
+#: includes/telegram/class-commands.php:108
+msgid "Write the update the client will see."
+msgstr ""
+
+#: includes/models/class-api-keys.php:44
+msgid "Write updates"
+msgstr ""
+
+#: includes/portal/class-auth.php:148
+msgid "Wrong password. Please try again."
+msgstr ""
+
+#: includes/admin/class-forms.php:61, includes/admin/class-forms.php:75
+msgid "You are not allowed to open this file."
+msgstr ""
+
+#: includes/admin/class-today-screen.php:29
+msgid "You are not allowed to open this page."
+msgstr ""
+
+#: includes/admin/class-client-feedback.php:141
+msgid "You can also add the Masar Case Study block in the editor."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1232
+msgid "You cannot change that task."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1042
+msgid "You cannot open that client."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1085
+msgid "You cannot open that project."
+msgstr ""
+
+#: includes/telegram/class-commands.php:1098
+msgid "You cannot open that task."
+msgstr ""
+
+#: includes/admin/class-forms.php:90, includes/admin/class-forms.php:115, includes/admin/class-forms.php:160
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/admin/class-forms.php:148, includes/admin/class-forms.php:291, includes/admin/class-forms.php:346
+msgid "You do not have permission to edit this client."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:57, includes/admin/class-menu.php:88
+msgid "You do not have permission to view this client."
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:27, includes/admin/class-clients-list.php:29, includes/admin/class-telegram-screen.php:28
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: templates/portal/sections.php:555
+msgid "You may use this as a testimonial"
+msgstr ""
+
+#: templates/portal/sections.php:531
+msgid "You rated this month %s out of 10. Thank you."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:106
+msgid "You receive this email because email notifications are enabled for your client portal. Ask your account manager to turn them off."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:251
+msgid "Your monthly report is ready"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:153
+msgid "Your portal was opened"
+msgstr ""
+
+#: includes/class-weekly-report.php:76
+msgid "Your weekly report — %s"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:345
+msgid "[%1$s] %2$s replied in the portal"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:620
+msgid "[%s] Masar daily digest"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:510
+msgid "[%s] Masar portal engagement alert"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:564
+msgid "days"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:532
+msgid "fails AA (needs 4.5:1)"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:128
+msgid "hidden, percentages only"
+msgstr ""
+
+#: includes/admin/class-api-keys-screen.php:49
+msgid "n8n nightly sync"
+msgstr ""
+
+#: includes/admin/class-client-links.php:105, includes/admin/class-telegram-screen.php:78
+msgid "never"
+msgstr ""
+
+#: includes/admin/class-client-links.php:123
+msgid "new password"
+msgstr ""
+
+#: includes/admin/class-client-links.php:100, includes/admin/class-client-links.php:101, includes/admin/class-client-links.php:102
+msgid "no"
+msgstr ""
+
+#: includes/admin/class-dashboard.php:64
+msgid "no phase"
+msgstr ""
+
+#: includes/admin/class-tools-screen.php:61, includes/admin/class-tools-screen.php:62
+msgid "not run"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:73
+msgid "not set"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:532
+msgid "passes AA"
+msgstr ""
+
+#: includes/admin/class-templates-screen.php:59
+msgid "phases[] with title, offset (days from start), duration (days) and tasks[] with title, lane, due_offset and visibility. Optional kpis[]."
+msgstr ""
+
+#: includes/admin/class-client-screen.php:128
+msgid "shown"
+msgstr ""
+
+#: includes/admin/class-client-screen.php:508
+msgid "undone"
+msgstr ""
+
+#: includes/admin/class-telegram-screen.php:114
+msgid "unlinked"
+msgstr ""
+
+#: includes/telegram/class-commands.php:563
+msgid "views"
+msgstr ""
+
+#: templates/portal/sections.php:351, templates/portal/sections.php:400
+msgid "vs baseline"
+msgstr ""
+
+#: includes/admin/class-client-links.php:100, includes/admin/class-client-links.php:101, includes/admin/class-client-links.php:102
+msgid "yes"
+msgstr ""
+
+#: includes/class-helpers.php:555
+msgid "— All projects —"
+msgstr ""
+
+#: includes/admin/class-client-plan.php:81
+msgid "— No phase —"
+msgstr ""
+
+#: includes/admin/class-clients-list.php:150
+msgid "— No template —"
+msgstr ""
+
+#: includes/class-helpers.php:537
+msgid "— Select client —"
+msgstr ""
+
+#: includes/class-helpers.php:571
+msgid "— Unassigned —"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:373
+msgid "⏰ <b>%1$s</b> is overdue for %2$s (%3$s days)."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:385
+msgid "⏰ Postpone 1 day"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:312
+msgid "✅ %1$s marked \"%2$s\" done"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:183
+msgid "✅ <b>%1$s</b> done for %2$s."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:381
+msgid "✅ Done"
+msgstr ""
+
+#: includes/notifications/class-notifier.php:306
+msgid "❓ %1$s asked about \"%2$s\""
+msgstr ""
+
+#: includes/notifications/class-notifier.php:281
+msgid "⭐ <b>%1$s</b> left a score of %2$s/10."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:206
+msgid "🏁 Phase <b>%1$s</b> completed for %2$s."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:133
+msgid "👀 <b>%1$s</b> opened the portal (%2$s)."
+msgstr ""
+
+#: includes/notifications/class-notifier.php:413
+msgid "📎 %1$s sent \"%2$s\" on \"%3$s\""
+msgstr ""
+
+#: includes/notifications/class-notifier.php:243
+msgid "🔒 Report locked for %1$s · %2$s."
+msgstr ""
+
+#: includes/admin/class-forms.php
+msgid "Update not found."
+msgstr ""
+
+#: includes/admin/class-forms.php
+#: includes/telegram/class-commands.php
+msgid "You do not have permission to undo that action."
+msgstr ""
+
+#: includes/rest/class-controller.php
+msgid "Send at most 1000 readings per request."
+msgstr ""
+
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Regenerate \"%s\"? The current link stops working right away and the client needs the new one."
+msgstr ""
+
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Revoke \"%s\"? The client loses access through this link right away."
+msgstr ""
+
+#: includes/telegram/class-commands.php
+msgid "Yes, regenerate"
+msgstr ""
+
+#: includes/telegram/class-commands.php
+msgid "Yes, revoke"
+msgstr ""
+
+#. translators: 1: link to the plugin page, 2: link to the developer website.
+#: includes/admin/class-menu.php
+msgid "%1$s is free, made by %2$s."
+msgstr ""
+
+#: includes/admin/class-menu.php
+msgid "Ahmed Abdelhamed"
+msgstr ""
+
+#: includes/admin/class-menu.php
+msgid "Documentation"
+msgstr ""
