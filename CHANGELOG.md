@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.3
+
+- Client files are now stored in the plugin's own folder inside uploads, with random folder and file names and deny rules. Files from an earlier version are moved there, and an original is deleted only after its copy is verified.
+- Client files are private media items, so they no longer appear in the public media REST list and never get a public URL.
+- The storage folder setting is removed. The storage check runs only when you press the button in Tools.
+- Activation creates no folders and sends no requests.
+- The "Powered by" line on client pages is now optional and off by default.
+- Every submitted value is sanitized when it is read, and imported JSON is sanitized before it is saved.
+- Fix: JSON import was refused by the WordPress file type check. Import files are now read from the temporary folder and never copied to uploads.
+- The longer PHP time limit applies only to a Telegram file download.
+- Storage notices appear only on the plugin's own screens.
+- Fix: the KPI charts in the admin client workspace are drawn again.
+- Updated Chart.js to 4.6.3 and chartjs-plugin-annotation to 3.1.0.
+
 ## 1.5.2
 
 - Security: a team member can no longer change phases, tasks, KPIs, updates, budgets or portal links of a client that is not assigned to them by sending another client's item id.

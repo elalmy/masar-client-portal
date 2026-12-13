@@ -41,8 +41,6 @@ final class Installer {
 	 * @return void
 	 */
 	public static function install() {
-		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-
 		global $wpdb;
 		$charset = $wpdb->get_charset_collate();
 		$p       = $wpdb->prefix . 'masar_';
@@ -369,6 +367,7 @@ final class Installer {
  KEY key_hash (key_hash)
 ) {$charset};";
 
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		foreach ( $schema as $statement ) {
 			dbDelta( $statement );
 		}
@@ -381,11 +380,11 @@ final class Installer {
 		self::add_column( 'clients', 'upload_dir', "varchar(32) NOT NULL DEFAULT ''" );
 		self::add_column( 'attachments', 'access_link_id', 'bigint(20) unsigned NOT NULL DEFAULT 0' );
 
-		// Private client files live outside the site root; move any that an
-		// earlier build left inside uploads, then prove the folder is unreachable.
-		Uploads::ensure_base();
+		// Bring files an earlier version stored elsewhere into uploads. A new
+		// install has none, so activation writes no files and sends no requests.
+		delete_option( Uploads::OPTION_ERROR );
+		delete_option( Uploads::OPTION_PROBE );
 		Uploads::migrate_legacy();
-		Uploads::probe();
 
 		Roles::install();
 		self::install_options();

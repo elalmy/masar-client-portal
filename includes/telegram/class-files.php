@@ -164,10 +164,6 @@ final class Files {
 	 * @return int|\WP_Error
 	 */
 	private static function save( array $file, $caption = '' ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
 		$info = Api::get_file( $file['file_id'] );
 		if ( is_wp_error( $info ) ) {
 			return $info;
@@ -187,6 +183,10 @@ final class Files {
 			'tmp_name' => $tmp,
 		);
 
+		// media_handle_sideload() lives in media.php and calls into the other two.
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$attachment_id = media_handle_sideload( $sideload, 0, $caption );
 		if ( is_wp_error( $attachment_id ) ) {
 			wp_delete_file( $tmp );

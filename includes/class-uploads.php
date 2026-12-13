@@ -13,7 +13,7 @@ use Masar\Models\Clients;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Stores files a client sends from the portal outside the public library.
+ * Stores files a client sends from the portal in a protected uploads folder.
  */
 final class Uploads {
 
@@ -21,6 +21,11 @@ final class Uploads {
 	 * Uploads one link may send per hour.
 	 */
 	const RATE_LIMIT = 10;
+
+	/**
+	 * Folder inside the uploads directory, named after the plugin slug.
+	 */
+	const FOLDER = 'masar-client-portal';
 
 	/**
 	 * Attachment meta key holding the owning client id.
@@ -46,6 +51,15 @@ final class Uploads {
 	 * Option holding the base path when it could not be created.
 	 */
 	const OPTION_ERROR = 'masar_upload_base_error';
+
+	/**
+	 * Register hooks.
+	 *
+	 * @return void
+	 */
+	public static function init() {
+		add_filter( 'wp_get_attachment_url', array( __CLASS__, 'hide_url' ), 10, 2 );
+	}
 
 	/**
 	 * File types a client may send.
@@ -117,42 +131,28 @@ final class Uploads {
 	/**
 	 * Storage base for private client files.
 	 *
-	 * Defaults to a directory beside the WordPress root, which no web server
-	 * serves, because a guard file only works where the server reads it.
+	 * Always the plugin's own folder inside the uploads directory, resolved at
+	 * runtime so custom and multisite upload locations are respected.
 	 *
 	 * @return string Absolute path without a trailing slash.
 	 */
 	public static function base() {
-		$custom = trim( (string) Settings::get( 'upload_base', '' ) );
+		$uploads = wp_upload_dir( null, false );
 
-		if ( '' !== $custom ) {
-			return rtrim( wp_normalize_path( $custom ), '/' );
-		}
-
-		// One folder per install, so two sites beside each other never share a
-		// private folder and one site's files can never surface on the other.
-		$suffix = substr( md5( untrailingslashit( wp_normalize_path( ABSPATH ) ) ), 0, 10 );
-
-		return rtrim( wp_normalize_path( dirname( untrailingslashit( ABSPATH ) ) ), '/' ) . '/masar-private-' . $suffix;
+		return untrailingslashit( wp_normalize_path( $uploads['basedir'] ) ) . '/' . self::FOLDER;
 	}
 
 	/**
 	 * Create the storage base and its guards.
 	 *
+	 * Runs on the first client upload, never on activation.
+	 *
 	 * @return bool
 	 */
 	public static function ensure_base() {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-
 		$base = self::base();
 
-		if ( ! is_dir( $base ) && ! wp_mkdir_p( $base ) ) {
-			update_option( self::OPTION_ERROR, $base );
-
-			return false;
-		}
-
-		if ( ! wp_is_writable( $base ) ) {
+		if ( ( ! is_dir( $base ) && ! wp_mkdir_p( $base ) ) || ! wp_is_writable( $base ) ) {
 			update_option( self::OPTION_ERROR, $base );
 
 			return false;
@@ -162,6 +162,29 @@ final class Uploads {
 		self::guard( $base );
 
 		return true;
+	}
+
+	/**
+	 * Whether a path sits inside the plugin's storage folder.
+	 *
+	 * @param string $path Path.
+	 * @return bool
+	 */
+	public static function in_storage( $path ) {
+		$path = wp_normalize_path( (string) $path );
+
+		return false === strpos( $path, '..' ) && 0 === strpos( $path, self::base() . '/' );
+	}
+
+	/**
+	 * Never hand out a direct URL for a private client file.
+	 *
+	 * @param string $url           Attachment URL.
+	 * @param int    $attachment_id Attachment id.
+	 * @return string
+	 */
+	public static function hide_url( $url, $attachment_id ) {
+		return get_post_meta( (int) $attachment_id, self::META_PRIVATE, true ) ? '' : $url;
 	}
 
 	/**
@@ -187,168 +210,54 @@ final class Uploads {
 	}
 
 	/**
-	 * Origin of the site URL.
+	 * Write a probe file to the storage folder and request it by URL.
 	 *
-	 * @return string
-	 */
-	private static function origin() {
-		$parts = wp_parse_url( home_url() );
-		$host  = isset( $parts['host'] ) ? $parts['host'] : '';
-		$port  = isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '';
-		$https = isset( $parts['scheme'] ) && 'https' === $parts['scheme'];
-
-		return ( $https ? 'https://' : 'http://' ) . $host . $port;
-	}
-
-	/**
-	 * Document root as the running server sees it.
-	 *
-	 * @return string
-	 */
-	private static function docroot() {
-		$root = isset( $_SERVER['DOCUMENT_ROOT'] ) ? wp_unslash( (string) $_SERVER['DOCUMENT_ROOT'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- filesystem path.
-
-		return '' === $root ? '' : rtrim( wp_normalize_path( $root ), '/' );
-	}
-
-	/**
-	 * Whether a path sits inside the document root.
-	 *
-	 * @param string $path Path.
-	 * @return bool
-	 */
-	public static function inside_web_root( $path ) {
-		$path = wp_normalize_path( (string) $path );
-		$root = self::docroot();
-
-		if ( '' === $root ) {
-			$root = rtrim( wp_normalize_path( ABSPATH ), '/' );
-		}
-
-		return 0 === strpos( trailingslashit( $path ), trailingslashit( $root ) );
-	}
-
-	/**
-	 * URLs a probe file would be reachable at, if the base were served.
-	 *
-	 * @param string $name Probe file name.
-	 * @return array
-	 */
-	private static function probe_urls( $name ) {
-		$urls    = array();
-		$base    = rtrim( wp_normalize_path( self::base() ), '/' );
-		$docroot = self::docroot();
-
-		if ( '' !== $docroot && 0 === strpos( trailingslashit( $base ), trailingslashit( $docroot ) ) ) {
-			$relative = ltrim( substr( $base, strlen( $docroot ) ), '/' );
-			$urls[]   = self::origin() . '/' . $relative . '/' . $name;
-		}
-
-		$abspath = rtrim( wp_normalize_path( ABSPATH ), '/' );
-		if ( 0 === strpos( trailingslashit( $base ), trailingslashit( $abspath ) ) ) {
-			$relative = ltrim( substr( $base, strlen( $abspath ) ), '/' );
-			$urls[]   = trailingslashit( home_url() ) . $relative . '/' . $name;
-		}
-
-		return array_values( array_unique( $urls ) );
-	}
-
-	/**
-	 * Write a probe file and fetch it over the site's own HTTP address.
-	 *
-	 * A probe that comes back with the token means a direct request reaches
-	 * stored client files with no ownership check.
+	 * Runs only when a manager presses the button in Tools. A probe that comes
+	 * back with its token means the web server ignores the deny rules.
 	 *
 	 * @return array
 	 */
 	public static function probe() {
 		$result = array(
-			'exposed'  => false,
-			'checked'  => false,
-			'code'     => 0,
-			'url'      => '',
-			'base'     => self::base(),
-			'inside'   => self::inside_web_root( self::base() ),
-			'time'     => time(),
-			'control'  => 0,
-			'error'    => '',
+			'exposed' => false,
+			'checked' => false,
+			'code'    => 0,
+			'url'     => '',
+			'time'    => time(),
 		);
 
 		if ( ! self::ensure_base() ) {
-			$result['error'] = 'base';
 			update_option( self::OPTION_PROBE, $result );
 
 			return $result;
 		}
 
-		$token = wp_generate_password( 24, false, false );
-		$name  = 'masar-probe-' . $token . '.txt';
-		$path  = self::base() . '/' . $name;
+		$uploads = wp_upload_dir( null, false );
+		$token   = wp_generate_password( 24, false, false );
+		$name    = 'probe-' . strtolower( wp_generate_password( 16, false, false ) ) . '.txt';
+		$path    = self::base() . '/' . $name;
 
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary probe file.
-		if ( false === file_put_contents( $path, 'masar-probe ' . $token ) ) {
-			$result['error'] = 'write';
-			update_option( self::OPTION_PROBE, $result );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary probe file in the plugin's uploads folder.
+		if ( false !== file_put_contents( $path, $token ) ) {
+			$result['url'] = trailingslashit( $uploads['baseurl'] ) . self::FOLDER . '/' . $name;
 
-			return $result;
-		}
-
-		foreach ( self::probe_urls( $name ) as $url ) {
 			$response = wp_remote_get(
-				$url,
+				$result['url'],
 				array(
 					'timeout'     => 5,
-					'redirection' => 0,
-					'sslverify'   => false,
+					'redirection' => 3,
+					/** This filter is documented in wp-includes/class-wp-http-streams.php */
+					'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter for requests to the site itself.
 				)
 			);
 
-			$code = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
-			$body = is_wp_error( $response ) ? '' : (string) wp_remote_retrieve_body( $response );
+			$result['code']    = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+			$result['exposed'] = 200 === $result['code'] && false !== strpos( (string) wp_remote_retrieve_body( $response ), $token );
+			$result['checked'] = $result['exposed'] || in_array( $result['code'], array( 401, 403, 404, 410 ), true );
 
-			$result['url']  = $url;
-			$result['code'] = $code;
-
-			if ( $code > 0 ) {
-				$result['checked'] = true;
-			}
-
-			if ( 200 === $code && false !== strpos( $body, $token ) ) {
-				$result['exposed'] = true;
-				break;
-			}
+			wp_delete_file( $path );
 		}
 
-		// Positive control: the same probe in the public uploads folder must be
-		// reachable, which proves the check itself works on this host.
-		$uploads = wp_upload_dir( null, false );
-		$public  = trailingslashit( $uploads['basedir'] ) . 'masar-probe-control';
-		if ( '' === $result['error'] && wp_mkdir_p( $public ) && wp_is_writable( $public ) ) {
-			$control_name = 'masar-probe-' . $token . '.txt';
-			$control_path = $public . '/' . $control_name;
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary control file.
-			if ( false !== file_put_contents( $control_path, 'masar-probe ' . $token ) ) {
-				$control_url = trailingslashit( $uploads['baseurl'] ) . 'masar-probe-control/' . $control_name;
-				$control     = wp_remote_get(
-					$control_url,
-					array(
-						'timeout'     => 5,
-						'redirection' => 0,
-						'sslverify'   => false,
-					)
-				);
-				$result['control'] = is_wp_error( $control ) ? 0 : (int) wp_remote_retrieve_response_code( $control );
-				if ( $result['control'] > 0 ) {
-					$result['checked'] = true;
-				}
-				wp_delete_file( $control_path );
-			}
-			// Leave nothing behind: the control folder is only for the check.
-			wp_delete_file( $public . '/index.php' );
-			rmdir( $public ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- empty probe folder.
-		}
-
-		wp_delete_file( $path );
 		update_option( self::OPTION_PROBE, $result );
 
 		return $result;
@@ -360,103 +269,56 @@ final class Uploads {
 	 * @return array
 	 */
 	public static function status() {
-		$probe  = get_option( self::OPTION_PROBE, array() );
-		$probe  = is_array( $probe ) ? $probe : array();
-		$error  = (string) get_option( self::OPTION_ERROR, '' );
-		$base   = self::base();
-		$inside = self::inside_web_root( $base );
-		$state  = 'ok';
+		$probe = get_option( self::OPTION_PROBE, array() );
+		$probe = is_array( $probe ) ? $probe : array();
+		$base  = self::base();
 
-		if ( '' !== $error ) {
-			$state = 'error';
-		} elseif ( ! empty( $probe['exposed'] ) ) {
-			$state = 'exposed';
-		} elseif ( $inside ) {
-			$state = 'inside';
-		}
-
-		$summary = '';
-		if ( 'error' === $state ) {
+		if ( '' !== (string) get_option( self::OPTION_ERROR, '' ) ) {
+			$state   = 'error';
 			$summary = sprintf(
 				/* translators: %s: folder path. */
-				__( 'The storage folder could not be created at %s, so client uploads are refused until it exists.', 'masar-client-portal' ),
+				__( 'The storage folder could not be created at %s, so client uploads are refused until the uploads folder is writable.', 'masar-client-portal' ),
 				$base
 			);
-		} elseif ( 'exposed' === $state ) {
-			$summary = sprintf(
-				/* translators: 1: folder path, 2: URL that returned the probe file. */
-				__( 'Client files are reachable by URL. A direct request to %1$s returned the probe file at %2$s. Move the folder outside the site root in Settings.', 'masar-client-portal' ),
-				$base,
-				isset( $probe['url'] ) ? (string) $probe['url'] : ''
-			);
-		} elseif ( 'inside' === $state ) {
+		} elseif ( ! empty( $probe['exposed'] ) ) {
+			$state   = 'exposed';
 			$summary = sprintf(
 				/* translators: %s: folder path. */
-				__( 'The storage folder %s sits inside the site root. Server rules decide whether it is served, so move it outside the site root in Settings.', 'masar-client-portal' ),
+				__( 'The web server ignores the deny rules in %s. File and folder names are random and never published, but ask your host to block direct requests to this folder. The plugin FAQ has the Nginx rule.', 'masar-client-portal' ),
+				$base
+			);
+		} elseif ( ! empty( $probe['checked'] ) ) {
+			$state   = 'ok';
+			$summary = sprintf(
+				/* translators: %s: folder path. */
+				__( 'Private: a direct request to a file in %s was refused.', 'masar-client-portal' ),
 				$base
 			);
 		} else {
-			$summary = sprintf(
-				/* translators: %s: folder path. */
-				__( 'Private: %s is outside the site root, so a direct request cannot reach a stored file.', 'masar-client-portal' ),
-				$base
-			);
+			$state   = 'unchecked';
+			$summary = __( 'Client files are kept in a protected folder with random names and are served only after an access check. Run the check to confirm that this server blocks direct requests.', 'masar-client-portal' );
 		}
 
 		return array(
 			'state'   => $state,
 			'base'    => $base,
-			'inside'  => $inside,
-			'exposed' => ! empty( $probe['exposed'] ),
-			'checked' => ! empty( $probe['checked'] ),
 			'code'    => isset( $probe['code'] ) ? (int) $probe['code'] : 0,
-			'control' => isset( $probe['control'] ) ? (int) $probe['control'] : 0,
-			'url'     => isset( $probe['url'] ) ? (string) $probe['url'] : '',
 			'time'    => isset( $probe['time'] ) ? (int) $probe['time'] : 0,
 			'summary' => $summary,
 		);
 	}
 
 	/**
-	 * Move files an earlier version stored inside uploads.
+	 * Bring files stored by a version before 1.5.3 into the uploads folder.
+	 *
+	 * Works only from the plugin's own attachment records: a file is touched
+	 * when it is flagged private and sits in the random folder of the client
+	 * that owns it. Nothing else is scanned, moved or deleted.
 	 *
 	 * @return int Number of files moved.
 	 */
 	public static function migrate_legacy() {
-		$uploads = wp_upload_dir( null, false );
-		$base    = self::base();
-		$olds    = array(
-			rtrim( wp_normalize_path( trailingslashit( $uploads['basedir'] ) . 'masar-private' ), '/' ),
-			rtrim( wp_normalize_path( dirname( untrailingslashit( ABSPATH ) ) . '/masar-private' ), '/' ),
-		);
-
-		$moved = 0;
-
-		foreach ( array_unique( $olds ) as $old ) {
-			if ( ! is_dir( $old ) || 0 === strpos( trailingslashit( $base ), trailingslashit( $old ) ) ) {
-				continue;
-			}
-
-			$moved += self::migrate_from( $old, $base );
-			self::prune( $old );
-		}
-
-		return $moved;
-	}
-
-	/**
-	 * Move every private file under one old base into the current base.
-	 *
-	 * @param string $old  Old base.
-	 * @param string $base Current base.
-	 * @return int
-	 */
-	private static function migrate_from( $old, $base ) {
-		if ( ! self::ensure_base() ) {
-			return 0;
-		}
-
-		$posts = get_posts(
+		$ids = get_posts(
 			array(
 				'post_type'      => 'attachment',
 				'post_status'    => 'any',
@@ -469,39 +331,20 @@ final class Uploads {
 
 		$moved = 0;
 
-		foreach ( $posts as $attachment_id ) {
-			$file = (string) get_post_meta( (int) $attachment_id, self::META_PATH, true );
+		foreach ( $ids as $attachment_id ) {
+			$attachment_id = (int) $attachment_id;
 
-			if ( '' === $file || ! file_exists( $file ) ) {
-				$file = get_attached_file( (int) $attachment_id );
+			// A private status keeps the record out of the public REST media list.
+			if ( 'private' !== get_post_status( $attachment_id ) ) {
+				wp_update_post(
+					array(
+						'ID'          => $attachment_id,
+						'post_status' => 'private',
+					)
+				);
 			}
 
-			if ( ! $file ) {
-				continue;
-			}
-
-			$file = wp_normalize_path( $file );
-			if ( 0 !== strpos( trailingslashit( $file ), trailingslashit( $old ) ) ) {
-				continue;
-			}
-
-			$relative = ltrim( substr( $file, strlen( $old ) ), '/' );
-			$target   = $base . '/' . $relative;
-			$dir      = dirname( $target );
-
-			if ( ! is_dir( $dir ) ) {
-				wp_mkdir_p( $dir );
-			}
-
-			if ( file_exists( $file ) && ! file_exists( $target ) ) {
-				if ( ! copy( $file, $target ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- moving a private file between two plugin folders.
-					continue;
-				}
-				wp_delete_file( $file );
-			}
-
-			if ( file_exists( $target ) ) {
-				update_post_meta( (int) $attachment_id, self::META_PATH, $target );
+			if ( self::migrate_file( $attachment_id ) ) {
 				++$moved;
 			}
 		}
@@ -510,56 +353,82 @@ final class Uploads {
 	}
 
 	/**
-	 * Remove empty directories left behind by a move.
+	 * Move one private file, with its image sizes, into the storage folder.
 	 *
-	 * @param string $dir Directory.
-	 * @return void
+	 * @param int $attachment_id Attachment id.
+	 * @return bool
 	 */
-	private static function prune( $dir ) {
-		if ( ! is_dir( $dir ) ) {
-			return;
+	private static function migrate_file( $attachment_id ) {
+		$file = wp_normalize_path( (string) get_post_meta( $attachment_id, self::META_PATH, true ) );
+		if ( '' === $file || self::in_storage( $file ) || false !== strpos( $file, '..' ) || ! is_file( $file ) ) {
+			return false;
 		}
 
-		$items = scandir( $dir );
-		if ( ! is_array( $items ) ) {
-			return;
+		$client = Clients::get( (int) get_post_meta( $attachment_id, self::META_CLIENT, true ) );
+		$token  = $client && isset( $client['upload_dir'] ) ? (string) $client['upload_dir'] : '';
+		$source = dirname( $file );
+		if ( ! preg_match( '/^[a-f0-9]{32}$/', $token ) || wp_basename( $source ) !== $token ) {
+			return false;
 		}
 
-		foreach ( $items as $item ) {
-			if ( '.' === $item || '..' === $item ) {
+		$dir = self::client_dir( (int) $client['id'] );
+		if ( '' === $dir ) {
+			return false;
+		}
+
+		$attached = (string) get_attached_file( $attachment_id );
+		$meta     = wp_get_attachment_metadata( $attachment_id );
+		$names    = array( wp_basename( $file ), wp_basename( $attached ) );
+		if ( ! empty( $meta['sizes'] ) && is_array( $meta['sizes'] ) ) {
+			$names = array_merge( $names, wp_list_pluck( $meta['sizes'], 'file' ) );
+		}
+
+		$copied = array();
+		foreach ( array_unique( array_filter( array_map( 'wp_basename', $names ) ) ) as $name ) {
+			$from = $source . '/' . $name;
+			$to   = $dir . '/' . $name;
+			if ( ! is_file( $from ) ) {
 				continue;
 			}
-			$path = $dir . '/' . $item;
-			if ( is_dir( $path ) ) {
-				self::prune( $path );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- one time move into the plugin's uploads folder.
+			if ( ! file_exists( $to ) && ! copy( $from, $to ) ) {
+				return false;
 			}
+			if ( md5_file( $from ) !== md5_file( $to ) ) {
+				return false;
+			}
+			$copied[] = $from;
 		}
 
-		$left = array_diff( (array) scandir( $dir ), array( '.', '..', 'index.php', '.htaccess' ) );
-		if ( ! $left ) {
-			wp_delete_file( $dir . '/index.php' );
-			wp_delete_file( $dir . '/.htaccess' );
-			rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- empty private folder.
+		update_post_meta( $attachment_id, self::META_PATH, wp_slash( $dir . '/' . wp_basename( $file ) ) );
+		if ( '' !== $attached && is_file( $dir . '/' . wp_basename( $attached ) ) ) {
+			update_attached_file( $attachment_id, $dir . '/' . wp_basename( $attached ) );
 		}
+
+		// Every copy above matched its original, so the originals can go.
+		array_map( 'wp_delete_file', $copied );
+
+		return true;
 	}
 
 	/**
 	 * Drop the index and deny files into a private directory.
 	 *
-	 * @param string $path Directory.
+	 * @param string $path Directory inside the storage folder.
 	 * @return void
 	 */
 	private static function guard( $path ) {
-		$index = $path . '/index.php';
-		if ( ! file_exists( $index ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- small guard file, no filesystem credentials needed.
-			file_put_contents( $index, "<?php\n// Silence is golden.\n" );
-		}
+		$files = array(
+			'index.php'  => "<?php\n// Silence is golden.\n",
+			'.htaccess'  => "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n",
+			'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration><system.webServer><authorization><deny users=\"*\" /></authorization></system.webServer></configuration>\n",
+		);
 
-		$htaccess = $path . '/.htaccess';
-		if ( ! file_exists( $htaccess ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- static deny rules, Apache only.
-			file_put_contents( $htaccess, "Require all denied\nDeny from all\n" );
+		foreach ( $files as $name => $content ) {
+			if ( ! file_exists( $path . '/' . $name ) ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- static guard file in the plugin's uploads folder.
+				file_put_contents( $path . '/' . $name, $content );
+			}
 		}
 	}
 
@@ -608,9 +477,6 @@ final class Uploads {
 			return new \WP_Error( 'masar_upload_dir', __( 'The file could not be stored.', 'masar-client-portal' ) );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-
 		$to_dir = static function ( $dirs ) use ( $dir ) {
 			$dirs['path']   = $dir;
 			$dirs['url']    = '';
@@ -620,12 +486,19 @@ final class Uploads {
 			return $dirs;
 		};
 
+		// A random name on disk, the original one is kept in the database.
+		$random_name = static function ( $folder, $name, $ext ) {
+			return bin2hex( random_bytes( 16 ) ) . strtolower( $ext );
+		};
+
 		add_filter( 'upload_dir', $to_dir );
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$moved = wp_handle_upload(
 			$file,
 			array(
-				'test_form' => false,
-				'mimes'     => self::mimes(),
+				'test_form'                => false,
+				'mimes'                    => self::mimes(),
+				'unique_filename_callback' => $random_name,
 			)
 		);
 		remove_filter( 'upload_dir', $to_dir );
@@ -638,7 +511,7 @@ final class Uploads {
 			array(
 				'post_mime_type' => $moved['type'],
 				'post_title'     => sanitize_text_field( $file['name'] ),
-				'post_status'    => 'inherit',
+				'post_status'    => 'private',
 			),
 			$moved['file']
 		);
@@ -651,6 +524,7 @@ final class Uploads {
 		update_post_meta( (int) $attachment_id, self::META_PRIVATE, 1 );
 		update_post_meta( (int) $attachment_id, self::META_PATH, wp_normalize_path( $moved['file'] ) );
 
+		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$meta = wp_generate_attachment_metadata( (int) $attachment_id, $moved['file'] );
 		if ( $meta ) {
 			wp_update_attachment_metadata( (int) $attachment_id, $meta );

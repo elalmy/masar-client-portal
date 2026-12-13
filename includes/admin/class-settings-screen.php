@@ -116,9 +116,12 @@ final class Settings_Screen {
 			__( 'White-label', 'masar-client-portal' ),
 			static function () use ( $settings ) {
 				UI::input( 'white_label_name', $settings['white_label_name'], 'text', array( 'class' => 'regular-text' ) );
-				echo '<p class="description">' . esc_html__( 'Shown to clients in the portal footer, the before/after page and the weekly email. Leave empty to use the site name.', 'masar-client-portal' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Shown to clients in the weekly email, and on the portal when the credit line below is on. Leave empty to use the site name.', 'masar-client-portal' ) . '</p>';
 				UI::input( 'white_label_logo', (int) $settings['white_label_logo'], 'number', array( 'class' => 'small-text', 'min' => 0 ) );
-				echo '<p class="description">' . esc_html__( 'Attachment ID of a logo to show next to it, 0 for none.', 'masar-client-portal' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Attachment ID of a logo for the portal footer, 0 for none.', 'masar-client-portal' ) . '</p>';
+				echo '<p>';
+				UI::checkbox( 'portal_credit', ! empty( $settings['portal_credit'] ), __( 'Show a "Powered by" line with this name on the client pages', 'masar-client-portal' ) );
+				echo '</p><p class="description">' . esc_html__( 'Off by default.', 'masar-client-portal' ) . '</p>';
 				UI::input( 'brand_accent_default', $settings['brand_accent_default'], 'text', array( 'class' => 'small-text', 'placeholder' => '#0f766e' ) );
 				echo '<p class="description">' . esc_html__( 'Accent colour for clients that have none of their own. Leave empty to use each theme accent. Contrast is checked per theme in the client appearance panel.', 'masar-client-portal' ) . '</p>';
 			}
@@ -130,13 +133,6 @@ final class Settings_Screen {
 				echo ' MB';
 			},
 			__( 'Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only.', 'masar-client-portal' )
-		);
-		UI::row(
-			__( 'File storage folder', 'masar-client-portal' ),
-			static function () use ( $settings ) {
-				UI::input( 'upload_base', $settings['upload_base'], 'text', array( 'class' => 'regular-text', 'placeholder' => \Masar\Uploads::base() ) );
-			},
-			__( 'Absolute path for client files, outside the site root. Leave empty to use a folder beside the WordPress root. A path inside the site root can be downloaded by anyone who learns it.', 'masar-client-portal' )
 		);
 		UI::row(
 			__( 'Weekly client report', 'masar-client-portal' ),

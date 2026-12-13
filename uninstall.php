@@ -33,14 +33,6 @@ if ( get_option( 'masar_telegram_token' ) && class_exists( '\Masar\Telegram\Api'
 }
 
 // 2. Private client files and the media items the plugin created for them.
-$masar_client_dirs = array();
-$masar_clients_tbl = $wpdb->prefix . 'masar_clients';
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $masar_clients_tbl ) ) === $masar_clients_tbl ) {
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table name.
-	$masar_client_dirs = (array) $wpdb->get_col( "SELECT upload_dir FROM {$masar_clients_tbl} WHERE upload_dir <> ''" );
-}
-
 $masar_attachments = get_posts(
 	array(
 		'post_type'      => 'attachment',
@@ -54,23 +46,12 @@ foreach ( $masar_attachments as $masar_attachment_id ) {
 	wp_delete_attachment( (int) $masar_attachment_id, true );
 }
 
-if ( class_exists( '\Masar\Uploads' ) ) {
+// The plugin's own folder in uploads: wp-content/uploads/masar-client-portal.
+if ( class_exists( '\Masar\Uploads' ) && is_dir( \Masar\Uploads::base() ) ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	if ( WP_Filesystem() ) {
 		global $wp_filesystem;
-		$masar_base = \Masar\Uploads::base();
-		if ( $masar_base && 0 === strpos( basename( $masar_base ), 'masar-private-' ) ) {
-			// Default folder: it holds only this plugin's files.
-			$wp_filesystem->rmdir( $masar_base, true );
-		} elseif ( $masar_base ) {
-			// Custom folder chosen by the site owner: remove only the client folders.
-			foreach ( $masar_client_dirs as $masar_dir ) {
-				$masar_dir = preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $masar_dir );
-				if ( '' !== $masar_dir ) {
-					$wp_filesystem->rmdir( trailingslashit( $masar_base ) . $masar_dir, true );
-				}
-			}
-		}
+		$wp_filesystem->rmdir( \Masar\Uploads::base(), true );
 	}
 }
 

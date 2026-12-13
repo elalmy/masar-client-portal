@@ -5,7 +5,7 @@ Tags: client portal, project management, kpi, agency, arabic
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,7 +67,7 @@ This plugin connects to the Telegram Bot API only when you configure a bot token
 * Terms of service: https://telegram.org/tos
 * Privacy policy: https://telegram.org/privacy
 
-No other external service is contacted. Chart.js and the annotation plugin are bundled locally, no CDN.
+No other external service is contacted. Chart.js 4.6.3 ([source](https://github.com/chartjs/Chart.js)) and chartjs-plugin-annotation 3.1.0 ([source](https://github.com/chartjs/chartjs-plugin-annotation)) are bundled locally, no CDN.
 
 == Installation ==
 
@@ -119,7 +119,17 @@ Other endpoints: `GET /clients`, `GET /clients/{id}/tasks?status=done`, `PATCH /
 
 = Where are client files stored? =
 
-Files a client sends from the portal are stored in a private folder outside the public uploads folder and are only served after an ownership check. You can change the folder in Settings. Tools → Storage check confirms that the folder cannot be reached by URL.
+In `wp-content/uploads/masar-client-portal/`. Each client has a folder with a random name, each file gets a random name, and the folder carries deny rules for Apache, LiteSpeed and IIS. Files are sent to the browser by the plugin only after it checks who is asking, and they are kept out of the public media REST list.
+
+Nginx ignores `.htaccess` files, so on Nginx ask your host to add this rule:
+
+`location ^~ /wp-content/uploads/masar-client-portal/ { deny all; }`
+
+Tools → Check storage now tells you whether your server blocks direct requests.
+
+= Does the plugin show a credit on the client pages? =
+
+No. A "Powered by" line with your own name is available in Settings and is off by default.
 
 == Screenshots ==
 
@@ -131,6 +141,19 @@ Files a client sends from the portal are stored in a private folder outside the 
 6. Portal appearance: theme picker, brand colours and the automatic contrast check.
 
 == Changelog ==
+
+= 1.5.3 =
+* Client files are now stored in the plugin's own folder inside uploads, with random folder and file names and deny rules. Files from an earlier version are moved there, and an original is deleted only after its copy is verified.
+* Client files are private media items, so they no longer appear in the public media REST list and never get a public URL.
+* The storage folder setting is removed. The storage check runs only when you press the button in Tools.
+* Activation creates no folders and sends no requests.
+* The "Powered by" line on client pages is now optional and off by default.
+* Every submitted value is sanitized when it is read, and imported JSON is sanitized before it is saved.
+* Fix: JSON import was refused by the WordPress file type check. Import files are now read from the temporary folder and never copied to uploads.
+* The longer PHP time limit applies only to a Telegram file download.
+* Storage notices appear only on the plugin's own screens.
+* Fix: the KPI charts in the admin client workspace are drawn again.
+* Updated Chart.js to 4.6.3 and chartjs-plugin-annotation to 3.1.0.
 
 = 1.5.2 =
 * Security: a team member can no longer change phases, tasks, KPIs, updates, budgets or portal links of a client that is not assigned to them by sending another client's item id.
@@ -149,14 +172,12 @@ Files a client sends from the portal are stored in a private folder outside the 
 * Tested with WordPress 7.2.
 
 = 1.5.1 =
-* Client files are stored outside the site root by default, so a direct request cannot reach them even when the web server ignores .htaccess. The folder is configurable in Settings.
-* A storage self-check runs on activation and from Tools: it writes a probe file and fetches it over the site's own address, then warns in the admin when the folder is reachable.
-* Files an earlier build stored inside uploads are moved on upgrade, and the old copies are removed.
+* Client file storage moved to a private folder, with a check in Tools (replaced in 1.5.3).
 * Version 1.5.0.
 
 = 1.5.0 =
 * Clients can send files from a waiting item in the portal: PDF, images, Word, Excel, CSV, text and zip, up to the size you set in Settings.
-* Files are stored outside the public library in a per-client random directory, served only through the plugin after an ownership check, and listed on the task for the team.
+* Files are stored in a per-client random directory, served only through the plugin after an ownership check, and listed on the task for the team.
 * The team is notified once when a client sends a file.
 * White-label: set the platform name and logo shown in the portal footer, the before/after page and the client emails, and an accent colour for clients that have none of their own. Contrast is still checked per theme.
 * A Today screen: what is due, what is late, who is waiting on a client and for how long, clients that went quiet, and what clients did today, with a command bar that searches clients, tasks and KPIs from Ctrl+K or /.

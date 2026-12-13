@@ -183,7 +183,7 @@ final class Import_Export {
 						continue;
 					}
 				}
-				$result = $wpdb->insert( $full, $row );
+				$result = $wpdb->insert( $full, array_map( array( __CLASS__, 'clean_value' ), $row ) );
 				if ( $result ) {
 					$created++;
 				} else {
@@ -196,5 +196,23 @@ final class Import_Export {
 			'created' => $created,
 			'skipped' => $skipped,
 		);
+	}
+
+	/**
+	 * Sanitize one imported column. JSON columns are cleaned value by value.
+	 *
+	 * @param mixed $value Raw value from the file.
+	 * @return mixed
+	 */
+	private static function clean_value( $value ) {
+		if ( is_array( $value ) || is_object( $value ) ) {
+			return wp_json_encode( Helpers::sanitize_deep( $value ) );
+		}
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+		$decoded = json_decode( $value, true );
+
+		return is_array( $decoded ) ? wp_json_encode( Helpers::sanitize_deep( $decoded ) ) : sanitize_textarea_field( $value );
 	}
 }

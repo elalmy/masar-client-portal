@@ -152,6 +152,12 @@ final class Api {
 			return new WP_Error( 'masar_tg_no_token', __( 'No bot token is saved.', 'masar-client-portal' ) );
 		}
 		$url      = 'https://api.telegram.org/file/bot' . $token . '/' . $file_path;
+
+		// Only this download, up to 20 MB, can outlast the default limit.
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( 120 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- one file download.
+		}
+
 		$response = wp_remote_get( $url, array( 'timeout' => 60 ) );
 		if ( is_wp_error( $response ) ) {
 			return $response;
@@ -160,17 +166,16 @@ final class Api {
 			return new WP_Error( 'masar_tg_download', __( 'The file could not be downloaded.', 'masar-client-portal' ) );
 		}
 
-		global $wp_filesystem;
-		if ( ! $wp_filesystem ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			WP_Filesystem();
-		}
-
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$tmp = wp_tempnam( 'masar-tg' );
 		if ( ! $tmp ) {
 			return new WP_Error( 'masar_tg_tmp', __( 'A temporary file could not be created.', 'masar-client-portal' ) );
 		}
-		$wp_filesystem->put_contents( $tmp, wp_remote_retrieve_body( $response ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary file made by wp_tempnam().
+		if ( false === file_put_contents( $tmp, wp_remote_retrieve_body( $response ) ) ) {
+			wp_delete_file( $tmp );
+			return new WP_Error( 'masar_tg_tmp', __( 'A temporary file could not be created.', 'masar-client-portal' ) );
+		}
 		return $tmp;
 	}
 

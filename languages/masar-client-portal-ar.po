@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Masar - Client Portal 1.4.0\n"
+"Project-Id-Version: Masar - Client Portal 1.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masar-client-portal\n"
 "POT-Creation-Date: 2026-12-09T14:05:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -32,6 +32,11 @@ msgstr "متأخر %1$s يومًا · %2$s"
 msgid "%1$s days · %2$s"
 msgstr "%1$s يومًا · %2$s"
 
+#. translators: 1: link to the plugin page, 2: link to the developer website.
+#: includes/admin/class-menu.php
+msgid "%1$s is free, made by %2$s."
+msgstr "%1$s مجانية بالكامل، من تطوير %2$s."
+
 #: templates/portal/sections.php:204, templates/portal/report.php:89
 msgid "%1$s of %2$s tasks done"
 msgstr "%1$s من %2$s مهمة منجزة"
@@ -60,9 +65,17 @@ msgstr "%1$s: %2$s (من %3$s إلى %4$s)"
 msgid "%s client has not opened the portal for a while."
 msgstr "عميل واحد لم يفتح البوابة منذ فترة."
 
+#: (plural form)
+msgid "%s clients have not opened the portal for a while."
+msgstr "%s عملاء لم يفتحوا البوابة منذ فترة."
+
 #: includes/class-helpers.php:86
 msgid "%s day ago"
 msgstr "منذ يوم واحد"
+
+#: (plural form)
+msgid "%s days ago"
+msgstr "منذ %s أيام"
 
 #: includes/admin/class-client-plan.php:271
 msgid "%s days late"
@@ -76,6 +89,10 @@ msgstr "بانتظار العميل منذ %s يوم"
 msgid "%s item waiting on you"
 msgstr "%s عنصر بانتظارك"
 
+#: (plural form)
+msgid "%s items waiting on you"
+msgstr "%s عناصر بانتظارك"
+
 #: templates/portal/sections.php:362
 msgid "%s over time"
 msgstr "%s عبر الوقت"
@@ -84,9 +101,17 @@ msgstr "%s عبر الوقت"
 msgid "%s portal link"
 msgstr "رابط بوابة %s"
 
+#: (plural form)
+msgid "%s portal links"
+msgstr "%s روابط بوابة"
+
 #: includes/admin/class-dashboard.php:73
 msgid "%s task overdue"
 msgstr "%s مهمة متأخرة"
+
+#: (plural form)
+msgid "%s tasks overdue"
+msgstr "%s مهام متأخرة"
 
 #: templates/portal/sections.php:413
 msgid "%s trend"
@@ -163,10 +188,6 @@ msgstr "مفتاح API"
 #: includes/admin/class-api-keys-screen.php:34
 msgid "API keys"
 msgstr "مفاتيح API"
-
-#: includes/admin/class-settings-screen.php:139
-msgid "Absolute path for client files, outside the site root. Leave empty to use a folder beside the WordPress root. A path inside the site root can be downloaded by anyone who learns it."
-msgstr "مسار مطلق لملفات العملاء خارج جذر الموقع. اتركه فارغًا لاستخدام مجلد بجوار جذر ووردبريس. أي مسار داخل جذر الموقع يمكن تنزيله من أي شخص يعرف رابطه."
 
 #: includes/admin/class-client-screen.php:128
 msgid "Absolute values"
@@ -340,6 +361,10 @@ msgstr "إضافة مهمة"
 msgid "Ads"
 msgstr "الإعلانات"
 
+#: includes/admin/class-menu.php
+msgid "Ahmed Abdelhamed"
+msgstr "أحمد عبدالحميد"
+
 #: includes/admin/class-client-screen.php:67, includes/admin/class-tools-screen.php:36, includes/admin/class-api-keys-screen.php:95
 msgid "All clients"
 msgstr "كل العملاء"
@@ -437,8 +462,8 @@ msgid "Attachment"
 msgstr "مرفق"
 
 #: includes/admin/class-settings-screen.php:121
-msgid "Attachment ID of a logo to show next to it, 0 for none."
-msgstr "معرّف مرفق الشعار لعرضه بجانبه، 0 لبدون."
+msgid "Attachment ID of a logo for the portal footer, 0 for none."
+msgstr "رقم مرفق الشعار الذي يظهر أسفل البوابة، و0 لعدم إظهار شعار."
 
 #: includes/models/class-templates.php:245
 msgid "Audit"
@@ -676,9 +701,9 @@ msgstr "بيانات العميل"
 msgid "Client file storage"
 msgstr "تخزين ملفات العملاء"
 
-#: includes/class-uploads.php:379
-msgid "Client files are reachable by URL. A direct request to %1$s returned the probe file at %2$s. Move the folder outside the site root in Settings."
-msgstr "ملفات العملاء يمكن الوصول إليها عبر الرابط. طلب مباشر إلى %1$s أعاد ملف الاختبار من %2$s. انقل المجلد خارج جذر الموقع من الإعدادات."
+#: includes/class-uploads.php:299
+msgid "Client files are kept in a protected folder with random names and are served only after an access check. Run the check to confirm that this server blocks direct requests."
+msgstr "تُحفظ ملفات العملاء في مجلد محمي بأسماء عشوائية ولا تُرسل إلا بعد التحقق من الصلاحية. شغّل الفحص للتأكد من أن هذا الخادم يمنع الطلبات المباشرة."
 
 #: includes/telegram/class-commands.php:979
 msgid "Client health updated."
@@ -1032,6 +1057,10 @@ msgstr "الاتجاه"
 msgid "Disconnect bot"
 msgstr "فصل البوت"
 
+#: includes/admin/class-menu.php
+msgid "Documentation"
+msgstr "الشرح والتوثيق"
+
 #: includes/class-helpers.php:783
 msgid "Does not repeat"
 msgstr "لا يتكرر"
@@ -1055,6 +1084,10 @@ msgstr "عنوان المهمة المنجزة"
 #: includes/class-weekly-report.php:138
 msgid "Done this week: %s task"
 msgstr "أُنجز هذا الأسبوع: %s مهمة"
+
+#: (plural form)
+msgid "Done this week: %s tasks"
+msgstr "أُنجز هذا الأسبوع: %s مهام"
 
 #: includes/admin/class-tools-screen.php:37
 msgid "Download JSON"
@@ -1252,10 +1285,6 @@ msgstr "فبراير"
 msgid "Feedback"
 msgstr "التقييم"
 
-#: includes/admin/class-settings-screen.php:135
-msgid "File storage folder"
-msgstr "مجلد تخزين الملفات"
-
 #: includes/admin/class-today-screen.php:328
 msgid "File upload"
 msgstr "ملف مرفوع"
@@ -1416,6 +1445,10 @@ msgstr "قيد التنفيذ"
 msgid "In progress: %s task"
 msgstr "قيد التنفيذ: %s مهمة"
 
+#: (plural form)
+msgid "In progress: %s tasks"
+msgstr "قيد التنفيذ: %s مهام"
+
 #: includes/class-helpers.php:727, includes/telegram/class-commands.php:1378
 msgid "In scope"
 msgstr "داخل النطاق"
@@ -1552,9 +1585,11 @@ msgstr "المسار"
 msgid "Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only."
 msgstr "أكبر ملف يمكن للعميل إرساله من البوابة. PDF والصور وورد وإكسل وCSV ونصوص وملفات مضغوطة فقط."
 
+#. translators: placeholders are explained in the source.
 #: includes/admin/class-tools-screen.php:59
-msgid "Last check: %1$s. Probe request: HTTP %2$s. Control request: HTTP %3$s."
-msgstr "آخر فحص: %1$s. طلب الاختبار: HTTP %2$s. طلب الضبط: HTTP %3$s."
+#, php-format
+msgid "Last check: %1$s. Direct request answered: HTTP %2$s."
+msgstr "آخر فحص: %1$s. رد الطلب المباشر: HTTP %2$s."
 
 #: includes/admin/class-telegram-screen.php:77
 msgid "Last error"
@@ -2144,6 +2179,10 @@ msgstr "الكائن"
 msgid "October"
 msgstr "أكتوبر"
 
+#: includes/admin/class-settings-screen.php:124
+msgid "Off by default."
+msgstr "متوقف افتراضيًا."
+
 #: includes/admin/class-settings-screen.php:181
 msgid "Off by default. Data is always kept on deactivation."
 msgstr "متوقف افتراضيًا. تُحفظ البيانات دائمًا عند التعطيل."
@@ -2188,13 +2227,13 @@ msgstr "فتح الخطة"
 msgid "Open portal"
 msgstr "فتح البوابة"
 
-#: includes/admin/class-menu.php:254
-msgid "Open settings"
-msgstr "افتح الإعدادات"
-
 #: includes/admin/class-client-screen.php:464
 msgid "Open the portal"
 msgstr "افتح البوابة"
+
+#: includes/admin/class-menu.php:295
+msgid "Open tools"
+msgstr "فتح الأدوات"
 
 #: includes/models/class-templates.php:200
 msgid "Optimization"
@@ -2468,13 +2507,15 @@ msgstr "طباعة أو حفظ PDF"
 msgid "Printable view"
 msgstr "نسخة للطباعة"
 
-#: templates/portal/layout.php:121
-msgid "Private client portal. Do not share this link. Powered by %s."
-msgstr "بوابة عميل خاصة. لا تشارك هذا الرابط. مدعومة بـ %s."
+#: templates/portal/layout.php:114
+msgid "Private client portal. Do not share this link."
+msgstr "بوابة خاصة بالعميل. لا تشارك هذا الرابط."
 
-#: includes/class-uploads.php:392
-msgid "Private: %s is outside the site root, so a direct request cannot reach a stored file."
-msgstr "خاص: %s خارج جذر الموقع، لذا لا يمكن لطلب مباشر الوصول إلى أي ملف مخزَّن."
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:294
+#, php-format
+msgid "Private: a direct request to a file in %s was refused."
+msgstr "خاص: رُفض طلب مباشر لملف داخل %s."
 
 #: includes/models/class-templates.php:180
 msgid "Produce six ad creatives"
@@ -2632,6 +2673,11 @@ msgstr "يوم التكرار"
 msgid "Regenerate"
 msgstr "إعادة إنشاء"
 
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Regenerate \"%s\"? The current link stops working right away and the client needs the new one."
+msgstr "إعادة توليد \"%s\"؟ الرابط الحالي سيتوقف فوراً وسيحتاج العميل إلى الرابط الجديد."
+
 #: includes/admin/class-client-budget.php:56, templates/portal/sections.php:450, templates/portal/sections.php:477
 msgid "Remaining"
 msgstr "المتبقي"
@@ -2691,6 +2737,11 @@ msgstr "مراجعة هيكل الحساب"
 #: includes/telegram/class-commands.php:574, includes/admin/class-client-links.php:128, includes/admin/class-api-keys-screen.php:100
 msgid "Revoke"
 msgstr "إلغاء الرابط"
+
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Revoke \"%s\"? The client loses access through this link right away."
+msgstr "إلغاء \"%s\"؟ سيفقد العميل الوصول عبر هذا الرابط فوراً."
 
 #: includes/admin/class-client-screen.php:135
 msgid "Revoke the link"
@@ -2848,6 +2899,10 @@ msgstr "أرسل عنوانًا أو نصًا."
 msgid "Send an X-Masar-Key header."
 msgstr "أرسل ترويسة X-Masar-Key."
 
+#: includes/rest/class-controller.php
+msgid "Send at most 1000 readings per request."
+msgstr "أرسل 1000 قراءة كحد أقصى في الطلب الواحد."
+
 #: templates/portal/sections.php:557
 msgid "Send feedback"
 msgstr "إرسال التقييم"
@@ -2968,6 +3023,10 @@ msgstr "الاختصار:"
 msgid "Show KPIs and charts"
 msgstr "إظهار المؤشرات والرسوم"
 
+#: includes/admin/class-settings-screen.php:123
+msgid "Show a \"Powered by\" line with this name on the client pages"
+msgstr "إظهار سطر \"مدعوم من\" بهذا الاسم في صفحات العميل"
+
 #: includes/admin/class-client-screen.php:130
 msgid "Show absolute values next to the percentages"
 msgstr "إظهار القيم الفعلية بجانب النسب"
@@ -2989,8 +3048,8 @@ msgid "Show this KPI in the portal"
 msgstr "إظهار هذا المؤشر في البوابة"
 
 #: includes/admin/class-settings-screen.php:119
-msgid "Shown to clients in the portal footer, the before/after page and the weekly email. Leave empty to use the site name."
-msgstr "يظهر للعملاء في تذييل البوابة وصفحة قبل/بعد والبريد الأسبوعي. اتركه فارغًا لاستخدام اسم الموقع."
+msgid "Shown to clients in the weekly email, and on the portal when the credit line below is on. Leave empty to use the site name."
+msgstr "يظهر للعملاء في البريد الأسبوعي، وفي البوابة عند تفعيل السطر بالأسفل. اتركه فارغًا لاستخدام اسم الموقع."
 
 #: includes/admin/class-client-screen.php:206
 msgid "Shown to the client next to the health badge."
@@ -3055,10 +3114,6 @@ msgstr "الحالة"
 #: includes/class-portal-themes.php:465
 msgid "Status badge text, worst of the four states"
 msgstr "نص شارة الحالة، الأدنى بين الحالات الأربع"
-
-#: includes/admin/class-forms.php:122
-msgid "Storage check: private. A probe file written to the storage folder was not reachable by URL."
-msgstr "فحص التخزين: خاص. ملف الاختبار المكتوب في مجلد التخزين لم يكن متاحًا عبر الرابط."
 
 #: includes/class-helpers.php:754
 msgid "Store"
@@ -3340,6 +3395,10 @@ msgstr "وصل الملف. شكرًا لك."
 msgid "The file could not be downloaded."
 msgstr "تعذر تنزيل الملف."
 
+#: includes/admin/class-forms.php:207
+msgid "The file could not be read. Try again."
+msgstr "تعذّرت قراءة الملف. حاول مرة أخرى."
+
 #: includes/class-uploads.php:577, includes/class-uploads.php:603, includes/class-uploads.php:616
 msgid "The file could not be stored."
 msgstr "لم نتمكن من حفظ الملف."
@@ -3408,13 +3467,15 @@ msgstr "الدرجة يجب أن تكون بين 0 و10."
 msgid "The share page template is missing."
 msgstr "قالب صفحة المشاركة غير موجود."
 
-#: includes/class-uploads.php:386
-msgid "The storage folder %s sits inside the site root. Server rules decide whether it is served, so move it outside the site root in Settings."
-msgstr "مجلد التخزين %s داخل جذر الموقع. قواعد الخادم هي التي تحدد إمكانية الوصول إليه، لذا انقله خارج جذر الموقع من الإعدادات."
+#: includes/admin/class-forms.php:125
+msgid "The site could not reach its own address, so the check gave no answer. Client files stay protected by the access check."
+msgstr "تعذّر على الموقع الوصول إلى عنوانه، لذلك لم يعطِ الفحص نتيجة. تظل ملفات العملاء خلف التحقق من الصلاحية."
 
-#: includes/class-uploads.php:373
-msgid "The storage folder could not be created at %s, so client uploads are refused until it exists."
-msgstr "تعذّر إنشاء مجلد التخزين في %s، لذا سيُرفض رفع الملفات من العملاء حتى يوجد المجلد."
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:280
+#, php-format
+msgid "The storage folder could not be created at %s, so client uploads are refused until the uploads folder is writable."
+msgstr "تعذّر إنشاء مجلد التخزين في %s، لذلك يُرفض رفع ملفات العملاء حتى يصبح مجلد uploads قابلًا للكتابة."
 
 #: includes/admin/class-forms.php:1062
 msgid "The structure must be valid JSON."
@@ -3431,6 +3492,12 @@ msgstr "القالب يحتاج اسمًا."
 #: includes/admin/class-forms.php:904
 msgid "The update could not be saved."
 msgstr "تعذر حفظ التحديث."
+
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:287
+#, php-format
+msgid "The web server ignores the deny rules in %s. File and folder names are random and never published, but ask your host to block direct requests to this folder. The plugin FAQ has the Nginx rule."
+msgstr "الخادم يتجاهل قواعد المنع في %s. أسماء الملفات والمجلدات عشوائية ولا تُنشر أبدًا، لكن اطلب من شركة الاستضافة منع الطلبات المباشرة لهذا المجلد. قاعدة Nginx موجودة في الأسئلة الشائعة للإضافة."
 
 #: includes/telegram/class-setup.php:273
 msgid "The webhook could not be set: %s"
@@ -3584,6 +3651,10 @@ msgstr "تحديث"
 msgid "Update deleted."
 msgstr "تم حذف التحديث."
 
+#: includes/admin/class-forms.php
+msgid "Update not found."
+msgstr "التحديث غير موجود."
+
 #: includes/telegram/class-commands.php:852, includes/telegram/class-commands.php:1298
 msgid "Update published to the portal."
 msgstr "تم نشر التحديث في البوابة."
@@ -3700,6 +3771,10 @@ msgstr "لوحة ووردبريس"
 msgid "Waiting %s day"
 msgstr "بانتظار %s يوم"
 
+#: (plural form)
+msgid "Waiting %s days"
+msgstr "بانتظار %s أيام"
+
 #: includes/class-helpers.php:691
 msgid "Waiting on client"
 msgstr "بانتظار العميل"
@@ -3731,6 +3806,10 @@ msgstr "بانتظارك"
 #: includes/class-weekly-report.php:160
 msgid "Waiting on you: %s item"
 msgstr "بانتظارك: %s عنصر"
+
+#: (plural form)
+msgid "Waiting on you: %s items"
+msgstr "بانتظارك: %s عناصر"
 
 #: includes/admin/class-telegram-screen.php:74
 msgid "Webhook"
@@ -3872,6 +3951,14 @@ msgstr "كتابة التحديثات"
 msgid "Wrong password. Please try again."
 msgstr "كلمة المرور غير صحيحة. حاول مرة أخرى."
 
+#: includes/telegram/class-commands.php
+msgid "Yes, regenerate"
+msgstr "نعم، أعد التوليد"
+
+#: includes/telegram/class-commands.php
+msgid "Yes, revoke"
+msgstr "نعم، ألغِ الرابط"
+
 #: includes/admin/class-forms.php:61, includes/admin/class-forms.php:75
 msgid "You are not allowed to open this file."
 msgstr "لا تملك صلاحية فتح هذا الملف."
@@ -3907,6 +3994,11 @@ msgstr "ليس لديك صلاحية لذلك."
 #: includes/admin/class-forms.php:148, includes/admin/class-forms.php:291, includes/admin/class-forms.php:346
 msgid "You do not have permission to edit this client."
 msgstr "ليس لديك صلاحية تعديل هذا العميل."
+
+#: includes/admin/class-forms.php
+#: includes/telegram/class-commands.php
+msgid "You do not have permission to undo that action."
+msgstr "ليس لديك صلاحية للتراجع عن هذا الإجراء."
 
 #: includes/admin/class-client-screen.php:57, includes/admin/class-menu.php:88
 msgid "You do not have permission to view this client."
@@ -3980,13 +4072,13 @@ msgstr "كلمة مرور جديدة"
 msgid "no"
 msgstr "لا"
 
+#: includes/admin/class-tools-screen.php:61
+msgid "no answer"
+msgstr "لا يوجد رد"
+
 #: includes/admin/class-dashboard.php:64
 msgid "no phase"
 msgstr "بدون مرحلة"
-
-#: includes/admin/class-tools-screen.php:61, includes/admin/class-tools-screen.php:62
-msgid "not run"
-msgstr "لم يُنفَّذ"
 
 #: includes/admin/class-telegram-screen.php:73
 msgid "not set"
@@ -4087,87 +4179,3 @@ msgstr "📎 %1$s أرسل \"%2$s\" على \"%3$s\""
 #: includes/notifications/class-notifier.php:243
 msgid "🔒 Report locked for %1$s · %2$s."
 msgstr "🔒 تم قفل التقرير لـ %1$s · %2$s."
-
-#: (plural form)
-msgid "%1$s of %2$s tasks done (%3$s%%)"
-msgstr "%1$s من %2$s مهمة منجزة (%3$s%%)"
-
-#: (plural form)
-msgid "%s clients have not opened the portal for a while."
-msgstr "%s عملاء لم يفتحوا البوابة منذ فترة."
-
-#: (plural form)
-msgid "%s days ago"
-msgstr "منذ %s أيام"
-
-#: (plural form)
-msgid "%s items waiting on you"
-msgstr "%s عناصر بانتظارك"
-
-#: (plural form)
-msgid "%s portal links"
-msgstr "%s روابط بوابة"
-
-#: (plural form)
-msgid "%s tasks overdue"
-msgstr "%s مهام متأخرة"
-
-#: (plural form)
-msgid "Done this week: %s tasks"
-msgstr "أُنجز هذا الأسبوع: %s مهام"
-
-#: (plural form)
-msgid "In progress: %s tasks"
-msgstr "قيد التنفيذ: %s مهام"
-
-#: (plural form)
-msgid "Waiting %s days"
-msgstr "بانتظار %s أيام"
-
-#: (plural form)
-msgid "Waiting on you: %s items"
-msgstr "بانتظارك: %s عناصر"
-
-#: includes/admin/class-forms.php
-msgid "Update not found."
-msgstr "التحديث غير موجود."
-
-#: includes/admin/class-forms.php
-#: includes/telegram/class-commands.php
-msgid "You do not have permission to undo that action."
-msgstr "ليس لديك صلاحية للتراجع عن هذا الإجراء."
-
-#: includes/rest/class-controller.php
-msgid "Send at most 1000 readings per request."
-msgstr "أرسل 1000 قراءة كحد أقصى في الطلب الواحد."
-
-#. translators: %s: link label.
-#: includes/telegram/class-commands.php
-msgid "Regenerate \"%s\"? The current link stops working right away and the client needs the new one."
-msgstr "إعادة توليد \"%s\"؟ الرابط الحالي سيتوقف فوراً وسيحتاج العميل إلى الرابط الجديد."
-
-#. translators: %s: link label.
-#: includes/telegram/class-commands.php
-msgid "Revoke \"%s\"? The client loses access through this link right away."
-msgstr "إلغاء \"%s\"؟ سيفقد العميل الوصول عبر هذا الرابط فوراً."
-
-#: includes/telegram/class-commands.php
-msgid "Yes, regenerate"
-msgstr "نعم، أعد التوليد"
-
-#: includes/telegram/class-commands.php
-msgid "Yes, revoke"
-msgstr "نعم، ألغِ الرابط"
-
-#. translators: 1: link to the plugin page, 2: link to the developer website.
-#: includes/admin/class-menu.php
-msgid "%1$s is free, made by %2$s."
-msgstr "%1$s مجانية بالكامل، من تطوير %2$s."
-
-#: includes/admin/class-menu.php
-msgid "Ahmed Abdelhamed"
-msgstr "أحمد عبدالحميد"
-
-#: includes/admin/class-menu.php
-msgid "Documentation"
-msgstr "الشرح والتوثيق"

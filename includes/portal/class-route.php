@@ -447,12 +447,17 @@ final class Route {
 			self::redirect_upload( $link, 'limit' );
 		}
 
-		if ( empty( $_FILES['masar_file'] ) ) {
+		if ( ! isset( $_FILES['masar_file']['name'], $_FILES['masar_file']['tmp_name'], $_FILES['masar_file']['error'], $_FILES['masar_file']['size'] ) || ! is_string( $_FILES['masar_file']['name'] ) ) {
 			self::redirect_upload( $link, 'error' );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_handle_upload validates the file itself.
-		$file = $_FILES['masar_file'];
+		$file = array(
+			'name'     => sanitize_text_field( wp_unslash( $_FILES['masar_file']['name'] ) ),
+			'type'     => '', // Never trusted: the real type is read from the file.
+			'tmp_name' => $_FILES['masar_file']['tmp_name'], // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- server-made path, checked with is_uploaded_file().
+			'error'    => absint( $_FILES['masar_file']['error'] ),
+			'size'     => absint( $_FILES['masar_file']['size'] ),
+		);
 
 		$row = \Masar\Uploads::handle( $client, $file, $task_id, (int) $link['id'] );
 		if ( is_wp_error( $row ) ) {
@@ -553,7 +558,7 @@ final class Route {
 		if ( ! wp_verify_nonce( $nonce, 'masar_nps_' . (int) $link['id'] ) ) {
 			wp_die( esc_html__( 'The form expired. Please reload the page.', 'masar-client-portal' ), '', array( 'response' => 403 ) );
 		}
-		$score       = isset( $_POST['masar_nps_score'] ) ? (int) $_POST['masar_nps_score'] : -1; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above, cast to int.
+		$score       = isset( $_POST['masar_nps_score'] ) ? absint( wp_unslash( $_POST['masar_nps_score'] ) ) : -1;
 		$comment     = isset( $_POST['masar_nps_comment'] ) ? sanitize_textarea_field( wp_unslash( $_POST['masar_nps_comment'] ) ) : '';
 		$testimonial = ! empty( $_POST['masar_nps_testimonial'] );
 		$comment     = function_exists( 'mb_substr' ) ? mb_substr( $comment, 0, 1000 ) : substr( $comment, 0, 1000 );

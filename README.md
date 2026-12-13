@@ -14,7 +14,7 @@ Gives every client one private link that shows the plan, the work in progress, w
 
 ## Why this plugin
 
-Clients ask "what are you working on?" because they cannot see it. Masar answers with a read-only portal, while the team runs the work from WP Admin or a Telegram bot. It is built for marketers, media buyers and small agencies.
+Clients ask "what are you working on?" because they cannot see it. Masar answers with a private portal where clients follow the work, reply and send files, while the team runs the work from WP Admin or a Telegram bot. It is built for marketers, media buyers and small agencies.
 
 ## Features
 
@@ -22,7 +22,7 @@ Clients ask "what are you working on?" because they cannot see it. Masar answers
 - **Now / Next / Later board** with recurring tasks and an internal/public split.
 - **KPIs** with baseline, target, readings, annotations and an end-of-month projection.
 - **Locked monthly reports** that stay exactly as you sent them.
-- **Client requests:** clients reply or upload files from the portal, stored in a private folder.
+- **Client requests:** clients reply or upload files from the portal, stored in a protected folder with random names.
 - **Telegram bot** for tasks, readings, updates and files.
 - **Team permissions** enforced in the admin, the bot and the REST API.
 - **Four themes** with per-client branding and a WCAG AA contrast check.
@@ -57,7 +57,7 @@ Sending the same date twice updates the reading. The other endpoints are listed 
 
 ## Tests
 
-PHPUnit integration tests cover permissions, portal privacy, the REST API and the Telegram bot. Setup is described in [`tests/README.md`](tests/README.md).
+PHPUnit integration tests cover permissions, portal privacy, file storage, the REST API and the Telegram bot. Setup is described in [`tests/README.md`](tests/README.md).
 
 ## Privacy and external services
 

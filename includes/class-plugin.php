@@ -29,6 +29,7 @@ final class Plugin {
 		Admin\Ajax::init();
 		Admin\Forms::init();
 
+		Uploads::init();
 		Portal\Route::init();
 
 		REST\Controller::init();

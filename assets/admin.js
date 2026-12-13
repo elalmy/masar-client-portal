@@ -152,27 +152,30 @@
 		} catch ( error ) {
 			return;
 		}
-		var canvas = document.getElementById( 'masar-admin-chart' );
-		if ( ! canvas ) {
-			return;
-		}
-		var options = {
-			responsive: true,
-			maintainAspectRatio: false,
-			interaction: { mode: 'index', intersect: false },
-			plugins: { legend: { position: 'bottom' } },
-			scales: {
-				x: { grid: { display: false } },
-				y: { beginAtZero: false }
+		// One chart per KPI.
+		payload.forEach( function ( item ) {
+			var canvas = document.getElementById( 'masar-admin-chart-' + item.id );
+			var data = item.data || {};
+			if ( ! canvas || ! data.datasets ) {
+				return;
 			}
-		};
-		if ( payload.annotations && Object.keys( payload.annotations ).length ) {
-			options.plugins.annotation = { annotations: payload.annotations };
-		}
-		new Chart( canvas, {
-			type: 'line',
-			data: { labels: payload.labels || [], datasets: payload.datasets || [] },
-			options: options
+			new Chart( canvas, {
+				type: 'line',
+				data: { labels: data.labels || [], datasets: data.datasets },
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					interaction: { mode: 'index', intersect: false },
+					plugins: {
+						legend: { position: 'bottom' },
+						annotation: { annotations: data.annotations || {} }
+					},
+					scales: {
+						x: { grid: { display: false }, reverse: 'rtl' === document.documentElement.dir },
+						y: { beginAtZero: false }
+					}
+				}
+			} );
 		} );
 	}
 

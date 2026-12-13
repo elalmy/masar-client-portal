@@ -35,9 +35,9 @@ final class Settings {
 			'weekly_report_day'       => 1,
 			'weekly_report_hour'      => 9,
 			'upload_max_mb'           => 10,
-			'upload_base'             => '',
 			'white_label_name'        => '',
 			'white_label_logo'        => 0,
+			'portal_credit'           => 0,
 			'brand_accent_default'    => '',
 			'overdue_alert'           => 1,
 			'email_portal_opened'     => 1,
@@ -114,16 +114,9 @@ final class Settings {
 		$clean['weekly_report_day']  = isset( $input['weekly_report_day'] ) ? max( 0, min( 6, (int) $input['weekly_report_day'] ) ) : 1;
 		$clean['weekly_report_hour'] = isset( $input['weekly_report_hour'] ) ? max( 0, min( 23, (int) $input['weekly_report_hour'] ) ) : 9;
 		$clean['upload_max_mb']      = isset( $input['upload_max_mb'] ) ? max( 1, min( 50, (int) $input['upload_max_mb'] ) ) : 10;
-		$upload_base = isset( $input['upload_base'] ) ? trim( sanitize_text_field( $input['upload_base'] ) ) : '';
-		if ( '' !== $upload_base ) {
-			$upload_base = rtrim( wp_normalize_path( $upload_base ), '/' );
-			if ( '/' !== substr( $upload_base, 0, 1 ) && ! preg_match( '/^[A-Za-z]:\//', $upload_base ) ) {
-				$upload_base = '';
-			}
-		}
-		$clean['upload_base'] = $upload_base;
 		$clean['white_label_name']   = isset( $input['white_label_name'] ) ? sanitize_text_field( $input['white_label_name'] ) : '';
 		$clean['white_label_logo']   = isset( $input['white_label_logo'] ) ? absint( $input['white_label_logo'] ) : 0;
+		$clean['portal_credit']      = empty( $input['portal_credit'] ) ? 0 : 1;
 		$clean['brand_accent_default'] = isset( $input['brand_accent_default'] ) ? \Masar\Portal_Themes::hex( $input['brand_accent_default'], '' ) : '';
 		$clean['overdue_alert']      = empty( $input['overdue_alert'] ) ? 0 : 1;
 
@@ -133,6 +126,7 @@ final class Settings {
 		$clean['delete_data_on_uninstall'] = empty( $input['delete_data_on_uninstall'] ) ? 0 : 1;
 
 		$clean = array_merge( $defaults, $current, $clean );
+		unset( $clean['upload_base'] );
 		update_option( self::OPTION, $clean );
 
 		if ( ! isset( $current['portal_base'] ) || $current['portal_base'] !== $clean['portal_base'] ) {

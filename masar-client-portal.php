@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Masar – Client Portal
  * Plugin URI:        https://ahmed-abdelhamed.com/masar-client-portal
- * Description:       A free client portal for marketers, media buyers and agencies. Manage each client's plan, tasks, progress and KPIs from WP Admin or Telegram, and share a private read-only portal link.
- * Version:           1.5.2
+ * Description:       A free client portal for marketers, media buyers and agencies. Manage each client's plan, tasks, progress and KPIs from WP Admin or Telegram, and share a private portal link where clients follow the work, answer questions, send files and leave feedback.
+ * Version:           1.5.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Ahmed Abdelhamed
@@ -18,8 +18,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MASAR_VERSION', '1.5.2' );
-define( 'MASAR_DB_VERSION', '1.5.0' );
+define( 'MASAR_VERSION', '1.5.3' );
+define( 'MASAR_DB_VERSION', '1.5.3' );
 define( 'MASAR_FILE', __FILE__ );
 define( 'MASAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MASAR_URL', plugin_dir_url( __FILE__ ) );

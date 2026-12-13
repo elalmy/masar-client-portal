@@ -53,18 +53,20 @@ $monogram = Masar\Helpers::monogram( $client['name'] );
 		<?php esc_html_e( 'This page is read only and is not indexed. The link can be revoked at any time.', 'masar-client-portal' ); ?>
 	</p>
 	<?php $share_logo = Masar\Helpers::platform_logo_url(); ?>
-	<p class="masar-share-credit description">
-		<?php if ( $share_logo ) : ?>
-			<img src="<?php echo esc_url( $share_logo ); ?>" alt="" loading="lazy">
-		<?php endif; ?>
-		<?php
-		printf(
-			/* translators: %s: platform name. */
-			esc_html__( 'Powered by %s', 'masar-client-portal' ),
-			esc_html( Masar\Helpers::platform_name() )
-		);
-		?>
-	</p>
+	<?php if ( $share_logo ) : ?>
+		<p class="masar-share-credit description"><img src="<?php echo esc_url( $share_logo ); ?>" alt="" loading="lazy"></p>
+	<?php endif; ?>
+	<?php if ( Masar\Settings::get( 'portal_credit' ) ) : ?>
+		<p class="masar-share-credit description">
+			<?php
+			printf(
+				/* translators: %s: platform name. */
+				esc_html__( 'Powered by %s', 'masar-client-portal' ),
+				esc_html( Masar\Helpers::platform_name() )
+			);
+			?>
+		</p>
+	<?php endif; ?>
 </main>
 </body>
 </html>

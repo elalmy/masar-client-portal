@@ -111,15 +111,18 @@ $fixed_theme = ! empty( $theme['dark'] ) ? 'dark' : '';
 </main>
 
 <footer class="masar-footer">
-	<p>
-		<?php
-		printf(
-			/* translators: %s: platform name. */
-			esc_html__( 'Private client portal. Do not share this link. Powered by %s.', 'masar-client-portal' ),
-			esc_html( Masar\Helpers::platform_name() )
-		);
-		?>
-	</p>
+	<p><?php esc_html_e( 'Private client portal. Do not share this link.', 'masar-client-portal' ); ?></p>
+	<?php if ( Masar\Settings::get( 'portal_credit' ) ) : ?>
+		<p>
+			<?php
+			printf(
+				/* translators: %s: platform name. */
+				esc_html__( 'Powered by %s', 'masar-client-portal' ),
+				esc_html( Masar\Helpers::platform_name() )
+			);
+			?>
+		</p>
+	<?php endif; ?>
 	<?php $platform_logo = Masar\Helpers::platform_logo_url(); ?>
 	<?php if ( $platform_logo ) : ?>
 		<p class="masar-platform-logo"><img src="<?php echo esc_url( $platform_logo ); ?>" alt="<?php echo esc_attr( Masar\Helpers::platform_name() ); ?>" loading="lazy"></p>

@@ -243,9 +243,8 @@ final class Menu {
 
 		if ( self::is_plugin_screen() ) {
 			wp_enqueue_media();
-			wp_enqueue_style( 'masar-chart', MASAR_URL . 'assets/admin.css', array(), MASAR_VERSION );
-			wp_enqueue_script( 'masar-chartjs', MASAR_URL . 'assets/vendor/chart.umd.js', array(), '4.4.1', true );
-			wp_enqueue_script( 'masar-chartjs-annotation', MASAR_URL . 'assets/vendor/chartjs-plugin-annotation.min.js', array( 'masar-chartjs' ), '3.0.1', true );
+			wp_enqueue_script( 'masar-chartjs', MASAR_URL . 'assets/vendor/chart.umd.js', array(), '4.6.3', true );
+			wp_enqueue_script( 'masar-chartjs-annotation', MASAR_URL . 'assets/vendor/chartjs-plugin-annotation.min.js', array( 'masar-chartjs' ), '3.1.0', true );
 		}
 	}
 
@@ -273,30 +272,27 @@ final class Menu {
 	}
 
 	/**
-	 * Warn when client files are reachable by a direct request.
+	 * Warn on the plugin's own screens when storage needs attention.
 	 *
 	 * @return void
 	 */
 	public static function storage_warning() {
-		if ( ! \Masar\Helpers::can_manage() ) {
+		if ( ! self::is_masar_screen() || ! \Masar\Helpers::can_manage() ) {
 			return;
 		}
 
 		$status = \Masar\Uploads::status();
 
-		if ( 'ok' === $status['state'] ) {
+		if ( ! in_array( $status['state'], array( 'error', 'exposed' ), true ) ) {
 			return;
 		}
 
-		$type = 'exposed' === $status['state'] ? 'error' : 'warning';
-
 		printf(
-			'<div class="notice notice-%1$s"><p><strong>%2$s</strong> %3$s</p><p><a href="%4$s">%5$s</a></p></div>',
-			esc_attr( $type ),
+			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s</p><p><a href="%3$s">%4$s</a></p></div>',
 			esc_html__( 'Masar: client file storage', 'masar-client-portal' ),
 			esc_html( $status['summary'] ),
-			esc_url( admin_url( 'admin.php?page=masar-settings' ) ),
-			esc_html__( 'Open settings', 'masar-client-portal' )
+			esc_url( admin_url( 'admin.php?page=masar-tools' ) ),
+			esc_html__( 'Open tools', 'masar-client-portal' )
 		);
 	}
 

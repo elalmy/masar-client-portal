@@ -30,8 +30,8 @@ class Assets {
 		}
 		wp_register_style( 'masar-portal', MASAR_URL . 'assets/portal.css', array(), MASAR_VERSION );
 		wp_register_style( 'masar-portal-themes', MASAR_URL . 'assets/themes.css', array( 'masar-portal' ), MASAR_VERSION );
-		wp_register_script( 'masar-chartjs', MASAR_URL . 'assets/vendor/chart.umd.js', array(), '4.4.1', true );
-		wp_register_script( 'masar-chartjs-annotation', MASAR_URL . 'assets/vendor/chartjs-plugin-annotation.min.js', array( 'masar-chartjs' ), '3.0.1', true );
+		wp_register_script( 'masar-chartjs', MASAR_URL . 'assets/vendor/chart.umd.js', array(), '4.6.3', true );
+		wp_register_script( 'masar-chartjs-annotation', MASAR_URL . 'assets/vendor/chartjs-plugin-annotation.min.js', array( 'masar-chartjs' ), '3.1.0', true );
 		wp_register_script( 'masar-portal', MASAR_URL . 'assets/portal.js', array(), MASAR_VERSION, true );
 	}
 

@@ -55,11 +55,10 @@ final class Tools_Screen {
 		echo '<p>' . esc_html( $status['summary'] ) . '</p>';
 		if ( $status['time'] ) {
 			echo '<p class="description">' . esc_html( sprintf(
-				/* translators: 1: date, 2: HTTP status of the probe request, 3: HTTP status of the control request. */
-				__( 'Last check: %1$s. Probe request: HTTP %2$s. Control request: HTTP %3$s.', 'masar-client-portal' ),
+				/* translators: 1: date, 2: HTTP status of the probe request. */
+				__( 'Last check: %1$s. Direct request answered: HTTP %2$s.', 'masar-client-portal' ),
 				Helpers::datetime( gmdate( 'Y-m-d H:i:s', (int) $status['time'] ) ),
-				$status['code'] ? (string) $status['code'] : __( 'not run', 'masar-client-portal' ),
-				$status['control'] ? (string) $status['control'] : __( 'not run', 'masar-client-portal' )
+				$status['code'] ? (string) $status['code'] : __( 'no answer', 'masar-client-portal' )
 			) ) . '</p>';
 		}
 		UI::form_open( 'storage_probe', array(), 'masar-inline-form' );

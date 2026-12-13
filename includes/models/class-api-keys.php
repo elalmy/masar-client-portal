@@ -54,6 +54,7 @@ final class Api_Keys extends Model {
 	 * @return array{id:int,key:string}
 	 */
 	public static function generate( $label, array $scopes, $client_id = 0 ) {
+		$label   = sanitize_text_field( (string) $label );
 		$allowed = array_keys( self::scopes() );
 		$scopes  = array_values( array_intersect( $allowed, array_map( 'sanitize_key', $scopes ) ) );
 		if ( empty( $scopes ) ) {

@@ -653,6 +653,21 @@ final class Helpers {
 	}
 
 	/**
+	 * Sanitize every string in decoded JSON, keeping numbers, booleans and nulls.
+	 *
+	 * @param mixed $value Decoded value.
+	 * @return mixed
+	 */
+	public static function sanitize_deep( $value ) {
+		return map_deep(
+			$value,
+			static function ( $item ) {
+				return is_string( $item ) ? sanitize_textarea_field( $item ) : $item;
+			}
+		);
+	}
+
+	/**
 	 * Hash of the visitor IP, salted. Raw IPs are never stored.
 	 *
 	 * @return string
@@ -660,10 +675,7 @@ final class Helpers {
 	public static function ip_hash() {
 		$ip = '';
 		if ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-			$candidate = wp_unslash( $_SERVER['REMOTE_ADDR'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
-			if ( is_string( $candidate ) && filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
-				$ip = $candidate;
-			}
+			$ip = (string) filter_var( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ), FILTER_VALIDATE_IP );
 		}
 		return hash( 'sha256', $ip . wp_salt( 'nonce' ) );
 	}

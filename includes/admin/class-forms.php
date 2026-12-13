@@ -99,7 +99,7 @@ final class Forms {
 			Menu::add_notice( $result );
 		}
 
-		$redirect = isset( $_POST['masar_redirect'] ) ? wp_unslash( $_POST['masar_redirect'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated by wp_validate_redirect.
+		$redirect = isset( $_POST['masar_redirect'] ) ? sanitize_url( wp_unslash( $_POST['masar_redirect'] ) ) : '';
 		$redirect = wp_validate_redirect( $redirect, Helpers::admin_url() );
 		wp_safe_redirect( $redirect );
 		exit;
@@ -119,22 +119,98 @@ final class Forms {
 		$status = \Masar\Uploads::status();
 
 		if ( 'ok' === $status['state'] ) {
-			return __( 'Storage check: private. A probe file written to the storage folder was not reachable by URL.', 'masar-client-portal' );
+			return $status['summary'];
+		}
+		if ( 'unchecked' === $status['state'] ) {
+			return new \WP_Error( 'masar_storage_unchecked', __( 'The site could not reach its own address, so the check gave no answer. Client files stay protected by the access check.', 'masar-client-portal' ) );
 		}
 
 		return new \WP_Error( 'masar_storage_state', $status['summary'] );
 	}
 
 	/**
-	 * Post value.
+	 * Single-line value from the request, sanitized.
+	 *
+	 * The nonce and the capability are checked in handle() before any handler runs.
 	 *
 	 * @param string $key     Key.
 	 * @param mixed  $default Default.
 	 * @return mixed
 	 */
 	private static function post( $key, $default = '' ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in handle(), each caller sanitizes.
-		return isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : $default;
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : $default;
+	}
+
+	/**
+	 * Multi-line value from the request, sanitized.
+	 *
+	 * @param string $key Key.
+	 * @return string
+	 */
+	private static function post_textarea( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		return isset( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : '';
+	}
+
+	/**
+	 * Rich text value from the request, limited to post HTML.
+	 *
+	 * @param string $key Key.
+	 * @return string
+	 */
+	private static function post_html( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		return isset( $_POST[ $key ] ) ? wp_kses_post( wp_unslash( $_POST[ $key ] ) ) : '';
+	}
+
+	/**
+	 * Password from the request. Only hashed, never stored, logged or printed,
+	 * and sanitizing it would silently change what the manager typed.
+	 *
+	 * @param string $key Key.
+	 * @return string
+	 */
+	private static function post_password( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in handle(), see above.
+		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : '';
+	}
+
+	/**
+	 * List of ids from the request.
+	 *
+	 * @param string $key Key.
+	 * @return int[]
+	 */
+	private static function post_ids( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+		return isset( $_POST[ $key ] ) ? array_values( array_filter( array_map( 'absint', (array) wp_unslash( $_POST[ $key ] ) ) ) ) : array();
+	}
+
+	/**
+	 * Text of an uploaded data file. It is read from PHP's temporary folder and
+	 * never copied to the site, so client data is not left in public uploads.
+	 *
+	 * @param string   $key        File field.
+	 * @param string[] $extensions Accepted extensions.
+	 * @return string|\WP_Error
+	 */
+	private static function uploaded_text( $key, array $extensions ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
+		$name  = isset( $_FILES[ $key ]['name'] ) ? sanitize_file_name( wp_unslash( $_FILES[ $key ]['name'] ) ) : '';
+		$error = isset( $_FILES[ $key ]['error'] ) ? absint( $_FILES[ $key ]['error'] ) : UPLOAD_ERR_NO_FILE;
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- server-made path, checked with is_uploaded_file().
+		$tmp = isset( $_FILES[ $key ]['tmp_name'] ) ? (string) $_FILES[ $key ]['tmp_name'] : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( UPLOAD_ERR_OK !== $error || ! is_uploaded_file( $tmp ) ) {
+			return new \WP_Error( 'masar_file_read', __( 'The file could not be read. Try again.', 'masar-client-portal' ) );
+		}
+		if ( ! in_array( strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ), $extensions, true ) ) {
+			return new \WP_Error( 'masar_file_type', __( 'That file type is not accepted.', 'masar-client-portal' ) );
+		}
+
+		return (string) file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local temporary upload.
 	}
 
 	/**
@@ -370,8 +446,8 @@ final class Forms {
 			'brand_primary'       => \Masar\Portal_Themes::hex( self::post( 'brand_primary' ), '' ),
 			'brand_accent'        => \Masar\Portal_Themes::hex( self::post( 'brand_accent' ), '' ),
 			'health'              => self::post( 'health', 'green' ),
-			'health_reason'       => self::post( 'health_reason' ),
-			'scope_text'          => self::post( 'scope_text' ),
+			'health_reason'       => self::post_textarea( 'health_reason' ),
+			'scope_text'          => self::post_textarea( 'scope_text' ),
 			'notify_client_email' => self::post( 'notify_client_email' ) ? 1 : 0,
 			'weekly_report'       => self::post( 'weekly_report' ) ? 1 : 0,
 			'logo_attachment_id'  => absint( self::post( 'logo_attachment_id', 0 ) ),
@@ -661,7 +737,7 @@ final class Forms {
 			'project_id'       => $project_id,
 			'phase_id'         => absint( self::post( 'phase_id', 0 ) ),
 			'title'            => self::post( 'title' ),
-			'description'      => self::post( 'description' ),
+			'description'      => self::post_textarea( 'description' ),
 			'lane'             => sanitize_key( self::post( 'lane', 'next' ) ),
 			'visibility'       => sanitize_key( self::post( 'visibility', 'public' ) ),
 			'scope_type'       => sanitize_key( self::post( 'scope_type', 'in_scope' ) ),
@@ -827,25 +903,14 @@ final class Forms {
 	 */
 	private static function kpi_csv() {
 		$client_id = self::client_id();
-		$csv       = (string) self::post( 'csv_text', '' );
+		$csv       = self::post_textarea( 'csv_text' );
 
-		if ( ! empty( $_FILES['masar_csv']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in dispatch() before the handler runs.
-			$upload = wp_handle_upload(
-				$_FILES['masar_csv'], // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in dispatch(), validated by wp_handle_upload.
-				array( 'test_form' => false )
-			);
-			if ( isset( $upload['error'] ) ) {
-				return new \WP_Error( 'masar_csv_upload', $upload['error'] );
+		if ( ! empty( $_FILES['masar_csv']['name'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
+			$csv = self::uploaded_text( 'masar_csv', array( 'csv', 'txt' ) );
+			if ( is_wp_error( $csv ) ) {
+				return $csv;
 			}
-			if ( ! empty( $upload['file'] ) ) {
-				global $wp_filesystem;
-				if ( ! $wp_filesystem ) {
-					require_once ABSPATH . 'wp-admin/includes/file.php';
-					WP_Filesystem();
-				}
-				$csv = (string) $wp_filesystem->get_contents( $upload['file'] );
-				wp_delete_file( $upload['file'] );
-			}
+			$csv = sanitize_textarea_field( $csv );
 		}
 
 		if ( '' === trim( $csv ) ) {
@@ -885,7 +950,7 @@ final class Forms {
 				'project_id'  => absint( self::post( 'project_id', 0 ) ),
 				'label'       => $label,
 				'event_date'  => self::post( 'event_date', Helpers::today() ),
-				'description' => self::post( 'description' ),
+				'description' => self::post_textarea( 'description' ),
 				'visibility'  => sanitize_key( self::post( 'visibility', 'public' ) ),
 			)
 		);
@@ -950,7 +1015,7 @@ final class Forms {
 			'type'       => sanitize_key( self::post( 'type', 'update' ) ),
 			'visibility' => sanitize_key( self::post( 'visibility', 'public' ) ),
 			'title'      => self::post( 'title' ),
-			'body'       => self::post( 'body' ),
+			'body'       => self::post_textarea( 'body' ),
 			'meta'       => wp_json_encode( $meta ),
 		);
 
@@ -1013,7 +1078,7 @@ final class Forms {
 	 */
 	private static function link_create() {
 		$client_id = self::client_id();
-		$password  = (string) self::post( 'password', '' );
+		$password  = self::post_password( 'password' );
 		$expires   = Helpers::sanitize_date( self::post( 'expires_at', '' ) );
 
 		$link_id = Access_Links::create(
@@ -1060,7 +1125,7 @@ final class Forms {
 		if ( ! self::link_belongs( $link_id, $client_id ) ) {
 			return new \WP_Error( 'masar_link_missing', __( 'Link not found.', 'masar-client-portal' ) );
 		}
-		Access_Links::set_password( $link_id, (string) self::post( 'password', '' ) );
+		Access_Links::set_password( $link_id, self::post_password( 'password' ) );
 		return __( 'Password updated.', 'masar-client-portal' );
 	}
 
@@ -1154,14 +1219,15 @@ final class Forms {
 	private static function template_save() {
 		self::require_manage();
 		$template_id = absint( self::post( 'template_id', 0 ) );
-		$structure   = (string) self::post( 'structure', '' );
-		$decoded     = json_decode( $structure, true );
+		// Decoded first and then sanitized value by value: a text filter on the raw JSON could break it.
+		$decoded = isset( $_POST['structure'] ) ? json_decode( wp_unslash( $_POST['structure'] ), true ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in handle(), sanitized below.
 		if ( ! is_array( $decoded ) ) {
 			return new \WP_Error( 'masar_template_json', __( 'The structure must be valid JSON.', 'masar-client-portal' ) );
 		}
-		$data = array(
+		$decoded = Helpers::sanitize_deep( $decoded );
+		$data    = array(
 			'name'        => self::post( 'name' ),
-			'description' => self::post( 'description' ),
+			'description' => self::post_textarea( 'description' ),
 			'structure'   => wp_json_encode( $decoded ),
 		);
 		if ( '' === trim( (string) $data['name'] ) ) {
@@ -1212,7 +1278,7 @@ final class Forms {
 	 */
 	private static function api_key_create() {
 		self::require_manage();
-		$scopes = isset( $_POST['scopes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['scopes'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by sanitize_key.
+		$scopes = isset( $_POST['scopes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['scopes'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
 		$result = Api_Keys::generate(
 			self::post( 'label', __( 'API key', 'masar-client-portal' ) ),
 			$scopes,
@@ -1240,8 +1306,14 @@ final class Forms {
 	 */
 	private static function settings_save() {
 		self::require_manage();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
-		Settings::save( wp_unslash( $_POST ) );
+		$input = array();
+		foreach ( array_keys( Settings::defaults() ) as $key ) {
+			$value = self::post( $key, null );
+			if ( null !== $value ) {
+				$input[ $key ] = $value;
+			}
+		}
+		Settings::save( $input );
 		return __( 'Settings saved.', 'masar-client-portal' );
 	}
 
@@ -1354,7 +1426,7 @@ final class Forms {
 	private static function user_clients() {
 		self::require_manage();
 		$user_id = absint( self::post( 'user_id', 0 ) );
-		$clients = isset( $_POST['clients'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['clients'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to int.
+		$clients = self::post_ids( 'clients' );
 		Helpers::set_assigned_clients( $user_id, $clients );
 		return __( 'Assignments saved.', 'masar-client-portal' );
 	}
@@ -1400,23 +1472,13 @@ final class Forms {
 	 */
 	private static function tools_import() {
 		self::require_manage();
-		if ( empty( $_FILES['masar_json']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in dispatch() before the handler runs.
+		if ( empty( $_FILES['masar_json']['name'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle().
 			return new \WP_Error( 'masar_import_file', __( 'Choose a JSON file first.', 'masar-client-portal' ) );
 		}
-		$upload = wp_handle_upload(
-			$_FILES['masar_json'], // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in dispatch(), validated by wp_handle_upload.
-			array( 'test_form' => false )
-		);
-		if ( isset( $upload['error'] ) ) {
-			return new \WP_Error( 'masar_import_upload', $upload['error'] );
+		$contents = self::uploaded_text( 'masar_json', array( 'json' ) );
+		if ( is_wp_error( $contents ) ) {
+			return $contents;
 		}
-		global $wp_filesystem;
-		if ( ! $wp_filesystem ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			WP_Filesystem();
-		}
-		$contents = (string) $wp_filesystem->get_contents( $upload['file'] );
-		wp_delete_file( $upload['file'] );
 
 		$data = json_decode( $contents, true );
 		if ( ! is_array( $data ) ) {
@@ -1455,11 +1517,11 @@ final class Forms {
 	private static function case_save() {
 		$client_id = self::client_id();
 		$post_id   = absint( self::post( 'post_id', 0 ) );
-		$kpi_ids   = isset( $_POST['kpi_ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['kpi_ids'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to int.
+		$kpi_ids   = self::post_ids( 'kpi_ids' );
 		$data      = array(
 			'client_id'           => $client_id,
 			'anonymized_name'     => self::post( 'anonymized_name' ),
-			'intro'               => self::post( 'intro' ),
+			'intro'               => self::post_html( 'intro' ),
 			'kpi_ids'             => $kpi_ids,
 			'hide_absolutes'      => self::post( 'hide_absolutes' ) ? 1 : 0,
 			'include_events'      => self::post( 'include_events' ) ? 1 : 0,

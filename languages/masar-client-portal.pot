@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Masar - Client Portal 1.4.0\n"
+"Project-Id-Version: Masar - Client Portal 1.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masar-client-portal\n"
 "POT-Creation-Date: 2026-12-09T14:05:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -30,6 +30,11 @@ msgstr ""
 
 #: includes/admin/class-dashboard.php:150
 msgid "%1$s days · %2$s"
+msgstr ""
+
+#. translators: 1: link to the plugin page, 2: link to the developer website.
+#: includes/admin/class-menu.php
+msgid "%1$s is free, made by %2$s."
 msgstr ""
 
 #: templates/portal/sections.php:204, templates/portal/report.php:89
@@ -162,10 +167,6 @@ msgstr ""
 
 #: includes/admin/class-api-keys-screen.php:34
 msgid "API keys"
-msgstr ""
-
-#: includes/admin/class-settings-screen.php:139
-msgid "Absolute path for client files, outside the site root. Leave empty to use a folder beside the WordPress root. A path inside the site root can be downloaded by anyone who learns it."
 msgstr ""
 
 #: includes/admin/class-client-screen.php:128
@@ -340,6 +341,10 @@ msgstr ""
 msgid "Ads"
 msgstr ""
 
+#: includes/admin/class-menu.php
+msgid "Ahmed Abdelhamed"
+msgstr ""
+
 #: includes/admin/class-client-screen.php:67, includes/admin/class-tools-screen.php:36, includes/admin/class-api-keys-screen.php:95
 msgid "All clients"
 msgstr ""
@@ -437,7 +442,7 @@ msgid "Attachment"
 msgstr ""
 
 #: includes/admin/class-settings-screen.php:121
-msgid "Attachment ID of a logo to show next to it, 0 for none."
+msgid "Attachment ID of a logo for the portal footer, 0 for none."
 msgstr ""
 
 #: includes/models/class-templates.php:245
@@ -676,8 +681,8 @@ msgstr ""
 msgid "Client file storage"
 msgstr ""
 
-#: includes/class-uploads.php:379
-msgid "Client files are reachable by URL. A direct request to %1$s returned the probe file at %2$s. Move the folder outside the site root in Settings."
+#: includes/class-uploads.php:299
+msgid "Client files are kept in a protected folder with random names and are served only after an access check. Run the check to confirm that this server blocks direct requests."
 msgstr ""
 
 #: includes/telegram/class-commands.php:979
@@ -1032,6 +1037,10 @@ msgstr ""
 msgid "Disconnect bot"
 msgstr ""
 
+#: includes/admin/class-menu.php
+msgid "Documentation"
+msgstr ""
+
 #: includes/class-helpers.php:783
 msgid "Does not repeat"
 msgstr ""
@@ -1250,10 +1259,6 @@ msgstr ""
 
 #: includes/admin/class-client-screen.php:37, includes/admin/class-client-feedback.php:34
 msgid "Feedback"
-msgstr ""
-
-#: includes/admin/class-settings-screen.php:135
-msgid "File storage folder"
 msgstr ""
 
 #: includes/admin/class-today-screen.php:328
@@ -1552,8 +1557,10 @@ msgstr ""
 msgid "Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only."
 msgstr ""
 
+#. translators: placeholders are explained in the source.
 #: includes/admin/class-tools-screen.php:59
-msgid "Last check: %1$s. Probe request: HTTP %2$s. Control request: HTTP %3$s."
+#, php-format
+msgid "Last check: %1$s. Direct request answered: HTTP %2$s."
 msgstr ""
 
 #: includes/admin/class-telegram-screen.php:77
@@ -2144,6 +2151,10 @@ msgstr ""
 msgid "October"
 msgstr ""
 
+#: includes/admin/class-settings-screen.php:124
+msgid "Off by default."
+msgstr ""
+
 #: includes/admin/class-settings-screen.php:181
 msgid "Off by default. Data is always kept on deactivation."
 msgstr ""
@@ -2188,12 +2199,12 @@ msgstr ""
 msgid "Open portal"
 msgstr ""
 
-#: includes/admin/class-menu.php:254
-msgid "Open settings"
-msgstr ""
-
 #: includes/admin/class-client-screen.php:464
 msgid "Open the portal"
+msgstr ""
+
+#: includes/admin/class-menu.php:295
+msgid "Open tools"
 msgstr ""
 
 #: includes/models/class-templates.php:200
@@ -2468,12 +2479,14 @@ msgstr ""
 msgid "Printable view"
 msgstr ""
 
-#: templates/portal/layout.php:121
-msgid "Private client portal. Do not share this link. Powered by %s."
+#: templates/portal/layout.php:114
+msgid "Private client portal. Do not share this link."
 msgstr ""
 
-#: includes/class-uploads.php:392
-msgid "Private: %s is outside the site root, so a direct request cannot reach a stored file."
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:294
+#, php-format
+msgid "Private: a direct request to a file in %s was refused."
 msgstr ""
 
 #: includes/models/class-templates.php:180
@@ -2632,6 +2645,11 @@ msgstr ""
 msgid "Regenerate"
 msgstr ""
 
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Regenerate \"%s\"? The current link stops working right away and the client needs the new one."
+msgstr ""
+
 #: includes/admin/class-client-budget.php:56, templates/portal/sections.php:450, templates/portal/sections.php:477
 msgid "Remaining"
 msgstr ""
@@ -2690,6 +2708,11 @@ msgstr ""
 
 #: includes/telegram/class-commands.php:574, includes/admin/class-client-links.php:128, includes/admin/class-api-keys-screen.php:100
 msgid "Revoke"
+msgstr ""
+
+#. translators: %s: link label.
+#: includes/telegram/class-commands.php
+msgid "Revoke \"%s\"? The client loses access through this link right away."
 msgstr ""
 
 #: includes/admin/class-client-screen.php:135
@@ -2848,6 +2871,10 @@ msgstr ""
 msgid "Send an X-Masar-Key header."
 msgstr ""
 
+#: includes/rest/class-controller.php
+msgid "Send at most 1000 readings per request."
+msgstr ""
+
 #: templates/portal/sections.php:557
 msgid "Send feedback"
 msgstr ""
@@ -2968,6 +2995,10 @@ msgstr ""
 msgid "Show KPIs and charts"
 msgstr ""
 
+#: includes/admin/class-settings-screen.php:123
+msgid "Show a \"Powered by\" line with this name on the client pages"
+msgstr ""
+
 #: includes/admin/class-client-screen.php:130
 msgid "Show absolute values next to the percentages"
 msgstr ""
@@ -2989,7 +3020,7 @@ msgid "Show this KPI in the portal"
 msgstr ""
 
 #: includes/admin/class-settings-screen.php:119
-msgid "Shown to clients in the portal footer, the before/after page and the weekly email. Leave empty to use the site name."
+msgid "Shown to clients in the weekly email, and on the portal when the credit line below is on. Leave empty to use the site name."
 msgstr ""
 
 #: includes/admin/class-client-screen.php:206
@@ -3054,10 +3085,6 @@ msgstr ""
 
 #: includes/class-portal-themes.php:465
 msgid "Status badge text, worst of the four states"
-msgstr ""
-
-#: includes/admin/class-forms.php:122
-msgid "Storage check: private. A probe file written to the storage folder was not reachable by URL."
 msgstr ""
 
 #: includes/class-helpers.php:754
@@ -3340,6 +3367,10 @@ msgstr ""
 msgid "The file could not be downloaded."
 msgstr ""
 
+#: includes/admin/class-forms.php:207
+msgid "The file could not be read. Try again."
+msgstr ""
+
 #: includes/class-uploads.php:577, includes/class-uploads.php:603, includes/class-uploads.php:616
 msgid "The file could not be stored."
 msgstr ""
@@ -3408,12 +3439,14 @@ msgstr ""
 msgid "The share page template is missing."
 msgstr ""
 
-#: includes/class-uploads.php:386
-msgid "The storage folder %s sits inside the site root. Server rules decide whether it is served, so move it outside the site root in Settings."
+#: includes/admin/class-forms.php:125
+msgid "The site could not reach its own address, so the check gave no answer. Client files stay protected by the access check."
 msgstr ""
 
-#: includes/class-uploads.php:373
-msgid "The storage folder could not be created at %s, so client uploads are refused until it exists."
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:280
+#, php-format
+msgid "The storage folder could not be created at %s, so client uploads are refused until the uploads folder is writable."
 msgstr ""
 
 #: includes/admin/class-forms.php:1062
@@ -3430,6 +3463,12 @@ msgstr ""
 
 #: includes/admin/class-forms.php:904
 msgid "The update could not be saved."
+msgstr ""
+
+#. translators: placeholders are explained in the source.
+#: includes/class-uploads.php:287
+#, php-format
+msgid "The web server ignores the deny rules in %s. File and folder names are random and never published, but ask your host to block direct requests to this folder. The plugin FAQ has the Nginx rule."
 msgstr ""
 
 #: includes/telegram/class-setup.php:273
@@ -3582,6 +3621,10 @@ msgstr ""
 
 #: includes/admin/class-forms.php:935
 msgid "Update deleted."
+msgstr ""
+
+#: includes/admin/class-forms.php
+msgid "Update not found."
 msgstr ""
 
 #: includes/telegram/class-commands.php:852, includes/telegram/class-commands.php:1298
@@ -3872,6 +3915,14 @@ msgstr ""
 msgid "Wrong password. Please try again."
 msgstr ""
 
+#: includes/telegram/class-commands.php
+msgid "Yes, regenerate"
+msgstr ""
+
+#: includes/telegram/class-commands.php
+msgid "Yes, revoke"
+msgstr ""
+
 #: includes/admin/class-forms.php:61, includes/admin/class-forms.php:75
 msgid "You are not allowed to open this file."
 msgstr ""
@@ -3906,6 +3957,11 @@ msgstr ""
 
 #: includes/admin/class-forms.php:148, includes/admin/class-forms.php:291, includes/admin/class-forms.php:346
 msgid "You do not have permission to edit this client."
+msgstr ""
+
+#: includes/admin/class-forms.php
+#: includes/telegram/class-commands.php
+msgid "You do not have permission to undo that action."
 msgstr ""
 
 #: includes/admin/class-client-screen.php:57, includes/admin/class-menu.php:88
@@ -3980,12 +4036,12 @@ msgstr ""
 msgid "no"
 msgstr ""
 
-#: includes/admin/class-dashboard.php:64
-msgid "no phase"
+#: includes/admin/class-tools-screen.php:61
+msgid "no answer"
 msgstr ""
 
-#: includes/admin/class-tools-screen.php:61, includes/admin/class-tools-screen.php:62
-msgid "not run"
+#: includes/admin/class-dashboard.php:64
+msgid "no phase"
 msgstr ""
 
 #: includes/admin/class-telegram-screen.php:73
@@ -4086,48 +4142,4 @@ msgstr ""
 
 #: includes/notifications/class-notifier.php:243
 msgid "🔒 Report locked for %1$s · %2$s."
-msgstr ""
-
-#: includes/admin/class-forms.php
-msgid "Update not found."
-msgstr ""
-
-#: includes/admin/class-forms.php
-#: includes/telegram/class-commands.php
-msgid "You do not have permission to undo that action."
-msgstr ""
-
-#: includes/rest/class-controller.php
-msgid "Send at most 1000 readings per request."
-msgstr ""
-
-#. translators: %s: link label.
-#: includes/telegram/class-commands.php
-msgid "Regenerate \"%s\"? The current link stops working right away and the client needs the new one."
-msgstr ""
-
-#. translators: %s: link label.
-#: includes/telegram/class-commands.php
-msgid "Revoke \"%s\"? The client loses access through this link right away."
-msgstr ""
-
-#: includes/telegram/class-commands.php
-msgid "Yes, regenerate"
-msgstr ""
-
-#: includes/telegram/class-commands.php
-msgid "Yes, revoke"
-msgstr ""
-
-#. translators: 1: link to the plugin page, 2: link to the developer website.
-#: includes/admin/class-menu.php
-msgid "%1$s is free, made by %2$s."
-msgstr ""
-
-#: includes/admin/class-menu.php
-msgid "Ahmed Abdelhamed"
-msgstr ""
-
-#: includes/admin/class-menu.php
-msgid "Documentation"
 msgstr ""

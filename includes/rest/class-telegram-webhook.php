@@ -129,10 +129,6 @@ final class Telegram_Webhook {
 			litespeed_finish_request();
 		}
 
-		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 120 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- file downloads can take longer than the default limit.
-		}
-
 		Bot::handle_update( $update );
 	}
 }
