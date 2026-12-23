@@ -51,7 +51,7 @@ final class Templates_Screen {
 			}
 		);
 		UI::row(
-			__( 'Structure (JSON)', 'masar-client-portal' ),
+			__( 'Plan', 'masar-client-portal' ),
 			static function () use ( $editing ) {
 				$structure = $editing ? $editing['structure'] : '{"phases":[{"title":"Phase 1","offset":0,"duration":7,"tasks":[{"title":"First task","lane":"now","due_offset":2,"visibility":"public"}]}],"kpis":[{"name":"Sessions","unit":"number","direction":"higher_better"}]}';
 				UI::textarea( 'structure', $structure, 10 );
@@ -99,7 +99,7 @@ final class Templates_Screen {
 		}
 		echo '</tbody></table>';
 		UI::form_open( 'template_seed', array(), 'masar-inline-form' );
-		UI::submit( __( 'Restore the four default templates', 'masar-client-portal' ), 'button' );
+		UI::submit( __( 'Restore default templates', 'masar-client-portal' ), 'button' );
 		UI::form_close();
 		echo '</div>';
 		echo '</div>';

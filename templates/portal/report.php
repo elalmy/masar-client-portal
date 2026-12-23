@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+( static function ( $data ) {
+
 $client   = $data['client'];
 $payload  = $data['payload'];
 $snapshot = $data['snapshot'];
@@ -60,6 +62,24 @@ $currency = isset( $payload['client']['currency'] ) ? $payload['client']['curren
 </header>
 
 <main class="masar-main">
+	<?php if ( ( $payload['version'] ?? 1 ) >= 2 ) : ?>
+	<section class="masar-card">
+		<h2><?php echo esc_html( __( 'Monthly review', 'masar-client-portal' ) ); ?></h2>
+		<p><?php echo esc_html( __( 'Completed out of tasks due or completed this month', 'masar-client-portal' ) ); ?> <b dir="ltr"><?php echo absint( $payload['progress']['done'] ) . ' / ' . absint( $payload['progress']['total'] ); ?></b></p>
+		<ul>
+		<?php foreach ( $payload['tasks'] as $masar_task ) : ?>
+			<?php if ( 'done' === $masar_task['status'] ) : ?><li>✓ <?php echo esc_html( $masar_task['title'] ); ?></li><?php endif; ?>
+		<?php endforeach; ?>
+		</ul>
+		<p><?php echo esc_html( $payload['progress']['done'] < $payload['progress']['total'] ? __( 'Review outstanding deadlines and confirm the next delivery dates.', 'masar-client-portal' ) : __( 'Review next month goals and confirm priorities.', 'masar-client-portal' ) ); ?></p>
+		<?php foreach ( $payload['kpis'] ?? array() as $masar_kpi ) : ?>
+			<?php if ( null !== $masar_kpi['month_change'] && 'down' === Masar\Helpers::trend( $masar_kpi['month_change'], $masar_kpi['direction'] ) ) : ?>
+			<p><?php echo esc_html( $masar_kpi['name'] . ' · ' . __( 'Performance declined. Compare traffic sources and review recent changes.', 'masar-client-portal' ) ); ?></p>
+			<?php endif; ?>
+		<?php endforeach; ?>
+	</section>
+	<?php Masar\Workspace::metrics_html( $payload['metrics'] ?? array() ); ?>
+	<?php endif; ?>
 	<?php if ( ! empty( $payload['project'] ) ) : ?>
 		<section class="masar-card">
 			<h2><?php echo esc_html( $payload['project']['title'] ); ?></h2>
@@ -102,7 +122,7 @@ $currency = isset( $payload['client']['currency'] ) ? $payload['client']['curren
 					<tr>
 						<th><?php esc_html_e( 'KPI', 'masar-client-portal' ); ?></th>
 						<th><?php esc_html_e( 'Baseline', 'masar-client-portal' ); ?></th>
-						<th><?php esc_html_e( 'Latest', 'masar-client-portal' ); ?></th>
+						<th><?php echo esc_html( __( 'vs previous month', 'masar-client-portal' ) ); ?></th><th><?php esc_html_e( 'Latest', 'masar-client-portal' ); ?></th>
 						<th><?php esc_html_e( 'Change', 'masar-client-portal' ); ?></th>
 						<th><?php esc_html_e( 'Target', 'masar-client-portal' ); ?></th>
 					</tr>
@@ -112,7 +132,8 @@ $currency = isset( $payload['client']['currency'] ) ? $payload['client']['curren
 						<tr>
 							<td><?php echo esc_html( $kpi['name'] ); ?></td>
 							<td><?php echo esc_html( Masar\Helpers::number( $kpi['baseline_value'], $kpi['decimals'] ) ); ?></td>
-							<td><?php echo esc_html( Masar\Helpers::number( $kpi['latest'], $kpi['decimals'] ) ); ?></td>
+							<td><?php echo isset( $kpi['month_change'] ) ? esc_html( Masar\Helpers::pct_label( $kpi['month_change'] ) ) : '—'; ?></td>
+							<td><?php echo null === $kpi['latest'] ? '—' : esc_html( Masar\Helpers::number( $kpi['latest'], $kpi['decimals'] ) ); ?></td>
 							<td><?php echo esc_html( Masar\Helpers::pct_label( $kpi['change'] ) ); ?></td>
 							<td><?php echo esc_html( Masar\Helpers::number( $kpi['target_value'], $kpi['decimals'] ) ); ?></td>
 						</tr>
@@ -177,3 +198,5 @@ $currency = isset( $payload['client']['currency'] ) ? $payload['client']['curren
 <?php Masar\Portal\Assets::print_report_script(); ?>
 </body>
 </html>
+<?php
+} )( $data );

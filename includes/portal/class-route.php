@@ -44,7 +44,7 @@ final class Route {
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'add_rule' ) );
-		add_action( 'init', array( __CLASS__, 'protect_cache' ), 2 );
+		add_action( 'parse_request', array( __CLASS__, 'protect_cache' ), 1 );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'dispatch' ), 1 );
 		add_filter( 'wp_robots', array( __CLASS__, 'robots' ) );
@@ -83,23 +83,30 @@ final class Route {
 	}
 
 	/**
-	 * Tell page caches not to store portal responses.
+	 * Mark both pretty URLs and query-string portals before WP sends headers.
 	 *
-	 * @return void
+	 * @param \WP $wp Parsed WordPress request.
 	 */
-	public static function protect_cache() {
-		if ( ! self::request_token() ) {
+	public static function protect_cache( $wp ) {
+		$token = $wp->query_vars['masar_portal'] ?? '';
+		if ( is_string( $token ) && preg_match( '/\A[a-f0-9]{64}\z/i', $token ) ) {
+			self::disable_page_cache();
+		}
+	}
+
+	/** Signal page caches once, without changing other requests or site settings. */
+	private static function disable_page_cache() {
+		static $protected = false;
+		if ( $protected ) {
 			return;
 		}
+		$protected = true;
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- External page-cache API requires this exact name.
 			define( 'DONOTCACHEPAGE', true );
 		}
-		if ( ! defined( 'DONOCACHE' ) ) {
-			define( 'DONOCACHE', true );
-		}
-		if ( ! defined( 'DONOTMINIFY' ) ) {
-			define( 'DONOTMINIFY', true );
-		}
+		add_filter( 'do_rocket_generate_caching_files', '__return_false' );
+		nocache_headers();
 	}
 
 	/**
@@ -139,9 +146,7 @@ final class Route {
 	 * @return void
 	 */
 	private static function send_headers() {
-		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true );
-		}
+		self::disable_page_cache();
 		nocache_headers();
 		header( 'X-Robots-Tag: noindex, nofollow, noarchive, nosnippet' );
 		header( 'Referrer-Policy: no-referrer' );
@@ -284,6 +289,12 @@ final class Route {
 		$data = Data::payload( $client, $link, $project_id );
 		$data['language'] = $lang;
 
+		$layout = \Masar\Workspace::layout( $client['id'] );
+		if ( ! $layout['results'] ) {
+			$data['kpis'] = array();
+			$data['hero'] = null;
+		}
+		$data['summary'] = Data::summary_lines( $client['id'], $layout['phase'] ? $data['progress'] : array( 'total' => 0 ), $data['kpis'], $layout['waiting'] ? $data['waiting'] : array() );
 		$chart_data = array();
 		foreach ( $data['kpis'] as $summary ) {
 			$chart_data[] = array(
@@ -337,6 +348,12 @@ final class Route {
 			return;
 		}
 		$payload = \Masar\Models\Snapshots::payload( $snapshot );
+		if ( empty( $link['can_see_kpis'] ) ) {
+			unset( $payload['kpis'], $payload['metrics'] );
+		}
+		if ( empty( $link['can_see_budget'] ) ) {
+			unset( $payload['budget'], $payload['metrics'] );
+		}
 		$data = array(
 			'client'   => $client,
 			'link'     => $link,
@@ -439,7 +456,7 @@ final class Route {
 		$task_id = isset( $_POST['masar_task_id'] ) ? absint( wp_unslash( $_POST['masar_task_id'] ) ) : 0;
 		$task    = $task_id ? Tasks::get( $task_id ) : null;
 
-		if ( ! $task || (int) Tasks::client_id( $task_id ) !== (int) $client['id'] || 'waiting_client' !== $task['status'] ) {
+		if ( ! $task || 'public' !== ( $task['visibility'] ?? '' ) || (int) Tasks::client_id( $task_id ) !== (int) $client['id'] || 'waiting_client' !== $task['status'] ) {
 			self::redirect_upload( $link, 'error' );
 		}
 
@@ -447,7 +464,7 @@ final class Route {
 			self::redirect_upload( $link, 'limit' );
 		}
 
-		if ( ! isset( $_FILES['masar_file']['name'], $_FILES['masar_file']['tmp_name'], $_FILES['masar_file']['error'], $_FILES['masar_file']['size'] ) || ! is_string( $_FILES['masar_file']['name'] ) ) {
+		if ( ! isset( $_FILES['masar_file']['name'], $_FILES['masar_file']['tmp_name'], $_FILES['masar_file']['error'], $_FILES['masar_file']['size'] ) || ! is_string( $_FILES['masar_file']['name'] ) || ! is_string( $_FILES['masar_file']['tmp_name'] ) || ! is_int( $_FILES['masar_file']['size'] ) || ! is_int( $_FILES['masar_file']['error'] ) ) {
 			self::redirect_upload( $link, 'error' );
 		}
 
@@ -507,7 +524,7 @@ final class Route {
 		$task_id = isset( $_POST['masar_task_id'] ) ? absint( wp_unslash( $_POST['masar_task_id'] ) ) : 0;
 		$task    = $task_id ? Tasks::get( $task_id ) : null;
 
-		if ( ! $task || (int) Tasks::client_id( $task_id ) !== (int) $client['id'] || 'waiting_client' !== $task['status'] ) {
+		if ( ! $task || 'public' !== ( $task['visibility'] ?? '' ) || (int) Tasks::client_id( $task_id ) !== (int) $client['id'] || 'waiting_client' !== $task['status'] ) {
 			self::redirect_response( $link, 'error' );
 		}
 

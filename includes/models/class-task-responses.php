@@ -61,7 +61,7 @@ final class Task_Responses extends Model {
 	 * @return int
 	 */
 	public static function count_since( $link_id, $seconds = 3600 ) {
-		$since = gmdate( 'Y-m-d H:i:s', time() - max( 60, (int) $seconds ) );
+		$since = wp_date( 'Y-m-d H:i:s', time() - max( 60, (int) $seconds ) );
 
 		return self::count_window( (int) $link_id, $since );
 	}
@@ -70,17 +70,17 @@ final class Task_Responses extends Model {
 	 * Count responses for a link since a moment.
 	 *
 	 * @param int    $link_id Link id.
-	 * @param string $since   Datetime in UTC.
+	 * @param string $since   Datetime in the site timezone, like created_at.
 	 * @return int
 	 */
 	private static function count_window( $link_id, $since ) {
 		global $wpdb;
 
-		$table = self::table_name();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- rate limit must read the live table.
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} WHERE access_link_id = %d AND created_at >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built here.
+				'SELECT COUNT(*) FROM %i WHERE access_link_id = %d AND created_at >= %s',
+				\Masar\DB::table( 'task_responses' ),
 				$link_id,
 				$since
 			)

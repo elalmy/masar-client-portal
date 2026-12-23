@@ -25,7 +25,7 @@ final class UI {
 	 * @return void
 	 */
 	public static function form_open( $action, array $hidden = array(), $class = 'masar-form' ) {
-		echo '<form method="post" class="' . esc_attr( $class ) . '" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form method="post" enctype="multipart/form-data" class="' . esc_attr( $class ) . '" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="masar_action">';
 		echo '<input type="hidden" name="masar_action" value="' . esc_attr( $action ) . '">';
 		wp_nonce_field( 'masar_action' );
@@ -214,6 +214,7 @@ final class UI {
 	 * @return void
 	 */
 	public static function heading( $title, $description = '' ) {
+		\Masar\Workspace::bar();
 		echo '<h1 class="wp-heading-inline">' . esc_html( $title ) . '</h1>';
 		if ( $description ) {
 			echo '<p class="description">' . esc_html( $description ) . '</p>';

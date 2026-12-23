@@ -132,11 +132,10 @@ final class Logger {
 	public static function last_undoable( $user_id = 0 ) {
 		global $wpdb;
 		$user_id = $user_id ? (int) $user_id : get_current_user_id();
-		$table   = DB::table( 'activity_log' );
 		$types   = array_keys( self::models() );
-		$holders = implode( ',', array_fill( 0, count( $types ), '%s' ) );
-		$sql     = "SELECT * FROM {$table} WHERE user_id = %d AND undone = 0 AND object_type IN ({$holders}) AND (before_json IS NOT NULL OR after_json IS NOT NULL) ORDER BY id DESC LIMIT 1";
-		return DB::get_row_sql( $sql, array_merge( array( $user_id ), $types ) );
+		$holders = implode( ', ', array_fill( 0, count( $types ), '%s' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The interpolated part is a list of placeholders, one per value.
+		return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM %i WHERE user_id = %d AND undone = 0 AND object_type IN ({$holders}) AND (before_json IS NOT NULL OR after_json IS NOT NULL) ORDER BY id DESC LIMIT 1", array_merge( array( DB::table( 'activity_log' ), $user_id ), $types ) ), ARRAY_A );
 	}
 
 	/**
@@ -169,17 +168,8 @@ final class Logger {
 	 * @return array
 	 */
 	public static function recent( $limit = 50, $client_id = 0, $user_id = 0 ) {
-		global $wpdb;
-		$table = DB::table( 'activity_log' );
-		$sql   = "SELECT * FROM {$table} WHERE 1=1";
-		$args  = array();
-		if ( $user_id ) {
-			$sql   .= ' AND user_id = %d';
-			$args[] = (int) $user_id;
-		}
-		$sql .= ' ORDER BY id DESC LIMIT %d';
-		$args[] = max( 1, (int) $limit );
-		$rows = DB::get_results( $sql, $args );
+		$where = $user_id ? array( 'user_id' => (int) $user_id ) : array();
+		$rows  = DB::get_rows( 'activity_log', $where, 'id DESC', max( 1, (int) $limit ) );
 		if ( $client_id ) {
 			$rows = array_values(
 				array_filter(

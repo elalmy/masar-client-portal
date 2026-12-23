@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Masar - Client Portal 1.5.3\n"
+"Project-Id-Version: Masar - Client Portal 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masar-client-portal\n"
 "POT-Creation-Date: 2026-12-09T14:05:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -1554,7 +1554,7 @@ msgid "Lane"
 msgstr ""
 
 #: includes/admin/class-settings-screen.php:132
-msgid "Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only."
+msgid "Largest file a client may send from the portal. PDF, images, CSV and plain text only."
 msgstr ""
 
 #. translators: placeholders are explained in the source.
@@ -4142,4 +4142,355 @@ msgstr ""
 
 #: includes/notifications/class-notifier.php:243
 msgid "🔒 Report locked for %1$s · %2$s."
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
+
+msgid "Night mode"
+msgstr ""
+
+msgid "Quick add"
+msgstr ""
+
+msgid "Add update"
+msgstr ""
+
+msgid "Renewal"
+msgstr ""
+
+msgid "Tasks completed in seven days"
+msgstr ""
+
+msgid "Task completion by client"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Ad budget"
+msgstr ""
+
+msgid "Goal name"
+msgstr ""
+
+msgid "Target value"
+msgstr ""
+
+msgid "Brand color"
+msgstr ""
+
+msgid "Create a private link and show sharing options"
+msgstr ""
+
+msgid "Priority"
+msgstr ""
+
+msgid "Subtasks"
+msgstr ""
+
+msgid "Checklist"
+msgstr ""
+
+msgid "Private team comment"
+msgstr ""
+
+msgid "Drop a private file or browse"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Urgent"
+msgstr ""
+
+msgid "Upload failed"
+msgstr ""
+
+msgid "Current and next"
+msgstr ""
+
+msgid "Arrange or hide portal sections"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Monthly service fee"
+msgstr ""
+
+msgid "Amount paid"
+msgstr ""
+
+msgid "Agency expenses"
+msgstr ""
+
+msgid "Ad revenue"
+msgstr ""
+
+msgid "Leads"
+msgstr ""
+
+msgid "Acquisitions"
+msgstr ""
+
+msgid "Finances"
+msgstr ""
+
+msgid "Marketing results"
+msgstr ""
+
+msgid "View month"
+msgstr ""
+
+msgid "Next renewal"
+msgstr ""
+
+msgid "Invoice issuer"
+msgstr ""
+
+msgid "Expense details"
+msgstr ""
+
+msgid "Uses monthly ad spend from Budget. Set these values before locking a report."
+msgstr ""
+
+msgid "Automatically lock the previous month and email its link to the client each month"
+msgstr ""
+
+msgid "Outstanding"
+msgstr ""
+
+msgid "Profit before tax"
+msgstr ""
+
+msgid "Net cash"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Print / Save PDF"
+msgstr ""
+
+msgid "Month comparison"
+msgstr ""
+
+msgid "Access denied"
+msgstr ""
+
+msgid "Invalid month"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Identity"
+msgstr ""
+
+msgid "Goals"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Board"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "No date"
+msgstr ""
+
+msgid "Restore draft"
+msgstr ""
+
+msgid "Discard"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Task"
+msgstr ""
+
+msgid "Start day"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "Due after"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Goal"
+msgstr ""
+
+msgid "Draft saved"
+msgstr ""
+
+msgid "Sample preview"
+msgstr ""
+
+msgid "No tasks"
+msgstr ""
+
+msgid "Drag to arrange"
+msgstr ""
+
+msgid "Google Ads"
+msgstr ""
+
+msgid "Map search intent"
+msgstr ""
+
+msgid "Set up conversion tracking"
+msgstr ""
+
+msgid "Launch search campaigns"
+msgstr ""
+
+msgid "Review negative keywords"
+msgstr ""
+
+msgid "Conversions"
+msgstr ""
+
+msgid "Social media management"
+msgstr ""
+
+msgid "Audit profiles"
+msgstr ""
+
+msgid "Plan the publishing calendar"
+msgstr ""
+
+msgid "Schedule posts"
+msgstr ""
+
+msgid "Review engagement"
+msgstr ""
+
+msgid "Engagements"
+msgstr ""
+
+msgid "Website design"
+msgstr ""
+
+msgid "Define the sitemap"
+msgstr ""
+
+msgid "Design wireframes"
+msgstr ""
+
+msgid "Build responsive pages"
+msgstr ""
+
+msgid "Test and launch"
+msgstr ""
+
+msgid "Published pages"
+msgstr ""
+
+msgid "Brand identity"
+msgstr ""
+
+msgid "Interview stakeholders"
+msgstr ""
+
+msgid "Define visual direction"
+msgstr ""
+
+msgid "Create logo variations"
+msgstr ""
+
+msgid "Deliver brand guidelines"
+msgstr ""
+
+msgid "Delivered assets"
+msgstr ""
+
+msgid "E-commerce"
+msgstr ""
+
+msgid "Audit catalog"
+msgstr ""
+
+msgid "Configure payments and shipping"
+msgstr ""
+
+msgid "Test checkout"
+msgstr ""
+
+msgid "Optimize product pages"
+msgstr ""
+
+msgid "Orders"
+msgstr ""
+
+msgid "Content marketing"
+msgstr ""
+
+msgid "Research audience questions"
+msgstr ""
+
+msgid "Build a topic map"
+msgstr ""
+
+msgid "Publish articles"
+msgstr ""
+
+msgid "Measure qualified traffic"
+msgstr ""
+
+msgid "Qualified visits"
+msgstr ""
+
+msgid "Preparation"
+msgstr ""
+
+msgid "Delivery and review"
+msgstr ""
+
+msgid "Welcome"
+msgstr ""
+
+msgid "vs previous month"
+msgstr ""
+
+msgid "Monthly review"
+msgstr ""
+
+msgid "Completed out of tasks due or completed this month"
+msgstr ""
+
+msgid "Review outstanding deadlines and confirm the next delivery dates."
+msgstr ""
+
+msgid "Review next month goals and confirm priorities."
+msgstr ""
+
+msgid "Performance declined. Compare traffic sources and review recent changes."
+msgstr ""
+
+msgid "Restore default templates"
+msgstr ""
+
+msgid "Largest file a client may send from the portal. PDF, images, CSV, text and validated DOCX/XLSX files only."
 msgstr ""

@@ -10,6 +10,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+( static function ( $data, $chart_data ) {
+
 $client      = $data['client'];
 $link        = $data['link'];
 $lang        = $data['language'];
@@ -74,6 +76,9 @@ $fixed_theme = ! empty( $theme['dark'] ) ? 'dark' : '';
 			<?php if ( count( $data['projects'] ) > 1 ) : ?>
 				<form class="masar-project-switch" method="get" action="<?php echo esc_url( $portal_url ); ?>">
 					<label class="screen-reader-text" for="masar-project"><?php esc_html_e( 'Project', 'masar-client-portal' ); ?></label>
+					<?php if ( ! get_option( 'permalink_structure' ) ) : ?>
+					<input type="hidden" name="masar_portal" value="<?php echo esc_attr( $link['token'] ); ?>">
+					<?php endif; ?>
 					<select id="masar-project" name="project" data-masar-project-switch>
 						<?php foreach ( $data['projects'] as $project_row ) : ?>
 							<option value="<?php echo esc_attr( (int) $project_row['id'] ); ?>" <?php selected( $data['project'] ? (int) $data['project']['id'] : 0, (int) $project_row['id'] ); ?>>
@@ -132,3 +137,5 @@ $fixed_theme = ! empty( $theme['dark'] ) ? 'dark' : '';
 <?php Masar\Portal\Assets::print_scripts( $chart_data ); ?>
 </body>
 </html>
+<?php
+} )( $data, $chart_data );

@@ -105,8 +105,8 @@ final class Nps extends Model {
 	 */
 	public static function average( $client_id ) {
 		global $wpdb;
-		$table = DB::table( 'nps' );
-		$avg   = DB::get_var( "SELECT AVG(score) FROM {$table} WHERE client_id = %d", array( (int) $client_id ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$avg = $wpdb->get_var( $wpdb->prepare( 'SELECT AVG(score) FROM %i WHERE client_id = %d', DB::table( 'nps' ), (int) $client_id ) );
 		return null === $avg ? null : (float) $avg;
 	}
 

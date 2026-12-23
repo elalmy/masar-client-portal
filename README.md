@@ -4,13 +4,14 @@
 
 [![Release](https://img.shields.io/github/v/release/elalmy/masar-client-portal)](https://github.com/elalmy/masar-client-portal/releases/latest)
 [![CI](https://github.com/elalmy/masar-client-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/elalmy/masar-client-portal/actions/workflows/ci.yml)
+[![WordPress.org](https://img.shields.io/wordpress/plugin/v/masar-client-portal?label=WordPress.org)](https://wordpress.org/plugins/masar-client-portal/)
 ![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-21759b)
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
 
 Gives every client one private link that shows the plan, the work in progress, what is waiting on them, and their KPIs before and after.
 
-**[Product page](https://ahmed-abdelhamed.com/masar-client-portal/)** · **[All my products](https://ahmed-abdelhamed.com/products/)** · **[About the author](https://ahmed-abdelhamed.com/about/)**
+**[WordPress.org](https://wordpress.org/plugins/masar-client-portal/)** · **[Product page](https://ahmed-abdelhamed.com/masar-client-portal/)** · **[All my products](https://ahmed-abdelhamed.com/products/)** · **[About the author](https://ahmed-abdelhamed.com/about/)**
 
 ## Why this plugin
 
@@ -19,9 +20,11 @@ Clients ask "what are you working on?" because they cannot see it. Masar answers
 ## Features
 
 - **Private portal link** with optional password, expiry and one-click revoke. Clients need no account.
-- **Now / Next / Later board** with recurring tasks and an internal/public split.
+- **Guided setup** for new clients, with ten starter plans and a visual template editor.
+- **Now / Next / Later board** with recurring tasks and an internal/public split, plus list, calendar and timeline views.
 - **KPIs** with baseline, target, readings, annotations and an end-of-month projection.
-- **Locked monthly reports** that stay exactly as you sent them.
+- **Locked monthly reports** that stay exactly as you sent them, with month-to-month comparison.
+- **Manager-only billing:** service fees, expenses, renewal dates and printable invoices.
 - **Client requests:** clients reply or upload files from the portal, stored in a protected folder with random names.
 - **Telegram bot** for tasks, readings, updates and files.
 - **Team permissions** enforced in the admin, the bot and the REST API.
@@ -29,15 +32,17 @@ Clients ask "what are you working on?" because they cannot see it. Masar answers
 
 ## Screenshots
 
-| Client portal | KPI chart and result cards |
+| Dashboard | Client task board |
 | --- | --- |
-| ![Client portal](.wordpress-org/screenshot-1.png) | ![KPI chart and result cards](.wordpress-org/screenshot-2.png) |
-| **Admin client workspace** | **Themes and brand colours** |
-| ![Admin client workspace](.wordpress-org/screenshot-5.png) | ![Themes and brand colours](.wordpress-org/screenshot-6.png) |
+| ![Dashboard](.wordpress-org/screenshot-1.png) | ![Client task board](.wordpress-org/screenshot-3.png) |
+| **Marketing results** | **Client portal** |
+| ![Marketing results](.wordpress-org/screenshot-6.png) | ![Client portal](.wordpress-org/screenshot-7.png) |
 
 ## Installation
 
-Download `masar-client-portal.zip` from the [latest release](https://github.com/elalmy/masar-client-portal/releases/latest), upload it under **Plugins → Add New → Upload Plugin**, then activate it.
+In WP Admin, open **Plugins → Add New**, search for **Masar – Client Portal**, then install and activate it. It is also on [WordPress.org](https://wordpress.org/plugins/masar-client-portal/).
+
+To install by hand, download `masar-client-portal.zip` from the [latest release](https://github.com/elalmy/masar-client-portal/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**.
 
 Requires WordPress 6.2+ and PHP 7.4+.
 
@@ -69,6 +74,7 @@ Data stays in your WordPress database. The only external service is the Telegram
 
 إضافة ووردبريس مجانية بتدّي كل عميل رابط خاص يشوف فيه خطة الشغل، واللي بيتنفّذ دلوقتي، والمطلوب منه، ونتائج المؤشرات قبل وبعد، مع تقارير شهرية وإدارة كاملة من تيليجرام.
 
+- [حمّل الإضافة من WordPress.org](https://wordpress.org/plugins/masar-client-portal/)
 - [الصفحة الرسمية والشرح: مَسار](https://ahmed-abdelhamed.com/masar-client-portal/)
 - [كل المنتجات والإضافات اللي بنيتها](https://ahmed-abdelhamed.com/products/)
 - [عن أحمد عبد الحميد](https://ahmed-abdelhamed.com/about/)

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Masar - Client Portal 1.5.3\n"
+"Project-Id-Version: Masar - Client Portal 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masar-client-portal\n"
 "POT-Creation-Date: 2026-12-09T14:05:00+00:00\n"
 "MIME-Version: 1.0\n"
@@ -1582,8 +1582,8 @@ msgid "Lane"
 msgstr "المسار"
 
 #: includes/admin/class-settings-screen.php:132
-msgid "Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only."
-msgstr "أكبر ملف يمكن للعميل إرساله من البوابة. PDF والصور وورد وإكسل وCSV ونصوص وملفات مضغوطة فقط."
+msgid "Largest file a client may send from the portal. PDF, images, CSV and plain text only."
+msgstr "أكبر ملف يمكن للعميل إرساله من البوابة. PDF والصور وCSV والنصوص فقط."
 
 #. translators: placeholders are explained in the source.
 #: includes/admin/class-tools-screen.php:59
@@ -4179,3 +4179,354 @@ msgstr "📎 %1$s أرسل \"%2$s\" على \"%3$s\""
 #: includes/notifications/class-notifier.php:243
 msgid "🔒 Report locked for %1$s · %2$s."
 msgstr "🔒 تم قفل التقرير لـ %1$s · %2$s."
+
+msgid "Navigation"
+msgstr "التنقل"
+
+msgid "Night mode"
+msgstr "الوضع الليلي"
+
+msgid "Quick add"
+msgstr "إضافة سريعة"
+
+msgid "Add update"
+msgstr "إضافة تحديث"
+
+msgid "Renewal"
+msgstr "تجديد التعاقد"
+
+msgid "Tasks completed in seven days"
+msgstr "المهام المنجزة خلال ٧ أيام"
+
+msgid "Task completion by client"
+msgstr "نسبة إنجاز المهام لكل عميل"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Ad budget"
+msgstr "ميزانية الإعلانات"
+
+msgid "Goal name"
+msgstr "اسم الهدف"
+
+msgid "Target value"
+msgstr "القيمة المستهدفة"
+
+msgid "Brand color"
+msgstr "لون الهوية"
+
+msgid "Create a private link and show sharing options"
+msgstr "إنشاء رابط خاص وإظهار خيارات المشاركة"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Subtasks"
+msgstr "مهام فرعية"
+
+msgid "Checklist"
+msgstr "قائمة التحقق"
+
+msgid "Private team comment"
+msgstr "تعليق داخلي للفريق"
+
+msgid "Drop a private file or browse"
+msgstr "اسحب ملفًا خاصًا أو اختر من الجهاز"
+
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "Normal"
+msgstr "عادية"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "Urgent"
+msgstr "عاجلة"
+
+msgid "Upload failed"
+msgstr "تعذّر رفع الملف"
+
+msgid "Current and next"
+msgstr "الحالي والتالي"
+
+msgid "Arrange or hide portal sections"
+msgstr "ترتيب وإخفاء أقسام البوابة"
+
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+msgid "Monthly service fee"
+msgstr "قيمة الباقة الشهرية"
+
+msgid "Amount paid"
+msgstr "المدفوع"
+
+msgid "Agency expenses"
+msgstr "مصروفات الوكالة"
+
+msgid "Ad revenue"
+msgstr "إيرادات الإعلانات"
+
+msgid "Leads"
+msgstr "العملاء المحتملون"
+
+msgid "Acquisitions"
+msgstr "التحويلات المكتملة"
+
+msgid "Finances"
+msgstr "الحسابات"
+
+msgid "Marketing results"
+msgstr "نتائج التسويق"
+
+msgid "View month"
+msgstr "عرض الشهر"
+
+msgid "Next renewal"
+msgstr "التجديد القادم"
+
+msgid "Invoice issuer"
+msgstr "اسم الجهة المصدرة للفاتورة"
+
+msgid "Expense details"
+msgstr "بيان المصروفات"
+
+msgid "Uses monthly ad spend from Budget. Set these values before locking a report."
+msgstr "الحساب مبني على الإنفاق الشهري من الميزانية. سجّل القيم قبل تثبيت التقرير."
+
+msgid "Automatically lock the previous month and email its link to the client each month"
+msgstr "تثبيت الشهر السابق وإرسال رابط تقريره لبريد العميل تلقائيًا كل شهر"
+
+msgid "Outstanding"
+msgstr "المتبقي"
+
+msgid "Profit before tax"
+msgstr "الربح قبل الضريبة"
+
+msgid "Net cash"
+msgstr "صافي المتحصلات"
+
+msgid "Invoice"
+msgstr "فاتورة"
+
+msgid "Print / Save PDF"
+msgstr "طباعة أو حفظ PDF"
+
+msgid "Month comparison"
+msgstr "مقارنة الشهور"
+
+msgid "Access denied"
+msgstr "غير مصرح"
+
+msgid "Invalid month"
+msgstr "شهر غير صحيح"
+
+msgid "Skip"
+msgstr "تخطي"
+
+msgid "Identity"
+msgstr "بيانات العميل"
+
+msgid "Goals"
+msgstr "الأهداف"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Share"
+msgstr "المشاركة"
+
+msgid "Board"
+msgstr "اللوحة"
+
+msgid "Calendar"
+msgstr "التقويم"
+
+msgid "List"
+msgstr "القائمة"
+
+msgid "No date"
+msgstr "بدون تاريخ"
+
+msgid "Restore draft"
+msgstr "استرجاع المسودة"
+
+msgid "Discard"
+msgstr "تجاهل"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Task"
+msgstr "المهمة"
+
+msgid "Start day"
+msgstr "يوم البدء"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "Due after"
+msgstr "موعد التسليم بالأيام"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Goal"
+msgstr "الهدف"
+
+msgid "Draft saved"
+msgstr "تم حفظ المسودة"
+
+msgid "Sample preview"
+msgstr "معاينة تقريبية"
+
+msgid "No tasks"
+msgstr "لا توجد مهام"
+
+msgid "Drag to arrange"
+msgstr "اسحب للترتيب"
+
+msgid "Google Ads"
+msgstr "إعلانات جوجل"
+
+msgid "Map search intent"
+msgstr "تصنيف نوايا البحث"
+
+msgid "Set up conversion tracking"
+msgstr "ضبط تتبع التحويلات"
+
+msgid "Launch search campaigns"
+msgstr "إطلاق حملات البحث"
+
+msgid "Review negative keywords"
+msgstr "مراجعة الكلمات السلبية"
+
+msgid "Conversions"
+msgstr "التحويلات"
+
+msgid "Social media management"
+msgstr "إدارة حسابات التواصل"
+
+msgid "Audit profiles"
+msgstr "مراجعة الحسابات"
+
+msgid "Plan the publishing calendar"
+msgstr "إعداد تقويم النشر"
+
+msgid "Schedule posts"
+msgstr "جدولة المنشورات"
+
+msgid "Review engagement"
+msgstr "مراجعة التفاعل"
+
+msgid "Engagements"
+msgstr "التفاعلات"
+
+msgid "Website design"
+msgstr "تصميم المواقع"
+
+msgid "Define the sitemap"
+msgstr "تحديد خريطة الموقع"
+
+msgid "Design wireframes"
+msgstr "رسم هيكل الصفحات"
+
+msgid "Build responsive pages"
+msgstr "بناء صفحات متجاوبة"
+
+msgid "Test and launch"
+msgstr "الاختبار والإطلاق"
+
+msgid "Published pages"
+msgstr "الصفحات المنشورة"
+
+msgid "Brand identity"
+msgstr "الهوية البصرية"
+
+msgid "Interview stakeholders"
+msgstr "مقابلة أصحاب المشروع"
+
+msgid "Define visual direction"
+msgstr "تحديد التوجه البصري"
+
+msgid "Create logo variations"
+msgstr "تصميم نسخ الشعار"
+
+msgid "Deliver brand guidelines"
+msgstr "تسليم دليل الهوية"
+
+msgid "Delivered assets"
+msgstr "العناصر المسلّمة"
+
+msgid "E-commerce"
+msgstr "التجارة الإلكترونية"
+
+msgid "Audit catalog"
+msgstr "فحص الكتالوج"
+
+msgid "Configure payments and shipping"
+msgstr "إعداد الدفع والشحن"
+
+msgid "Test checkout"
+msgstr "اختبار الشراء"
+
+msgid "Optimize product pages"
+msgstr "تحسين صفحات المنتجات"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Content marketing"
+msgstr "التسويق بالمحتوى"
+
+msgid "Research audience questions"
+msgstr "بحث أسئلة الجمهور"
+
+msgid "Build a topic map"
+msgstr "إعداد خريطة الموضوعات"
+
+msgid "Publish articles"
+msgstr "نشر المقالات"
+
+msgid "Measure qualified traffic"
+msgstr "قياس الزيارات المستهدفة"
+
+msgid "Qualified visits"
+msgstr "الزيارات المستهدفة"
+
+msgid "Preparation"
+msgstr "التحضير"
+
+msgid "Delivery and review"
+msgstr "التنفيذ والمراجعة"
+
+msgid "Welcome"
+msgstr "مرحبًا"
+
+msgid "vs previous month"
+msgstr "مقارنة بالشهر الماضي"
+
+msgid "Monthly review"
+msgstr "حصيلة الشهر"
+
+msgid "Completed out of tasks due or completed this month"
+msgstr "المنجز من المهام المستحقة أو المكتملة خلال الشهر"
+
+msgid "Review outstanding deadlines and confirm the next delivery dates."
+msgstr "راجع المواعيد المتأخرة وحدّد تواريخ التسليم القادمة."
+
+msgid "Review next month goals and confirm priorities."
+msgstr "راجع أهداف الشهر المقبل وحدّد الأولويات."
+
+msgid "Performance declined. Compare traffic sources and review recent changes."
+msgstr "تراجع الأداء. قارن مصادر الزيارات وراجع التغييرات الأخيرة."
+
+msgid "Restore default templates"
+msgstr "استعادة القوالب الافتراضية"
+
+msgid "Largest file a client may send from the portal. PDF, images, CSV, text and validated DOCX/XLSX files only."
+msgstr "أكبر حجم للملف المرفوع. يُسمح بالصور وPDF وCSV والنصوص وملفات DOCX وXLSX بعد فحصها."

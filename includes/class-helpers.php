@@ -591,6 +591,9 @@ final class Helpers {
 	public static function portal_url( $token ) {
 		$base = Settings::get( 'portal_base', 'portal' );
 		$base = $base ? $base : 'portal';
+		if ( ! get_option( 'permalink_structure' ) ) {
+			return add_query_arg( 'masar_portal', $token, home_url( '/' ) );
+		}
 		return home_url( '/' . $base . '/' . $token . '/' );
 	}
 
@@ -659,12 +662,18 @@ final class Helpers {
 	 * @return mixed
 	 */
 	public static function sanitize_deep( $value ) {
-		return map_deep(
-			$value,
-			static function ( $item ) {
-				return is_string( $item ) ? sanitize_textarea_field( $item ) : $item;
+		if ( ! is_array( $value ) ) {
+			return is_string( $value ) ? sanitize_textarea_field( $value ) : $value;
+		}
+
+		$clean = array();
+		foreach ( $value as $key => $item ) {
+			if ( is_string( $key ) && ( '' === $key || sanitize_key( $key ) !== $key ) ) {
+				continue;
 			}
-		);
+			$clean[ $key ] = self::sanitize_deep( $item );
+		}
+		return $clean;
 	}
 
 	/**

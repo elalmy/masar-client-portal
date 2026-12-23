@@ -106,9 +106,8 @@ final class Updates extends Model {
 	 */
 	public static function search( $client_id, $term ) {
 		global $wpdb;
-		$table = DB::table( 'updates' );
-		$like  = '%' . $wpdb->esc_like( $term ) . '%';
-		$sql   = "SELECT * FROM {$table} WHERE client_id = %d AND (title LIKE %s OR body LIKE %s) ORDER BY id DESC LIMIT 25";
-		return DB::get_results( $sql, array( (int) $client_id, $like, $like ) );
+		$like = '%' . $wpdb->esc_like( $term ) . '%';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		return $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE client_id = %d AND (title LIKE %s OR body LIKE %s) ORDER BY id DESC LIMIT 25', DB::table( 'updates' ), (int) $client_id, $like, $like ), ARRAY_A );
 	}
 }

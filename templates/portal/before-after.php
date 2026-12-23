@@ -12,6 +12,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+( static function ( $client, $link, $wins, $lang ) {
+
 $dir         = 'ar' === $lang ? 'rtl' : 'ltr';
 $theme_slug  = Masar\Portal_Themes::for_client( $client );
 $brand       = Masar\Portal_Themes::brand( $client );
@@ -70,3 +72,5 @@ $monogram = Masar\Helpers::monogram( $client['name'] );
 </main>
 </body>
 </html>
+<?php
+} )( $client, $link, $wins, $lang );

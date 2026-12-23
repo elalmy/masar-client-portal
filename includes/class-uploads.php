@@ -68,19 +68,117 @@ final class Uploads {
 	 */
 	public static function mimes() {
 		return array(
+			'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+			'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 			'pdf'      => 'application/pdf',
 			'jpg|jpeg' => 'image/jpeg',
 			'png'      => 'image/png',
 			'webp'     => 'image/webp',
 			'gif'      => 'image/gif',
-			'doc'      => 'application/msword',
-			'docx'     => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-			'xls'      => 'application/vnd.ms-excel',
-			'xlsx'     => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 			'csv'      => 'text/csv',
 			'txt'      => 'text/plain',
-			'zip'      => 'application/zip',
 		);
+	}
+
+	/**
+	 * Require content matching the allowed extension, including on upgrades.
+	 * Unknown binary formats and archives are never moved.
+	 */
+	private static function accepted_file( $path, $name, $office = false ) {
+		if ( ! is_file( $path ) || is_link( $path ) || ! is_readable( $path ) || ! filesize( $path ) || filesize( $path ) > 50 * MB_IN_BYTES ) {
+			return false;
+		}
+
+		$type = wp_check_filetype_and_ext( $path, $name, self::mimes() );
+		if ( empty( $type['ext'] ) || empty( $type['type'] ) || ! empty( $type['proper_filename'] ) ) {
+			return false;
+		}
+
+		if ( 0 === strpos( $type['type'], 'image/' ) ) {
+			return wp_get_image_mime( $path ) === $type['type'];
+		}
+
+		if ( in_array( $type['ext'], array( 'docx', 'xlsx' ), true ) ) {
+			// Never migrate archives. Only inspect newly submitted Office documents.
+			return $office && self::office_document( $path, $type['ext'] );
+		}
+
+		if ( ! class_exists( 'finfo' ) ) {
+			return false;
+		}
+		$info = new \finfo( FILEINFO_MIME_TYPE );
+		$mime = $info->file( $path );
+		if ( 'pdf' === $type['ext'] ) {
+			return 'application/pdf' === $mime;
+		}
+
+		return in_array( $type['ext'], array( 'txt', 'csv' ), true )
+			&& in_array( $mime, array( 'text/plain', 'text/csv', 'application/csv' ), true );
+	}
+
+	/** Accept a conservative, macro-free subset of Office Open XML. */
+	private static function office_document( $path, $ext ) {
+		if ( ! class_exists( 'ZipArchive' ) || ! class_exists( 'DOMDocument' ) ) {
+			return false;
+		}
+		$archive = new \ZipArchive();
+		if ( true !== $archive->open( $path, \ZipArchive::CHECKCONS ) ) {
+			return false;
+		}
+		$word = 'docx' === $ext;
+		$main = $word ? 'word/document.xml' : 'xl/workbook.xml';
+		$expected = $word ? 'document' : 'workbook';
+		$namespace = $word ? 'wordprocessingml' : 'spreadsheetml';
+		$size = 0;
+		$seen = array();
+		try {
+			if ( $archive->numFiles > 512 ) {
+				return false;
+			}
+			for ( $i = 0; $i < $archive->numFiles; ++$i ) {
+				$stat = $archive->statIndex( $i );
+				$name = $stat['name'] ?? '';
+				$key = strtolower( $name );
+				if ( ! $name || isset( $seen[ $key ] ) || ! empty( $stat['encryption_method'] ) || false !== strpos( $name, '..' ) || ! preg_match( '~^(?:\[Content_Types\]\.xml|(?:_rels|docProps|word|xl)/(?:[a-zA-Z0-9_-]+/)*(?:[a-zA-Z0-9_.-]*\.(?:xml|rels|png|jpg|jpeg|gif))?)$~D', $name ) ) {
+					return false;
+				}
+				$seen[ $key ] = true;
+				$size += $stat['size'];
+				if ( $size > 32 * MB_IN_BYTES || $stat['size'] > 8 * MB_IN_BYTES ) {
+					return false;
+				}
+				if ( '/' === substr( $name, -1 ) ) {
+					continue;
+				}
+				$body = $archive->getFromIndex( $i, 8 * MB_IN_BYTES + 1 );
+				if ( ! is_string( $body ) || strlen( $body ) !== $stat['size'] || false !== stripos( $body, '<?php' ) ) {
+					return false;
+				}
+				if ( preg_match( '/\.(png|jpe?g|gif)$/D', $name, $match ) ) {
+					$info = getimagesizefromstring( $body );
+					if ( ( $info['mime'] ?? '' ) !== 'image/' . ( 'jpg' === $match[1] ? 'jpeg' : $match[1] ) ) {
+						return false;
+					}
+					continue;
+				}
+				if ( ! $body || preg_match( '/\x00|<!DOCTYPE|<!ENTITY|macroEnabled|vbaProject|oleObject|activeX|DDEAUTO|<\?=|<(?:\w+:)?script\b/i', $body ) ) {
+					return false;
+				}
+				$xml = new \DOMDocument();
+				if ( ! $xml->loadXML( $body, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING ) || $xml->doctype ) {
+					return false;
+				}
+				if ( $main === $name && ( $xml->documentElement->localName !== $expected || $xml->documentElement->namespaceURI !== 'http://schemas.openxmlformats.org/' . $namespace . '/2006/main' ) ) {
+					return false;
+				}
+				if ( '[Content_Types].xml' === $name && false === strpos( $body, 'application/vnd.openxmlformats-officedocument.' . $namespace . '.' . ( $word ? 'document' : 'sheet' ) . '.main+xml' ) ) {
+					return false;
+				}
+			}
+			return isset( $seen['[content_types].xml'], $seen['_rels/.rels'], $seen[ $main ] );
+		} finally {
+			$archive->close();
+		}
 	}
 
 	/**
@@ -383,13 +481,23 @@ final class Uploads {
 			$names = array_merge( $names, wp_list_pluck( $meta['sizes'], 'file' ) );
 		}
 
-		$copied = array();
+		$pending = array();
 		foreach ( array_unique( array_filter( array_map( 'wp_basename', $names ) ) ) as $name ) {
 			$from = $source . '/' . $name;
 			$to   = $dir . '/' . $name;
 			if ( ! is_file( $from ) ) {
 				continue;
 			}
+			if ( ! self::accepted_file( $from, $name ) || is_link( $to ) || sanitize_file_name( $name ) !== $name ) {
+				return false;
+			}
+			$pending[ $from ] = $to;
+		}
+
+		if ( ! isset( $pending[ $file ] ) ) {
+			return false;
+		}
+		foreach ( $pending as $from => $to ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- one time move into the plugin's uploads folder.
 			if ( ! file_exists( $to ) && ! copy( $from, $to ) ) {
 				return false;
@@ -397,7 +505,6 @@ final class Uploads {
 			if ( md5_file( $from ) !== md5_file( $to ) ) {
 				return false;
 			}
-			$copied[] = $from;
 		}
 
 		update_post_meta( $attachment_id, self::META_PATH, wp_slash( $dir . '/' . wp_basename( $file ) ) );
@@ -406,7 +513,7 @@ final class Uploads {
 		}
 
 		// Every copy above matched its original, so the originals can go.
-		array_map( 'wp_delete_file', $copied );
+		array_map( 'wp_delete_file', array_keys( $pending ) );
 
 		return true;
 	}
@@ -467,8 +574,7 @@ final class Uploads {
 			);
 		}
 
-		$check = wp_check_filetype_and_ext( $file['tmp_name'], $file['name'], self::mimes() );
-		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
+		if ( ! self::accepted_file( $file['tmp_name'], $file['name'], true ) ) {
 			return new \WP_Error( 'masar_upload_type', __( 'That file type is not accepted.', 'masar-client-portal' ) );
 		}
 
@@ -522,6 +628,9 @@ final class Uploads {
 
 		update_post_meta( (int) $attachment_id, self::META_CLIENT, $client_id );
 		update_post_meta( (int) $attachment_id, self::META_PRIVATE, 1 );
+		if ( ! $link_id ) {
+			update_post_meta( (int) $attachment_id, '_masar_staff_only', 1 );
+		}
 		update_post_meta( (int) $attachment_id, self::META_PATH, wp_normalize_path( $moved['file'] ) );
 
 		require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -553,9 +662,9 @@ final class Uploads {
 					'client_id'     => $client_id,
 					'original_name' => $row['original_name'],
 					'mime'          => $row['mime'],
-					'source'        => 'portal',
+					'source'        => $link_id ? 'portal' : 'web',
 				),
-				'portal'
+				$link_id ? 'portal' : 'web'
 			);
 		}
 
@@ -594,6 +703,9 @@ final class Uploads {
 	 * @return bool
 	 */
 	public static function is_client_visible( array $row ) {
+		if ( ! empty( $row['attachment_id'] ) && get_post_meta( (int) $row['attachment_id'], '_masar_staff_only', true ) ) {
+			return false;
+		}
 		if ( ! empty( $row['access_link_id'] ) ) {
 			return true;
 		}

@@ -132,7 +132,7 @@ final class Settings_Screen {
 				UI::input( 'upload_max_mb', $settings['upload_max_mb'], 'number', array( 'class' => 'small-text', 'min' => 1, 'max' => 50 ) );
 				echo ' MB';
 			},
-			__( 'Largest file a client may send from the portal. PDF, images, Word, Excel, CSV, text and zip only.', 'masar-client-portal' )
+			__( 'Largest file a client may send from the portal. PDF, images, CSV, text and validated DOCX/XLSX files only.', 'masar-client-portal' )
 		);
 		UI::row(
 			__( 'Weekly client report', 'masar-client-portal' ),

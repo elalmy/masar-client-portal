@@ -5,7 +5,7 @@ Tags: client portal, project management, kpi, agency, arabic
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.3
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,19 @@ Built for marketers, media buyers, SEO specialists and agencies in **Egypt, Saud
 * **فريق عمل بصلاحيات:** كل عضو يشوف العملاء المتعيّن عليهم بس، في لوحة التحكم وفي البوت وفي الـ API.
 * **مجانية بالكامل:** بدون نسخة مدفوعة، بدون ترخيص، بدون تتبع، وبدون ذكاء اصطناعي.
 
+* إنشاء العميل في خطوات، مع اختيار الخدمة والهدف والميزانية وتخصيص الهوية.
+* عرض المهام على اللوحة والتقويم والخط الزمني والقائمة، مع أولويات ومهام فرعية وتعليقات خاصة.
+* ترتيب أقسام البوابة، ومقارنة نتائج الشهور، وحساب العائد وتكلفة العميل والتحويل.
+* حسابات شهرية للمدير تشمل الأتعاب والمصروفات والتجديد وطباعة الفاتورة.
+
 = Key Features (English) =
+
+* Guided onboarding with a sample preview, quick actions, task and renewal alerts, a night mode and client progress charts.
+* Board, list, monthly calendar and timeline views. Edit tasks in a drawer, manage priorities, checklists, team notes and private uploads.
+* Ten starter plans and a visual template editor. Reorder or hide sections in each portal.
+* Manager-only service fees, balances, expenses, renewal dates and printable invoices. Use the browser print dialog to save a PDF.
+* Compare monthly KPIs, ROAS, CPL and CPA using recorded results and same-currency spend. Managers can enable monthly report links by email for active clients with a valid portal link. Delivery depends on WP-Cron and site email.
+* Drafts for new clients and updates stay in the current browser tab until submission or dismissal. Private uploads support images, PDF, CSV, text and a restricted subset of DOCX/XLSX with PHP ZipArchive and DOM. Legacy binary Office files, macros and general ZIP archives are not supported.
 
 * Clients, projects, phases and a Now / Next / Later board with drag and drop, task statuses (planned, in progress, waiting on client, done) and a "working on now" flag.
 * Recurring tasks that recreate themselves when completed.
@@ -72,7 +84,7 @@ No other external service is contacted. Chart.js 4.6.3 ([source](https://github.
 == Installation ==
 
 1. Upload the `masar-client-portal` folder to `/wp-content/plugins/`, or upload the zip through Plugins → Add New.
-2. Activate the plugin. The database tables, the team member role and four starter templates are created.
+2. Activate the plugin. The database tables, the team member role and ten starter templates are created.
 3. Open Masar → Settings and choose the portal base, language, number style and digest time.
 4. Create a client, apply a template, then create an access link and send it to the client.
 5. Optional: open Masar → Telegram Bot, paste a bot token from @BotFather, save, then send the pairing code to your bot.
@@ -133,15 +145,31 @@ No. A "Powered by" line with your own name is available in Settings and is off b
 
 == Screenshots ==
 
-1. The client portal: what is happening now, what comes next and what is waiting on the client.
-2. The hero KPI chart with baseline and target, plus result cards with sparklines.
-3. Phase progress and the Now / Next / Later lanes.
-4. The portal on a phone, in light and dark mode.
-5. Admin client workspace: portal engagement and the monthly wins with before/after numbers.
-6. Portal appearance: theme picker, brand colours and the automatic contrast check.
+1. Dashboard with activity, progress and shortcuts.
+2. Guided client setup.
+3. Client task board.
+4. Visual template editor.
+5. Monthly service fees and invoicing.
+6. Marketing results and report controls.
+7. Client portal with project milestones.
+8. Mobile portal.
 
 == Changelog ==
 
+= 2.0.1 =
+* Every database query now goes directly through $wpdb->prepare(), with one placeholder per value, list item, table and column.
+* Fix: the hourly limits on client responses and uploads now count saved rows in the site timezone.
+
+= 2.0.0 =
+* Added guided setup, interactive workspace, task views, private notes, visual templates, manager billing and portal layout controls.
+* Added monthly comparisons, scheduled report links and validation for supported Office documents.
+* Improved query reuse and report visibility. Existing locked reports are preserved.
+
+= 1.6.0 =
+* New dashboard, searchable client cards, guided setup and grouped workspace navigation.
+* Restrict global activity to managers and portal actions to public waiting tasks.
+* Validate template keys and values. Check file contents before uploading or migrating. Private uploads now accept PDF, JPG, PNG, WebP, GIF, plain text and CSV only. Unsupported legacy files stay in place.
+ 
 = 1.5.3 =
 * Client files are now stored in the plugin's own folder inside uploads, with random folder and file names and deny rules. Files from an earlier version are moved there, and an original is deleted only after its copy is verified.
 * Client files are private media items, so they no longer appear in the public media REST list and never get a public URL.
@@ -226,6 +254,12 @@ No. A "Powered by" line with your own name is available in Settings and is off b
 * First release: clients, projects, phases, board, KPIs, events, budget, updates, access links, monthly reports, feedback, case studies, Telegram bot, REST API, export and import, privacy tools, Arabic translation.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+All database queries are prepared statements, and the hourly client limits are applied correctly.
+
+= 2.0.0 =
+Back up your site before updating. Adds a task workspace field and six templates. Review access links before enabling monthly report email.
 
 = 1.2.0 =
 Four portal themes, a theme picker with live preview, and per-client brand colours.

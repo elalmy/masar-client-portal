@@ -23,8 +23,8 @@ final class Activity_Screen {
 	 * @return void
 	 */
 	public static function render() {
-		if ( ! Helpers::can_work() ) {
-			wp_die( esc_html__( 'You do not have permission to view this page.', 'masar-client-portal' ) );
+		if ( ! Helpers::can_manage() ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'masar-client-portal' ), '', array( 'response' => 403 ) );
 		}
 
 		$source = isset( $_GET['source'] ) ? sanitize_key( wp_unslash( $_GET['source'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only filter.

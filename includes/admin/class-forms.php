@@ -461,11 +461,13 @@ final class Forms {
 			if ( ! Helpers::can_access_client( $client_id ) ) {
 				return new \WP_Error( 'masar_forbidden', __( 'You do not have permission to edit this client.', 'masar-client-portal' ) );
 			}
+			unset( $data['portal_theme'], $data['brand_primary'], $data['brand_accent'] );
 			$data['status'] = self::post( 'status', 'active' );
 			Clients::save( $client_id, $data );
 			return __( 'Client saved.', 'masar-client-portal' );
 		}
 
+		$project = 0;
 		$new_id = Clients::create( $data );
 		if ( ! $new_id ) {
 			return new \WP_Error( 'masar_client_failed', __( 'The client could not be created.', 'masar-client-portal' ) );
@@ -479,7 +481,12 @@ final class Forms {
 			}
 		}
 
-		wp_safe_redirect( Helpers::client_url( $new_id ) );
+		$setup = array();
+		foreach ( array( 'service', 'start_date', 'goal', 'target', 'planned', 'create_access' ) as $key ) {
+			$setup[ $key ] = self::post( $key );
+		}
+		\Masar\Workspace::onboard( $new_id, $project, $setup );
+		wp_safe_redirect( Helpers::client_url( $new_id, $setup['create_access'] ? 'links' : 'overview' ) );
 		exit;
 	}
 
@@ -496,7 +503,7 @@ final class Forms {
 		}
 
 		$copy = $source;
-		unset( $copy['id'] );
+		unset( $copy['id'], $copy['upload_dir'] );
 		$copy['name'] = $source['name'] . ' ' . __( '(copy)', 'masar-client-portal' );
 		$copy['slug'] = '';
 		$new_id       = Clients::create( $copy );
@@ -518,7 +525,7 @@ final class Forms {
 
 				foreach ( Tasks::for_phase( (int) $phase['id'] ) as $task ) {
 					$task_copy = $task;
-					unset( $task_copy['id'] );
+					unset( $task_copy['id'], $task_copy['workspace'] );
 					$task_copy['project_id']    = $new_project;
 					$task_copy['phase_id']      = $new_phase;
 					$task_copy['status']        = 'planned';
@@ -536,7 +543,7 @@ final class Forms {
 				)
 			) as $task ) {
 				$task_copy = $task;
-				unset( $task_copy['id'] );
+				unset( $task_copy['id'], $task_copy['workspace'] );
 				$task_copy['project_id'] = $new_project;
 				$task_copy['phase_id']   = 0;
 				$task_copy['status']     = 'planned';
@@ -600,6 +607,9 @@ final class Forms {
 		}
 
 		Logger::record( 'client.delete', 'client', $client_id, Clients::get( $client_id ), null );
+		foreach ( array( 'auto', 'sent', 'finance', 'reports', 'renew', 'layout' ) as $option ) {
+			delete_option( 'masar_' . $option . '_' . $client_id );
+		}
 		Clients::delete( $client_id );
 
 		wp_safe_redirect( Helpers::admin_url( 'masar-clients' ) );
@@ -729,7 +739,7 @@ final class Forms {
 	 *
 	 * @return string|\WP_Error
 	 */
-	private static function task_save() {
+	public static function task_save() {
 		$client_id  = self::client_id();
 		$project_id = absint( self::post( 'project_id', 0 ) );
 		$task_id    = absint( self::post( 'task_id', 0 ) );
@@ -756,7 +766,7 @@ final class Forms {
 			return new \WP_Error( 'masar_task_project', __( 'Project not found.', 'masar-client-portal' ) );
 		}
 
-		if ( $data['phase_id'] && ! self::phase_belongs( $data['phase_id'], $client_id ) ) {
+		if ( $data['phase_id'] && (int) ( Phases::get( $data['phase_id'] )['project_id'] ?? 0 ) !== $project_id ) {
 			$data['phase_id'] = 0;
 		}
 
@@ -764,8 +774,15 @@ final class Forms {
 
 		if ( $task_id ) {
 			$before = Tasks::get( $task_id );
-			if ( ! $before || Tasks::client_id( $task_id ) !== $client_id ) {
+			if ( ! $before || (int) $before['project_id'] !== $project_id || Tasks::client_id( $task_id ) !== $client_id ) {
 				return new \WP_Error( 'masar_task_missing', __( 'Task not found.', 'masar-client-portal' ) );
+			}
+			$file = \Masar\Workspace::attach( $task_id, $client_id );
+			if ( is_wp_error( $file ) ) {
+				return $file;
+			}
+			if ( isset( $_POST['priority'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by handle or edit_task.
+				$data['workspace'] = \Masar\Workspace::task_meta( $before );
 			}
 			Tasks::save( $task_id, $data );
 			if ( $status && $status !== $before['status'] ) {
@@ -774,9 +791,17 @@ final class Forms {
 			return __( 'Task saved.', 'masar-client-portal' );
 		}
 
-		$data['status'] = $status ? $status : 'planned';
-		Tasks::create( $data );
-		return __( 'Task created.', 'masar-client-portal' );
+		$data['status'] = 'planned';
+		$data['workspace'] = \Masar\Workspace::task_meta( array() );
+		$task_id = Tasks::create( $data );
+		if ( ! $task_id ) {
+			return new \WP_Error( 'masar_save', __( 'Something went wrong. Please try again.', 'masar-client-portal' ) );
+		}
+		if ( $status && 'planned' !== $status ) {
+			Tasks::set_status( $task_id, $status );
+		}
+		$file = \Masar\Workspace::attach( $task_id, $client_id );
+		return is_wp_error( $file ) ? $file : __( 'Task created.', 'masar-client-portal' );
 	}
 
 	/**
@@ -1219,12 +1244,11 @@ final class Forms {
 	private static function template_save() {
 		self::require_manage();
 		$template_id = absint( self::post( 'template_id', 0 ) );
-		// Decoded first and then sanitized value by value: a text filter on the raw JSON could break it.
-		$decoded = isset( $_POST['structure'] ) ? json_decode( wp_unslash( $_POST['structure'] ), true ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked in handle(), sanitized below.
-		if ( ! is_array( $decoded ) ) {
+		$structure = self::post_textarea( 'structure' );
+		$decoded   = Helpers::sanitize_deep( json_decode( $structure, true, 32 ) );
+		if ( ! Templates::valid_structure( $decoded ) ) {
 			return new \WP_Error( 'masar_template_json', __( 'The structure must be valid JSON.', 'masar-client-portal' ) );
 		}
-		$decoded = Helpers::sanitize_deep( $decoded );
 		$data    = array(
 			'name'        => self::post( 'name' ),
 			'description' => self::post_textarea( 'description' ),

@@ -56,20 +56,12 @@ final class Import_Export {
 	 * @return int[]
 	 */
 	private static function ids_in( $table, $column, array $values ) {
-		global $wpdb;
-
 		$values = array_values( array_filter( array_map( 'intval', $values ) ) );
 		if ( empty( $values ) ) {
 			return array();
 		}
 
-		$name         = $wpdb->prefix . 'masar_' . $table;
-		$placeholders = implode( ',', array_fill( 0, count( $values ), '%d' ) );
-
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$sql = $wpdb->prepare( "SELECT id FROM {$name} WHERE {$column} IN ({$placeholders})", $values );
-
-		return array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- prepared above.
+		return array_map( 'intval', array_column( DB::get_rows( $table, array( $column => $values ) ), 'id' ) );
 	}
 
 	/**
@@ -127,10 +119,9 @@ final class Import_Export {
 					$out['tables'][ $table ] = array();
 					continue;
 				}
-				$list = implode( ',', array_map( 'intval', $ids[ $table ] ) );
-				$rows = $wpdb->get_results( "SELECT * FROM {$full} WHERE id IN ({$list}) ORDER BY id ASC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$rows = DB::get_rows( $table, array( 'id' => $ids[ $table ] ), 'id ASC' );
 			} else {
-				$rows = $wpdb->get_results( "SELECT * FROM {$full} ORDER BY id ASC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$rows = DB::get_rows( $table, array(), 'id ASC' );
 			}
 			$out['tables'][ $table ] = is_array( $rows ) ? $rows : array();
 		}
@@ -162,7 +153,8 @@ final class Import_Export {
 				continue;
 			}
 			$full = $wpdb->prefix . 'masar_' . $table;
-			$cols = $wpdb->get_col( "SHOW COLUMNS FROM {$full}", 0 ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+			$cols = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $full ) );
 			if ( empty( $cols ) ) {
 				$cols = array();
 			}
@@ -177,13 +169,13 @@ final class Import_Export {
 					continue;
 				}
 				if ( ! empty( $row['id'] ) ) {
-					$exists = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$full} WHERE id = %d", (int) $row['id'] ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$exists = DB::get_row( $table, array( 'id' => (int) $row['id'] ) );
 					if ( $exists ) {
 						$skipped++;
 						continue;
 					}
 				}
-				$result = $wpdb->insert( $full, array_map( array( __CLASS__, 'clean_value' ), $row ) );
+				$result = DB::insert( $table, array_map( array( __CLASS__, 'clean_value' ), $row ) );
 				if ( $result ) {
 					$created++;
 				} else {

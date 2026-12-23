@@ -220,3 +220,21 @@
 		initCharts();
 	}
 })();
+
+(function(){
+ const nav=document.querySelector('.mr-anchor');
+ if(!nav)return;
+ document.querySelectorAll('.mr-marker').forEach(marker=>{
+  const section=marker.nextElementSibling;
+  if(!section || section.classList.contains('mr-marker'))return;
+  const link=document.createElement('a');link.href='#'+marker.id;link.textContent=marker.dataset.title;
+  nav.append(link);
+ });
+ nav.hidden=!nav.childElementCount;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('mr-active');observer.unobserve(entry.target);}
+  }));
+  document.querySelectorAll('.masar-kpi-latest,.mr-ring,.masar-timeline li').forEach(node=>observer.observe(node));
+ }
+})();

@@ -25,6 +25,7 @@ final class Client_Reports {
 	 */
 	public static function render( array $client ) {
 		$client_id = (int) $client['id'];
+		\Masar\Workspace::ledger( $client );
 		$snapshots = Snapshots::for_client( $client_id );
 
 		echo '<div class="masar-panel">';
@@ -57,7 +58,9 @@ final class Client_Reports {
 			echo '<td>' . esc_html( Helpers::datetime( $snapshot['locked_at'] ) ) . '</td>';
 			echo '<td>' . esc_html( $user ? $user->display_name : '—' ) . '</td>';
 			echo '<td>';
-			$links = \Masar\Models\Access_Links::for_client( $client_id );
+			$links = array_values( array_filter( \Masar\Models\Access_Links::for_client( $client_id ), static function ( $link ) {
+				return 'portal' === $link['kind'] && \Masar\Models\Access_Links::is_valid( $link );
+			} ) );
 			if ( ! empty( $links ) ) {
 				$url = add_query_arg( 'masar_report', $snapshot['period'], Helpers::portal_url( $links[0]['token'] ) );
 				echo '<a class="button button-small" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Printable view', 'masar-client-portal' ) . '</a>';

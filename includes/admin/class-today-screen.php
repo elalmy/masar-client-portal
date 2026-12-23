@@ -99,10 +99,9 @@ final class Today_Screen {
 		}
 		echo '</div>';
 
-		$tasks_table = DB::table( 'tasks' );
-		$projects    = DB::table( 'projects' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names built here, value prepared.
-		$task_rows = DB::get_results( "SELECT t.id, t.title, t.status, t.due_date, p.client_id FROM {$tasks_table} t INNER JOIN {$projects} p ON p.id = t.project_id WHERE t.title LIKE %s ORDER BY t.id DESC LIMIT 40", array( $like ) );
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$task_rows = $wpdb->get_results( $wpdb->prepare( 'SELECT t.id, t.title, t.status, t.due_date, p.client_id FROM %i t INNER JOIN %i p ON p.id = t.project_id WHERE t.title LIKE %s ORDER BY t.id DESC LIMIT 40', DB::table( 'tasks' ), DB::table( 'projects' ), $like ), ARRAY_A );
 
 		echo '<div class="masar-panel"><h2>' . esc_html__( 'Tasks', 'masar-client-portal' ) . '</h2>';
 		$shown = 0;
@@ -124,9 +123,8 @@ final class Today_Screen {
 		}
 		echo '</ul></div>';
 
-		$kpis_table = DB::table( 'kpis' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, value prepared.
-		$kpi_rows = DB::get_results( "SELECT id, name, client_id FROM {$kpis_table} WHERE name LIKE %s ORDER BY name ASC LIMIT 40", array( $like ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$kpi_rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, name, client_id FROM %i WHERE name LIKE %s ORDER BY name ASC LIMIT 40', DB::table( 'kpis' ), $like ), ARRAY_A );
 
 		echo '<div class="masar-panel"><h2>' . esc_html__( 'KPIs', 'masar-client-portal' ) . '</h2>';
 		$shown = 0;
@@ -295,14 +293,14 @@ final class Today_Screen {
 	 * @return void
 	 */
 	private static function activity() {
+		global $wpdb;
 		$since = Helpers::today() . ' 00:00:00';
-		$tasks = DB::table( 'tasks' );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, value prepared.
-		$responses = DB::get_results( 'SELECT r.id, r.task_id, r.client_id, r.kind, r.created_at, t.title FROM ' . DB::table( 'task_responses' ) . " r LEFT JOIN {$tasks} t ON t.id = r.task_id WHERE r.created_at >= %s ORDER BY r.id DESC LIMIT 20", array( $since ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$responses = $wpdb->get_results( $wpdb->prepare( 'SELECT r.id, r.task_id, r.client_id, r.kind, r.created_at, t.title FROM %i r LEFT JOIN %i t ON t.id = r.task_id WHERE r.created_at >= %s ORDER BY r.id DESC LIMIT 20', DB::table( 'task_responses' ), DB::table( 'tasks' ), $since ), ARRAY_A );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, value prepared.
-		$uploads = DB::get_results( 'SELECT a.id, a.task_id, a.attachment_id, a.original_name, a.created_at FROM ' . DB::table( 'attachments' ) . ' a WHERE a.created_at >= %s AND a.access_link_id > 0 ORDER BY a.id DESC LIMIT 20', array( $since ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$uploads = $wpdb->get_results( $wpdb->prepare( 'SELECT a.id, a.task_id, a.attachment_id, a.original_name, a.created_at FROM %i a WHERE a.created_at >= %s AND a.access_link_id > 0 ORDER BY a.id DESC LIMIT 20', DB::table( 'attachments' ), $since ), ARRAY_A );
 
 		echo '<div class="masar-panel"><h2>' . esc_html__( 'Client activity today', 'masar-client-portal' ) . '</h2>';
 

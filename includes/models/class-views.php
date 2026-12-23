@@ -84,8 +84,8 @@ final class Views extends Model {
 
 		$table = \Masar\DB::table( self::table_name() );
 		$links = \Masar\DB::table( 'access_links' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names built here, value prepared.
-		$last = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(v.viewed_at) FROM {$table} v INNER JOIN {$links} l ON l.id = v.access_link_id WHERE l.client_id = %d", (int) $client_id ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$last = $wpdb->get_var( $wpdb->prepare( "SELECT MAX(v.viewed_at) FROM %i v INNER JOIN %i l ON l.id = v.access_link_id WHERE l.client_id = %d", $table, $links, (int) $client_id ) );
 
 		return $last ? (string) $last : '';
 	}
@@ -109,8 +109,8 @@ final class Views extends Model {
 		$table = \Masar\DB::table( self::table_name() );
 		$links = \Masar\DB::table( 'access_links' );
 		$keys  = array_keys( $counts );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names built here, values prepared.
-		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT v.viewed_at FROM {$table} v INNER JOIN {$links} l ON l.id = v.access_link_id WHERE l.client_id = %d AND v.viewed_at >= %s", (int) $client_id, $keys[0] . ' 00:00:00' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT v.viewed_at FROM %i v INNER JOIN %i l ON l.id = v.access_link_id WHERE l.client_id = %d AND v.viewed_at >= %s", $table, $links, (int) $client_id, $keys[0] . ' 00:00:00' ) );
 
 		foreach ( $rows as $row ) {
 			$day = substr( (string) $row, 0, 10 );

@@ -36,7 +36,7 @@ final class Notifier {
 		add_action( 'masar_client_upload', array( __CLASS__, 'client_upload' ), 10, 3 );
 		add_action( 'masar_task_done', array( __CLASS__, 'task_done' ), 10, 2 );
 		add_action( 'masar_phase_completed', array( __CLASS__, 'phase_completed' ), 10, 2 );
-		add_action( 'masar_snapshot_locked', array( __CLASS__, 'snapshot_locked' ), 10, 3 );
+		add_action( 'masar_snapshot_locked', array( __CLASS__, 'snapshot_locked' ), 10, 4 );
 		add_action( 'masar_nps_submitted', array( __CLASS__, 'nps_submitted' ), 10, 4 );
 		add_action( 'masar_task_overdue', array( __CLASS__, 'task_overdue' ) );
 		add_action( 'masar_engagement_alert', array( __CLASS__, 'engagement_alert' ) );
@@ -231,7 +231,7 @@ final class Notifier {
 	 * @param int    $snapshot  Snapshot id.
 	 * @return void
 	 */
-	public static function snapshot_locked( $client_id, $period, $snapshot ) {
+	public static function snapshot_locked( $client_id, $period, $snapshot, $source = '' ) {
 		$client = Clients::get( (int) $client_id );
 		if ( ! $client ) {
 			return;
@@ -245,7 +245,7 @@ final class Notifier {
 				Bot::escape( $client['name'] )
 			)
 		);
-		if ( Settings::get( 'email_report_locked', 1 ) ) {
+		if ( 'monthly' !== $source && Settings::get( 'email_report_locked', 1 ) ) {
 			self::to_client(
 				$client,
 				__( 'Your monthly report is ready', 'masar-client-portal' ),

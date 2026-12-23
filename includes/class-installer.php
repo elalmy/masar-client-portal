@@ -121,6 +121,7 @@ final class Installer {
  assignee_user_id bigint(20) unsigned NOT NULL DEFAULT 0,
  recurrence varchar(20) NOT NULL DEFAULT 'none',
  recurrence_day tinyint(2) NOT NULL DEFAULT 0,
+ workspace longtext NULL,
  parent_recurring_id bigint(20) unsigned NOT NULL DEFAULT 0,
  sort int(11) NOT NULL DEFAULT 0,
  created_by bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -374,11 +375,12 @@ final class Installer {
 
 		// dbDelta does not always add columns to an existing table on every
 		// database layer, so the later columns are added explicitly.
-		self::add_column( 'access_links', 'kind', "varchar(20) NOT NULL DEFAULT 'portal'" );
-		self::add_column( 'access_links', 'show_absolute', 'tinyint(1) NOT NULL DEFAULT 1' );
-		self::add_column( 'clients', 'weekly_report', 'tinyint(1) NOT NULL DEFAULT 0' );
-		self::add_column( 'clients', 'upload_dir', "varchar(32) NOT NULL DEFAULT ''" );
-		self::add_column( 'attachments', 'access_link_id', 'bigint(20) unsigned NOT NULL DEFAULT 0' );
+		self::add_column( 'tasks', 'workspace' );
+		self::add_column( 'access_links', 'kind' );
+		self::add_column( 'access_links', 'show_absolute' );
+		self::add_column( 'clients', 'weekly_report' );
+		self::add_column( 'clients', 'upload_dir' );
+		self::add_column( 'attachments', 'access_link_id' );
 
 		// Bring files an earlier version stored elsewhere into uploads. A new
 		// install has none, so activation writes no files and sends no requests.
@@ -395,8 +397,12 @@ final class Installer {
 		update_option( 'masar_db_version', MASAR_DB_VERSION );
 
 		if ( ! get_option( 'masar_templates_seeded' ) ) {
+			update_option( 'masar_library_v2', 1 );
 			Models\Templates::seed_defaults();
 			update_option( 'masar_templates_seeded', 1 );
+		} elseif ( ! get_option( 'masar_library_v2' ) ) {
+			Models\Templates::install_extra();
+			update_option( 'masar_library_v2', 1 );
 		}
 	}
 
@@ -414,30 +420,18 @@ final class Installer {
 			return;
 		}
 
-		global $wpdb;
-
-		$demo_clients = array_map( 'intval', (array) $wpdb->get_col( "SELECT id FROM {$wpdb->prefix}masar_clients WHERE is_demo = 1" ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$demo_clients = array_map( 'intval', wp_list_pluck( DB::get_rows( 'clients', array( 'is_demo' => 1 ) ), 'id' ) );
 
 		if ( $demo_clients ) {
-			$client_in = implode( ',', $demo_clients );
-
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$projects = array_map( 'intval', (array) $wpdb->get_col( "SELECT id FROM {$wpdb->prefix}masar_projects WHERE client_id IN ({$client_in})" ) );
+			$projects = array_map( 'intval', wp_list_pluck( DB::get_rows( 'projects', array( 'client_id' => $demo_clients ) ), 'id' ) );
 
 			if ( $projects ) {
-				$project_in = implode( ',', $projects );
 				foreach ( array( 'tasks', 'phases' ) as $table ) {
-					$full = $wpdb->prefix . 'masar_' . $table;
-					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-					$rows = (array) $wpdb->get_results( "SELECT id, title FROM {$full} WHERE project_id IN ({$project_in})" );
-					self::fix_titles( $full, $rows );
+					self::fix_titles( $table, DB::get_rows( $table, array( 'project_id' => $projects ) ) );
 				}
 			}
 
-			$full  = $wpdb->prefix . 'masar_updates';
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$rows  = (array) $wpdb->get_results( "SELECT id, title FROM {$full} WHERE client_id IN ({$client_in})" );
-			self::fix_titles( $full, $rows );
+			self::fix_titles( 'updates', DB::get_rows( 'updates', array( 'client_id' => $demo_clients ) ) );
 		}
 
 		update_option( 'masar_titles_repaired', 1 );
@@ -446,20 +440,18 @@ final class Installer {
 	/**
 	 * Replace slug style titles in the given rows.
 	 *
-	 * @param string $table Full table name.
+	 * @param string $table Table name without prefix.
 	 * @param array  $rows  Rows with id and title.
 	 * @return void
 	 */
 	private static function fix_titles( $table, array $rows ) {
-		global $wpdb;
-
 		foreach ( $rows as $row ) {
-			$title = isset( $row->title ) ? (string) $row->title : '';
+			$title = isset( $row['title'] ) ? (string) $row['title'] : '';
 			if ( ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+){2,}$/', $title ) ) {
 				continue;
 			}
 			$fixed = ucfirst( str_replace( '-', ' ', $title ) );
-			$wpdb->update( $table, array( 'title' => $fixed ), array( 'id' => (int) $row->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			DB::update( $table, array( 'title' => $fixed ), array( 'id' => (int) $row['id'] ) );
 		}
 	}
 
@@ -468,22 +460,41 @@ final class Installer {
 	 *
 	 * @param string $table      Table name without prefix.
 	 * @param string $column     Column name.
-	 * @param string $definition Column definition.
 	 * @return void
 	 */
-	private static function add_column( $table, $column, $definition ) {
+	private static function add_column( $table, $column ) {
 		global $wpdb;
 
 		$full = $wpdb->prefix . 'masar_' . $table;
-		$have = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM `' . esc_sql( $full ) . '` LIKE %s', $column ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$have = $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', $full, $wpdb->esc_like( $column ) ) );
 
 		if ( $have ) {
 			return;
 		}
 
 		$suppress = $wpdb->suppress_errors( true );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- DDL cannot be prepared, the table and column names are escaped and the definition is a fixed literal.
-		$wpdb->query( 'ALTER TABLE `' . esc_sql( $full ) . '` ADD COLUMN `' . esc_sql( $column ) . '` ' . $definition );
+		// Fixed schema definitions only. WordPress does not expose a schema API for the fallback.
+		switch ( $column ) {
+			case 'workspace':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i longtext NULL", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+			case 'kind':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i varchar(20) NOT NULL DEFAULT 'portal'", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+			case 'show_absolute':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i tinyint(1) NOT NULL DEFAULT 1", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+			case 'weekly_report':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i tinyint(1) NOT NULL DEFAULT 0", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+			case 'upload_dir':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i varchar(32) NOT NULL DEFAULT ''", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+			case 'access_link_id':
+				$wpdb->query( $wpdb->prepare( "ALTER TABLE %i ADD COLUMN %i bigint(20) unsigned NOT NULL DEFAULT 0", $full, $column ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- One-time fallback if dbDelta missed this column.
+				break;
+		}
 		$wpdb->suppress_errors( $suppress );
 	}
 

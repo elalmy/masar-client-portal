@@ -61,8 +61,8 @@ final class Projects extends Model {
 	 */
 	public static function next_sort( $client_id ) {
 		global $wpdb;
-		$table = \Masar\DB::table( 'projects' );
-		$max   = \Masar\DB::get_var( "SELECT MAX(sort) FROM {$table} WHERE client_id = %d", array( (int) $client_id ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		$max = $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(sort) FROM %i WHERE client_id = %d', \Masar\DB::table( 'projects' ), (int) $client_id ) );
 		return (int) $max + 1;
 	}
 

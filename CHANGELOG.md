@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.1
+
+- Every database query now goes directly through $wpdb->prepare(), with one placeholder per value, list item, table and column.
+- Fix: the hourly limits on client responses and uploads now count saved rows in the site timezone.
+
+## 2.0.0
+
+- Added guided setup, interactive workspace, task views, private notes, visual templates, manager billing and portal layout controls.
+- Added monthly comparisons, scheduled report links and validation for supported Office documents.
+- Improved query reuse and report visibility. Existing locked reports are preserved.
+
+## 1.6.0
+
+- New dashboard, searchable client cards, guided setup and grouped workspace navigation.
+- Restrict global activity to managers and portal actions to public waiting tasks.
+- Validate template keys and values. Check file contents before uploading or migrating. Private uploads now accept PDF, JPG, PNG, WebP, GIF, plain text and CSV only. Unsupported legacy files stay in place.
+
 ## 1.5.3
 
 - Client files are now stored in the plugin's own folder inside uploads, with random folder and file names and deny rules. Files from an earlier version are moved there, and an original is deleted only after its copy is verified.

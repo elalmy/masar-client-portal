@@ -22,6 +22,7 @@ final class Tasks extends Model {
 	protected static $log_type = 'task';
 
 	protected static $casts = array(
+		'workspace' => 'json',
 		'project_id'         => 'int',
 		'phase_id'           => 'int',
 		'title'              => 'text',
@@ -155,8 +156,9 @@ final class Tasks extends Model {
 		$data['source']     = $source ? $source : 'web';
 		$data['created_by'] = ! empty( $data['created_by'] ) ? $data['created_by'] : get_current_user_id();
 		if ( ! isset( $data['sort'] ) ) {
-			$table        = DB::table( 'tasks' );
-			$data['sort'] = (int) DB::get_var( "SELECT MAX(sort) FROM {$table} WHERE project_id = %d", array( (int) ( $data['project_id'] ?? 0 ) ) ) + 1;
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+			$data['sort'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(sort) FROM %i WHERE project_id = %d', DB::table( 'tasks' ), (int) ( $data['project_id'] ?? 0 ) ) ) + 1;
 		}
 		return parent::create( $data, $source );
 	}
@@ -348,11 +350,10 @@ final class Tasks extends Model {
 		if ( empty( $allowed ) ) {
 			return array();
 		}
-		$table = DB::table( 'tasks' );
-		$args  = $allowed;
-		$in    = implode( ', ', array_fill( 0, count( $allowed ), '%d' ) );
-		$sql   = "SELECT * FROM {$table} WHERE project_id IN ({$in}) AND status <> 'done' ORDER BY due_date ASC, sort ASC, id ASC";
-		return DB::get_results( $sql, $args );
+		global $wpdb;
+		$holders = implode( ', ', array_fill( 0, count( $allowed ), '%d' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The interpolated part is a list of placeholders, one per value.
+		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE project_id IN ({$holders}) AND status <> %s ORDER BY due_date ASC, sort ASC, id ASC", array_merge( array( DB::table( 'tasks' ) ), $allowed, array( 'done' ) ) ), ARRAY_A );
 	}
 
 	/**
@@ -440,11 +441,9 @@ final class Tasks extends Model {
 			return array();
 		}
 		global $wpdb;
-		$table = DB::table( 'tasks' );
-		$in    = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
-		$args  = $ids;
-		$args[] = '%' . $wpdb->esc_like( $term ) . '%';
-		$sql   = "SELECT * FROM {$table} WHERE project_id IN ({$in}) AND title LIKE %s ORDER BY id DESC LIMIT 25";
-		return DB::get_results( $sql, $args );
+		$holders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+		$like    = '%' . $wpdb->esc_like( $term ) . '%';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The interpolated part is a list of placeholders, one per value.
+		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE project_id IN ({$holders}) AND title LIKE %s ORDER BY id DESC LIMIT 25", array_merge( array( DB::table( 'tasks' ) ), $ids, array( $like ) ) ), ARRAY_A );
 	}
 }

@@ -31,8 +31,8 @@ final class Client_Plan {
 		$projects  = Projects::for_client( $client_id );
 		$templates = Templates::all();
 
-		echo '<div class="masar-panel">';
-		echo '<h2>' . esc_html__( 'Apply a template', 'masar-client-portal' ) . '</h2>';
+		echo '<div class="masar-project-options">';
+		echo '<details class="masar-panel"' . ( empty( $projects ) ? ' open' : '' ) . '><summary>＋ ' . esc_html__( 'Apply a template', 'masar-client-portal' ) . '</summary>';
 		UI::form_open( 'template_apply', array( 'client_id' => $client_id ), 'masar-inline-form' );
 		$options = array();
 		foreach ( $templates as $template ) {
@@ -42,10 +42,8 @@ final class Client_Plan {
 		UI::input( 'start_date', Helpers::today(), 'date', array( 'class' => 'small-text' ) );
 		UI::submit( __( 'Create project from template', 'masar-client-portal' ), 'button' );
 		UI::form_close();
-		echo '</div>';
-
-		echo '<div class="masar-panel">';
-		echo '<h2>' . esc_html__( 'Add a project', 'masar-client-portal' ) . '</h2>';
+		echo '</details>';
+		echo '<details class="masar-panel"><summary>＋ ' . esc_html__( 'Add a project', 'masar-client-portal' ) . '</summary>';
 		UI::form_open( 'project_save', array( 'client_id' => $client_id ), 'masar-inline-form' );
 		UI::input( 'title', '', 'text', array( 'placeholder' => __( 'Project title', 'masar-client-portal' ), 'required' => true ) );
 		UI::select( 'type', Helpers::project_types(), 'other' );
@@ -53,7 +51,7 @@ final class Client_Plan {
 		UI::input( 'end_date', '', 'date', array( 'class' => 'small-text' ) );
 		UI::submit( __( 'Add project', 'masar-client-portal' ), 'button' );
 		UI::form_close();
-		echo '</div>';
+		echo '</details></div>';
 
 		if ( empty( $projects ) ) {
 			UI::empty_state( __( 'No projects yet. Apply a template or add a project.', 'masar-client-portal' ) );
@@ -72,7 +70,7 @@ final class Client_Plan {
 	 * @param array $project Project row.
 	 * @return void
 	 */
-	private static function render_project( array $client, array $project ) {
+	public static function render_project( array $client, array $project ) {
 		$project_id = (int) $project['id'];
 		$phases     = Phases::for_project( $project_id );
 		$tasks      = Tasks::for_project( $project_id );
@@ -143,6 +141,7 @@ final class Client_Plan {
 		UI::form_close();
 		echo '</details>';
 
+		echo '<a class="button masar-jump" href="#masar-add-' . esc_attr( $project_id ) . '">' . esc_html__( 'Add a task', 'masar-client-portal' ) . '</a>';
 		echo '<div class="masar-board">';
 		foreach ( Helpers::lanes() as $lane_key => $lane_label ) {
 			echo '<div class="masar-lane-box">';
@@ -159,7 +158,7 @@ final class Client_Plan {
 		}
 		echo '</div>';
 
-		echo '<details class="masar-add-task"><summary>' . esc_html__( 'Add a task', 'masar-client-portal' ) . '</summary>';
+		echo '<details class="masar-add-task" id="masar-add-' . esc_attr( $project_id ) . '"><summary>' . esc_html__( 'Add a task', 'masar-client-portal' ) . '</summary>';
 		UI::form_open( 'task_save', array( 'client_id' => (int) $client['id'], 'project_id' => $project_id ) );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		UI::row(
@@ -224,6 +223,7 @@ final class Client_Plan {
 			}
 		);
 		echo '</tbody></table>';
+		\Masar\Workspace::task_fields();
 		UI::submit( __( 'Add task', 'masar-client-portal' ) );
 		UI::form_close();
 		echo '</details>';
@@ -252,11 +252,18 @@ final class Client_Plan {
 			$classes .= ' is-current';
 		}
 
-		echo '<li class="' . esc_attr( $classes ) . '" data-task-id="' . esc_attr( $task_id ) . '">';
+		echo '<li id="masar-task-' . esc_attr( $task_id ) . '" class="' . esc_attr( $classes ) . '" data-task-id="' . esc_attr( $task_id ) . '">';
 		echo '<span class="masar-drag" aria-hidden="true">⋮⋮</span>';
 		echo '<div class="masar-task-body">';
 		echo '<strong class="masar-task-title">' . esc_html( $task['title'] ) . '</strong>';
 		echo '<div class="masar-task-badges">';
+		$meta = Helpers::json( $task['workspace'] ?? '' );
+		$priority = $meta['priority'] ?? 'normal';
+		echo '<span class="mr-priority mr-' . esc_attr( $priority ) . '">' . esc_html( \Masar\Workspace::priorities()[ $priority ] ?? '' ) . '</span>';
+		$steps = array_merge( $meta['checks'] ?? array(), $meta['subtasks'] ?? array() );
+		if ( $steps ) {
+			echo '<b>' . absint( round( 100 * array_sum( array_column( $steps, 'done' ) ) / count( $steps ) ) ) . '%</b>';
+		}
 		\Masar\Portal\Assets::the_markup( UI::badge( Helpers::label( Helpers::task_statuses(), $task['status'] ), Helpers::status_class( $task['status'] ) ) );
 		if ( 'internal' === $task['visibility'] ) {
 			\Masar\Portal\Assets::the_markup( UI::badge( __( 'Internal', 'masar-client-portal' ), 'is-planned' ) );
@@ -300,8 +307,11 @@ final class Client_Plan {
 		echo '</div>';
 
 		echo '<div class="masar-task-tools">';
+		if ( 'done' !== $task['status'] ) {
+			echo '<button type="button" class="button button-small" data-masar-status="done" data-task="' . esc_attr( $task_id ) . '">' . esc_html( Helpers::label( Helpers::task_statuses(), 'done' ) ) . '</button>';
+		}
 		printf(
-			'<button type="button" class="button button-small masar-ajax-current%1$s" data-task="%2$d" title="%3$s">%4$s</button>',
+			'<button type="button" class="button button-small masar-ajax-current%1$s" data-masar-current="%2$d" title="%3$s">%4$s</button>',
 			esc_attr( ! empty( $task['is_current'] ) ? ' is-active' : '' ),
 			absint( $task_id ),
 			esc_attr__( 'Mark as working on now', 'masar-client-portal' ),
@@ -383,6 +393,7 @@ final class Client_Plan {
 			}
 		);
 		echo '</tbody></table>';
+		\Masar\Workspace::task_fields( $task );
 		UI::submit( __( 'Save task', 'masar-client-portal' ) );
 		UI::form_close();
 		echo '</details>';

@@ -24,55 +24,82 @@ final class Monthly_Wins {
 	 * @return array
 	 */
 	public static function for_client( $client_id, $month = '' ) {
+		global $wpdb;
 		$client_id = (int) $client_id;
 		$month     = self::normalize_month( $month );
 		$first     = $month . '-01';
 		$last      = gmdate( 'Y-m-t', strtotime( $first ) );
 
-		$projects = DB::table( 'projects' );
-		$tasks    = DB::table( 'tasks' );
-		$phases   = DB::table( 'phases' );
-
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names built here, values prepared.
-		$tasks_done = (int) DB::get_var(
-			"SELECT COUNT(*) FROM {$tasks} t INNER JOIN {$projects} p ON p.id = t.project_id WHERE p.client_id = %d AND t.status = 'done' AND t.completed_at >= %s AND t.completed_at <= %s",
-			array( $client_id, $first . ' 00:00:00', $last . ' 23:59:59' )
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- live reads of plugin tables, values prepared.
+		$tasks_done = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM %i t INNER JOIN %i p ON p.id = t.project_id WHERE p.client_id = %d AND t.status = %s AND t.completed_at >= %s AND t.completed_at <= %s',
+				DB::table( 'tasks' ),
+				DB::table( 'projects' ),
+				$client_id,
+				'done',
+				$first . ' 00:00:00',
+				$last . ' 23:59:59',
+			)
 		);
 
-		$phases_done = (int) DB::get_var(
-			"SELECT COUNT(*) FROM {$phases} ph INNER JOIN {$projects} p ON p.id = ph.project_id WHERE p.client_id = %d AND ph.status = 'done' AND ph.updated_at >= %s AND ph.updated_at <= %s",
-			array( $client_id, $first . ' 00:00:00', $last . ' 23:59:59' )
+		$phases_done = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM %i ph INNER JOIN %i p ON p.id = ph.project_id WHERE p.client_id = %d AND ph.status = %s AND ph.updated_at >= %s AND ph.updated_at <= %s',
+				DB::table( 'phases' ),
+				DB::table( 'projects' ),
+				$client_id,
+				'done',
+				$first . ' 00:00:00',
+				$last . ' 23:59:59',
+			)
 		);
-		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-		$readings_table = DB::table( 'kpi_readings' );
-		$kpi_rows       = array();
+		$kpi_rows = array();
 
 		foreach ( Kpis::all( array( 'client_id' => $client_id, 'visible_to_client' => 1 ), 'sort ASC', 200 ) as $kpi ) {
 			$kpi_id = (int) $kpi['id'];
 
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, values prepared.
-			$latest = DB::get_row_sql(
-				"SELECT value, recorded_on FROM {$readings_table} WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on DESC, id DESC LIMIT 1",
-				array( $kpi_id, $first, $last )
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- live reads of plugin tables, values prepared.
+			$latest = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT value, recorded_on FROM %i WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on DESC, id DESC LIMIT 1',
+					DB::table( 'kpi_readings' ),
+					$kpi_id,
+					$first,
+					$last,
+				),
+				ARRAY_A
 			);
 
 			if ( ! $latest ) {
 				continue;
 			}
 
-			$baseline = DB::get_row_sql(
-				"SELECT value, recorded_on FROM {$readings_table} WHERE kpi_id = %d AND recorded_on < %s ORDER BY recorded_on DESC, id DESC LIMIT 1",
-				array( $kpi_id, $first )
+			$baseline = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT value, recorded_on FROM %i WHERE kpi_id = %d AND recorded_on < %s ORDER BY recorded_on DESC, id DESC LIMIT 1',
+					DB::table( 'kpi_readings' ),
+					$kpi_id,
+					$first,
+				),
+				ARRAY_A
 			);
 
 			if ( ! $baseline ) {
-				$baseline = DB::get_row_sql(
-					"SELECT value, recorded_on FROM {$readings_table} WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on ASC, id ASC LIMIT 1",
-					array( $kpi_id, $first, $last )
+				$baseline = $wpdb->get_row(
+					$wpdb->prepare(
+						'SELECT value, recorded_on FROM %i WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on ASC, id ASC LIMIT 1',
+						DB::table( 'kpi_readings' ),
+						$kpi_id,
+						$first,
+						$last,
+					),
+					ARRAY_A
 				);
 			}
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			if ( ! $baseline ) {
 				continue;

@@ -186,26 +186,37 @@ final class Weekly_Report {
 	 * @return array
 	 */
 	private static function kpi_lines( $client_id, $since ) {
-		$table = DB::table( 'kpi_readings' );
+		global $wpdb;
 		$today = Helpers::today();
 		$lines = array();
 
 		foreach ( Kpis::all( array( 'client_id' => (int) $client_id, 'visible_to_client' => 1 ), 'sort ASC', 200 ) as $kpi ) {
 			$kpi_id = (int) $kpi['id'];
 
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, values prepared.
-			$latest = DB::get_row_sql(
-				"SELECT value, recorded_on FROM {$table} WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on DESC, id DESC LIMIT 1",
-				array( $kpi_id, $since, $today )
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- live reads of plugin tables, values prepared.
+			$latest = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT value, recorded_on FROM %i WHERE kpi_id = %d AND recorded_on >= %s AND recorded_on <= %s ORDER BY recorded_on DESC, id DESC LIMIT 1',
+					DB::table( 'kpi_readings' ),
+					$kpi_id,
+					$since,
+					$today,
+				),
+				ARRAY_A
 			);
 			if ( ! $latest ) {
 				continue;
 			}
-			$before = DB::get_row_sql(
-				"SELECT value, recorded_on FROM {$table} WHERE kpi_id = %d AND recorded_on < %s ORDER BY recorded_on DESC, id DESC LIMIT 1",
-				array( $kpi_id, $since )
+			$before = $wpdb->get_row(
+				$wpdb->prepare(
+					'SELECT value, recorded_on FROM %i WHERE kpi_id = %d AND recorded_on < %s ORDER BY recorded_on DESC, id DESC LIMIT 1',
+					DB::table( 'kpi_readings' ),
+					$kpi_id,
+					$since,
+				),
+				ARRAY_A
 			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			if ( ! $before ) {
 				continue;

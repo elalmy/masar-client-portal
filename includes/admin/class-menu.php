@@ -103,7 +103,7 @@ final class Menu {
 		add_submenu_page( 'masar', __( 'Templates', 'masar-client-portal' ), __( 'Templates', 'masar-client-portal' ), $manage, 'masar-templates', array( __CLASS__, 'render_templates' ) );
 		add_submenu_page( 'masar', __( 'Telegram Bot', 'masar-client-portal' ), __( 'Telegram Bot', 'masar-client-portal' ), $manage, 'masar-telegram', array( __CLASS__, 'render_telegram' ) );
 		add_submenu_page( 'masar', __( 'API Keys', 'masar-client-portal' ), __( 'API Keys', 'masar-client-portal' ), $manage, 'masar-api-keys', array( __CLASS__, 'render_api_keys' ) );
-		add_submenu_page( 'masar', __( 'Activity Log', 'masar-client-portal' ), __( 'Activity Log', 'masar-client-portal' ), $work, 'masar-activity', array( __CLASS__, 'render_activity' ) );
+		add_submenu_page( 'masar', __( 'Activity Log', 'masar-client-portal' ), __( 'Activity Log', 'masar-client-portal' ), $manage, 'masar-activity', array( __CLASS__, 'render_activity' ) );
 		add_submenu_page( 'masar', __( 'Tools', 'masar-client-portal' ), __( 'Tools', 'masar-client-portal' ), $manage, 'masar-tools', array( __CLASS__, 'render_tools' ) );
 		add_submenu_page( 'masar', __( 'Settings', 'masar-client-portal' ), __( 'Settings', 'masar-client-portal' ), $manage, 'masar-settings', array( __CLASS__, 'render_settings' ) );
 	}
@@ -229,6 +229,54 @@ final class Menu {
 			'masar-admin',
 			'masarAdmin',
 			array(
+				'user' => get_current_user_id(),
+				'labels' => array(
+					'Back' => __( 'Back', 'masar-client-portal' ),
+					'Next' => __( 'Next', 'masar-client-portal' ),
+					'Skip' => __( 'Skip', 'masar-client-portal' ),
+					'Identity' => __( 'Identity', 'masar-client-portal' ),
+					'Service' => __( 'Service', 'masar-client-portal' ),
+					'Plan' => __( 'Plan', 'masar-client-portal' ),
+					'Goals' => __( 'Goals', 'masar-client-portal' ),
+					'Appearance' => __( 'Appearance', 'masar-client-portal' ),
+					'Share' => __( 'Share', 'masar-client-portal' ),
+					'Board' => __( 'Board', 'masar-client-portal' ),
+					'Calendar' => __( 'Calendar', 'masar-client-portal' ),
+					'Timeline' => __( 'Timeline', 'masar-client-portal' ),
+					'List' => __( 'List', 'masar-client-portal' ),
+					'No date' => __( 'No date', 'masar-client-portal' ),
+					'Undo' => __( 'Undo', 'masar-client-portal' ),
+					'Restore draft' => __( 'Restore draft', 'masar-client-portal' ),
+					'Discard' => __( 'Discard', 'masar-client-portal' ),
+					'Close' => __( 'Close', 'masar-client-portal' ),
+					'Saved' => __( 'Saved', 'masar-client-portal' ),
+					'Name' => __( 'Name', 'masar-client-portal' ),
+					'Phase' => __( 'Phase', 'masar-client-portal' ),
+					'Task' => __( 'Task', 'masar-client-portal' ),
+					'Start day' => __( 'Start day', 'masar-client-portal' ),
+					'Duration' => __( 'Duration', 'masar-client-portal' ),
+					'Due after' => __( 'Due after', 'masar-client-portal' ),
+					'Add phase' => __( 'Add phase', 'masar-client-portal' ),
+					'Add task' => __( 'Add task', 'masar-client-portal' ),
+					'Add KPI' => __( 'Add KPI', 'masar-client-portal' ),
+					'Remove' => __( 'Remove', 'masar-client-portal' ),
+					'Higher is better' => __( 'Higher is better', 'masar-client-portal' ),
+					'Lower is better' => __( 'Lower is better', 'masar-client-portal' ),
+					'Now' => __( 'Now', 'masar-client-portal' ),
+					'Later' => __( 'Later', 'masar-client-portal' ),
+					'Public' => __( 'Public', 'masar-client-portal' ),
+					'Internal' => __( 'Internal', 'masar-client-portal' ),
+					'Add' => __( 'Add', 'masar-client-portal' ),
+					'Goal' => __( 'Goal', 'masar-client-portal' ),
+					'Draft saved' => __( 'Draft saved', 'masar-client-portal' ),
+					'Sample preview' => __( 'Sample preview', 'masar-client-portal' ),
+					'Create client' => __( 'Create client', 'masar-client-portal' ),
+					'Save changes' => __( 'Save changes', 'masar-client-portal' ),
+					'Open plan' => __( 'Open plan', 'masar-client-portal' ),
+					'No tasks' => __( 'No tasks', 'masar-client-portal' ),
+					'Drag to arrange' => __( 'Drag to arrange', 'masar-client-portal' ),
+				),
+				'units' => Helpers::units(),
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'masar_ajax' ),
 				'copied'  => __( 'Copied', 'masar-client-portal' ),

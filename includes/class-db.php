@@ -17,6 +17,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class DB {
 
+	/** Request-local reuse for repeated model lookups, cleared on every write. */
+	private static $lookups = array();
+
 	/**
 	 * Full table name for a plugin table.
 	 *
@@ -29,85 +32,69 @@ final class DB {
 	}
 
 	/**
-	 * Build a WHERE clause from an associative array.
+	 * Read rows from a plugin table.
 	 *
-	 * @param array $where Column => value pairs.
-	 * @return array{0:string,1:array}
+	 * The statement is put together from fixed text and placeholders only. The
+	 * table and every column are bound with %i, every value and every item of an
+	 * IN() list with its own %d or %s.
+	 *
+	 * @param string $table Table name without prefix.
+	 * @param array  $where Column => value. An array value becomes an IN() list.
+	 * @param string $order Comma separated "column ASC|DESC" list.
+	 * @param int    $limit Max rows, 0 for no limit.
+	 * @param bool   $count Return one row with the number of matches as "total".
+	 * @return array
 	 */
-	public static function where_sql( array $where ) {
-		$parts = array();
-		$args  = array();
+	private static function read( $table, array $where, $order = '', $limit = 0, $count = false ) {
+		global $wpdb;
 
-		foreach ( $where as $key => $value ) {
-			if ( ! preg_match( '/^[a-z0-9_]+$/', (string) $key ) ) {
+		$conditions = array( '1 = 1' );
+		$sorting    = array();
+		$args       = array( self::table( $table ) );
+
+		foreach ( $where as $column => $value ) {
+			$args[] = $column;
+			if ( null === $value ) {
+				$conditions[] = '%i IS NULL';
 				continue;
 			}
-			if ( is_array( $value ) ) {
-				if ( empty( $value ) ) {
-					return array( '1=0', array() );
-				}
-				$holders = array();
-				foreach ( $value as $item ) {
-					$holders[] = is_int( $item ) ? '%d' : '%s';
-					$args[]    = $item;
-				}
-				$parts[] = $key . ' IN (' . implode( ', ', $holders ) . ')';
-			} elseif ( null === $value ) {
-				$parts[] = $key . ' IS NULL';
+			if ( is_array( $value ) && ! $value ) {
+				return array();
+			}
+
+			// One placeholder per value, a single value is a list of one.
+			$values = array_values( (array) $value );
+			$args   = array_merge( $args, $values );
+			if ( count( $values ) === count( array_filter( $values, 'is_int' ) ) ) {
+				$conditions[] = sprintf( '%%i IN (%s)', implode( ', ', array_fill( 0, count( $values ), '%d' ) ) );
 			} else {
-				$parts[] = $key . ' = ' . ( is_int( $value ) ? '%d' : '%s' );
-				$args[]  = $value;
+				$conditions[] = sprintf( '%%i IN (%s)', implode( ', ', array_fill( 0, count( $values ), '%s' ) ) );
 			}
 		}
 
-		return array( $parts ? implode( ' AND ', $parts ) : '1=1', $args );
-	}
+		if ( $count ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $conditions holds only the placeholder strings above.
+			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT COUNT(*) AS total FROM %i WHERE ' . implode( ' AND ', $conditions ), $args ), ARRAY_A );
+			return is_array( $rows ) ? $rows : array();
+		}
 
-	/**
-	 * Run a prepared query and return rows.
-	 *
-	 * @param string $sql  Query with placeholders. Table names may be interpolated.
-	 * @param array  $args Placeholder values.
-	 * @return array
-	 */
-	public static function get_results( $sql, $args = array() ) {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Query built by this class from whitelisted column names.
-		$query = $args ? $wpdb->prepare( $sql, $args ) : $sql;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		$rows = $wpdb->get_results( $query, ARRAY_A );
+		// Sort by the requested columns, or keep the table order when the list is not valid.
+		if ( preg_match( '/^[a-z0-9_]+(?: (?:ASC|DESC))?(?:,\s*[a-z0-9_]+(?: (?:ASC|DESC))?)*$/iD', (string) $order ) ) {
+			foreach ( explode( ',', $order ) as $item ) {
+				$item   = explode( ' ', trim( $item ) );
+				$args[] = $item[0];
+				if ( isset( $item[1] ) && 'DESC' === strtoupper( $item[1] ) ) {
+					$sorting[] = '%i DESC';
+					continue;
+				}
+				$sorting[] = '%i ASC';
+			}
+		}
+		$args[] = $limit > 0 ? (int) $limit : PHP_INT_MAX;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $conditions and $sorting hold only the placeholder strings above.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE ' . implode( ' AND ', $conditions ) . ( $sorting ? ' ORDER BY ' . implode( ', ', $sorting ) : '' ) . ' LIMIT %d', $args ), ARRAY_A );
 		return is_array( $rows ) ? $rows : array();
-	}
-
-	/**
-	 * Run a prepared query and return one row.
-	 *
-	 * @param string $sql  Query.
-	 * @param array  $args Values.
-	 * @return array|null
-	 */
-	public static function get_row_sql( $sql, $args = array() ) {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		$query = $args ? $wpdb->prepare( $sql, $args ) : $sql;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		$row = $wpdb->get_row( $query, ARRAY_A );
-		return is_array( $row ) ? $row : null;
-	}
-
-	/**
-	 * Run a prepared query and return a single value.
-	 *
-	 * @param string $sql  Query.
-	 * @param array  $args Values.
-	 * @return string|null
-	 */
-	public static function get_var( $sql, $args = array() ) {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-		$query = $args ? $wpdb->prepare( $sql, $args ) : $sql;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-		return $wpdb->get_var( $query );
 	}
 
 	/**
@@ -115,18 +102,21 @@ final class DB {
 	 *
 	 * @param string $table Table name without prefix.
 	 * @param array  $where Column => value.
-	 * @param string $order Order clause, already safe.
+	 * @param string $order Comma separated "column ASC|DESC" list.
 	 * @return array|null
 	 */
 	public static function get_row( $table, array $where, $order = '' ) {
-		list( $sql_where, $args ) = self::where_sql( $where );
-		$name                     = self::table( $table );
-		$sql                      = "SELECT * FROM {$name} WHERE {$sql_where}";
-		if ( $order ) {
-			$sql .= ' ORDER BY ' . $order;
+		if ( ! in_array( $table, array( 'clients', 'projects', 'phases', 'tasks', 'kpis' ), true ) ) {
+			return self::read( $table, $where, $order, 1 )[0] ?? null;
 		}
-		$sql .= ' LIMIT 1';
-		return self::get_row_sql( $sql, $args );
+		$key = md5( wp_json_encode( array( self::table( $table ), $where, $order ) ) );
+		if ( ! isset( self::$lookups[ $key ] ) ) {
+			if ( count( self::$lookups ) > 500 ) {
+				self::$lookups = array();
+			}
+			self::$lookups[ $key ] = self::read( $table, $where, $order, 1 )[0] ?? null;
+		}
+		return self::$lookups[ $key ];
 	}
 
 	/**
@@ -134,21 +124,12 @@ final class DB {
 	 *
 	 * @param string $table Table name without prefix.
 	 * @param array  $where Column => value.
-	 * @param string $order Order clause, already safe.
+	 * @param string $order Comma separated "column ASC|DESC" list.
 	 * @param int    $limit Max rows, 0 for no limit.
 	 * @return array
 	 */
 	public static function get_rows( $table, array $where = array(), $order = '', $limit = 0 ) {
-		list( $sql_where, $args ) = self::where_sql( $where );
-		$name                     = self::table( $table );
-		$sql                      = "SELECT * FROM {$name} WHERE {$sql_where}";
-		if ( $order ) {
-			$sql .= ' ORDER BY ' . $order;
-		}
-		if ( $limit > 0 ) {
-			$sql .= ' LIMIT ' . (int) $limit;
-		}
-		return self::get_results( $sql, $args );
+		return self::read( $table, $where, $order, $limit );
 	}
 
 	/**
@@ -159,10 +140,7 @@ final class DB {
 	 * @return int
 	 */
 	public static function count( $table, array $where = array() ) {
-		list( $sql_where, $args ) = self::where_sql( $where );
-		$name                     = self::table( $table );
-		$sql                      = "SELECT COUNT(*) FROM {$name} WHERE {$sql_where}";
-		return (int) self::get_var( $sql, $args );
+		return (int) ( self::read( $table, $where, '', 0, true )[0]['total'] ?? 0 );
 	}
 
 	/**
@@ -175,7 +153,8 @@ final class DB {
 	public static function insert( $table, array $data ) {
 		global $wpdb;
 		$name = self::table( $table );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		self::$lookups = array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Writes to plugin tables invalidate the local cache.
 		$ok = $wpdb->insert( $name, $data );
 		return $ok ? (int) $wpdb->insert_id : 0;
 	}
@@ -191,7 +170,8 @@ final class DB {
 	public static function update( $table, array $data, array $where ) {
 		global $wpdb;
 		$name = self::table( $table );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		self::$lookups = array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Writes to plugin tables invalidate the local cache.
 		$ok = $wpdb->update( $name, $data, $where );
 		return false === $ok ? 0 : (int) $ok;
 	}
@@ -206,7 +186,8 @@ final class DB {
 	public static function delete( $table, array $where ) {
 		global $wpdb;
 		$name = self::table( $table );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		self::$lookups = array();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Writes to plugin tables invalidate the local cache.
 		$ok = $wpdb->delete( $name, $where );
 		return false === $ok ? 0 : (int) $ok;
 	}
@@ -245,7 +226,7 @@ final class DB {
 		foreach ( self::table_names() as $table ) {
 			$name = self::table( $table );
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-			$wpdb->query( "DROP TABLE IF EXISTS {$name}" );
+			$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $name ) );
 		}
 	}
 

@@ -125,6 +125,25 @@ class Test_Masar_Storage extends Masar_Test_Case {
 		$this->assertSame( 0, Uploads::migrate_legacy(), 'A second run has nothing to do.' );
 	}
 
+	/** Archives must never be migrated, even with a text extension. */
+	public function test_legacy_archive_is_not_copied() {
+		$this->assertArrayNotHasKey( 'zip', Uploads::mimes() );
+		$token = str_repeat( 'b2', 16 );
+		Clients::update( $this->a['client'], array( 'upload_dir' => $token ) );
+		list( $id, $old ) = $this->legacy_file( $token );
+		file_put_contents( $old, "PK\x05\x06" . str_repeat( "\0", 18 ) );
+		$this->assertSame( 0, Uploads::migrate_legacy() );
+		$this->assertFileExists( $old );
+		$this->assertSame( $old, Uploads::path_for( array( 'attachment_id' => $id ) ) );
+		$this->assertFileDoesNotExist( Uploads::client_dir( $this->a['client'] ) . '/contract.txt' );
+	}
+
+	/** Sanitize nested keys without changing array indexes or numeric values. */
+	public function test_template_keys_and_values() {
+		$data = array( 'tasks' => array( array( '<bad>' => 1, 'offset' => 0, 'title' => '<b>OK</b>' ) ) );
+		$this->assertSame( array( 'tasks' => array( array( 'offset' => 0, 'title' => 'OK' ) ) ), \Masar\Helpers::sanitize_deep( $data ) );
+	}
+
 	/**
 	 * A path outside the owner's random folder is never moved or deleted.
 	 */

@@ -40,7 +40,7 @@ final class Templates extends Model {
 	 * @return array
 	 */
 	public static function defaults() {
-		return array(
+		$base = array(
 			array(
 				'name'        => __( 'Monthly SEO plan', 'masar-client-portal' ),
 				'description' => __( 'A four week SEO sprint: technical audit, on-page work, then content and authority.', 'masar-client-portal' ),
@@ -358,13 +358,74 @@ final class Templates extends Model {
 				),
 			),
 		);
+		return array_merge( $base, self::extra() );
 	}
 
-	/**
-	 * Insert the default templates once.
-	 *
-	 * @return void
-	 */
+	/** Verify the nested schema before storing or using a plan. */
+	public static function valid_structure( $plan ) {
+		if ( ! is_array( $plan ) || ! is_array( $plan['phases'] ?? null ) || ! is_array( $plan['kpis'] ?? array() ) ) {
+			return false;
+		}
+		if ( isset( $plan['type'] ) && ! in_array( $plan['type'], array_keys( Helpers::project_types() ), true ) ) {
+			return false;
+		}
+		foreach ( $plan['phases'] as $phase ) {
+			if ( ! is_string( $phase['title'] ?? null ) || ! is_array( $phase['tasks'] ?? array() ) || ! is_numeric( $phase['duration'] ?? 7 ) || ! is_numeric( $phase['offset'] ?? 0 ) ) {
+				return false;
+			}
+			foreach ( $phase['tasks'] ?? array() as $task ) {
+				if ( ! is_string( $task['title'] ?? null ) || ! is_numeric( $task['due_offset'] ?? 0 ) || ! in_array( $task['visibility'] ?? 'public', array( 'public', 'internal' ), true ) || ! in_array( $task['lane'] ?? 'next', array( 'now', 'next', 'later' ), true ) ) {
+					return false;
+				}
+			}
+		}
+		foreach ( $plan['kpis'] ?? array() as $kpi ) {
+			if ( ! is_string( $kpi['name'] ?? null ) || ! is_string( $kpi['unit'] ?? 'number' ) || ! is_string( $kpi['direction'] ?? 'higher_better' ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public static function extra() {
+		$plans = array(
+			array( 'ads', __( 'Google Ads', 'masar-client-portal' ), __( 'Map search intent', 'masar-client-portal' ), __( 'Set up conversion tracking', 'masar-client-portal' ), __( 'Launch search campaigns', 'masar-client-portal' ), __( 'Review negative keywords', 'masar-client-portal' ), __( 'Conversions', 'masar-client-portal' ) ),
+			array( 'other', __( 'Social media management', 'masar-client-portal' ), __( 'Audit profiles', 'masar-client-portal' ), __( 'Plan the publishing calendar', 'masar-client-portal' ), __( 'Schedule posts', 'masar-client-portal' ), __( 'Review engagement', 'masar-client-portal' ), __( 'Engagements', 'masar-client-portal' ) ),
+			array( 'website', __( 'Website design', 'masar-client-portal' ), __( 'Define the sitemap', 'masar-client-portal' ), __( 'Design wireframes', 'masar-client-portal' ), __( 'Build responsive pages', 'masar-client-portal' ), __( 'Test and launch', 'masar-client-portal' ), __( 'Published pages', 'masar-client-portal' ) ),
+			array( 'other', __( 'Brand identity', 'masar-client-portal' ), __( 'Interview stakeholders', 'masar-client-portal' ), __( 'Define visual direction', 'masar-client-portal' ), __( 'Create logo variations', 'masar-client-portal' ), __( 'Deliver brand guidelines', 'masar-client-portal' ), __( 'Delivered assets', 'masar-client-portal' ) ),
+			array( 'store', __( 'E-commerce', 'masar-client-portal' ), __( 'Audit catalog', 'masar-client-portal' ), __( 'Configure payments and shipping', 'masar-client-portal' ), __( 'Test checkout', 'masar-client-portal' ), __( 'Optimize product pages', 'masar-client-portal' ), __( 'Orders', 'masar-client-portal' ) ),
+			array( 'other', __( 'Content marketing', 'masar-client-portal' ), __( 'Research audience questions', 'masar-client-portal' ), __( 'Build a topic map', 'masar-client-portal' ), __( 'Publish articles', 'masar-client-portal' ), __( 'Measure qualified traffic', 'masar-client-portal' ), __( 'Qualified visits', 'masar-client-portal' ) ),
+		);
+		$items = array();
+		foreach ( $plans as $plan ) {
+			$phases = array();
+			foreach ( array( __( 'Preparation', 'masar-client-portal' ), __( 'Delivery and review', 'masar-client-portal' ) ) as $i => $title ) {
+				$phases[] = array(
+					'title' => $title, 'offset' => $i * 7, 'duration' => 7,
+					'tasks' => array(
+						array( 'title' => $plan[ 2 + $i * 2 ], 'lane' => $i ? 'next' : 'now', 'due_offset' => 2, 'visibility' => 'public' ),
+						array( 'title' => $plan[ 3 + $i * 2 ], 'lane' => $i ? 'later' : 'next', 'due_offset' => 6, 'visibility' => 'public' ),
+					),
+				);
+			}
+			$items[] = array(
+				'name' => $plan[1], 'description' => $plan[2] . ' · ' . $plan[5],
+				'structure' => array( 'type' => $plan[0], 'phases' => $phases, 'kpis' => array( array( 'name' => $plan[6], 'unit' => 'number', 'direction' => 'higher_better' ) ) ),
+			);
+		}
+		return $items;
+	}
+
+	public static function install_extra() {
+		$known = array_column( self::all(), 'name' );
+		foreach ( self::extra() as $item ) {
+			if ( ! in_array( $item['name'], $known, true ) ) {
+				$item['structure'] = wp_json_encode( $item['structure'] );
+				self::insert( $item );
+			}
+		}
+	}
+
 	public static function seed_defaults() {
 		if ( self::count() > 0 ) {
 			return;
@@ -404,6 +465,9 @@ final class Templates extends Model {
 			$start = Helpers::today();
 		}
 		$structure = Helpers::json( $template['structure'] );
+		if ( ! self::valid_structure( $structure ) ) {
+			return new \WP_Error( 'masar_template_json', __( 'The structure must be valid JSON.', 'masar-client-portal' ) );
+		}
 		$phases    = isset( $structure['phases'] ) && is_array( $structure['phases'] ) ? $structure['phases'] : array();
 
 		$end = $start;
@@ -420,7 +484,7 @@ final class Templates extends Model {
 			array(
 				'client_id'  => (int) $client_id,
 				'title'      => $template['name'],
-				'type'       => 'seo' === stripos( $template['name'], 'seo' ) ? 'seo' : 'ads',
+				'type'       => $structure['type'] ?? ( false !== stripos( $template['name'], 'seo' ) ? 'seo' : 'ads' ),
 				'start_date' => $start,
 				'end_date'   => $end,
 				'status'     => 'active',

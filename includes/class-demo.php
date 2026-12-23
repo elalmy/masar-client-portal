@@ -95,29 +95,16 @@ final class Demo {
 	 * @return void
 	 */
 	private static function wipe( $client_id ) {
-		global $wpdb;
-
-		$client_id = (int) $client_id;
-		$projects  = $wpdb->prefix . 'masar_projects';
-		$kpis      = $wpdb->prefix . 'masar_kpis';
-		$in        = $wpdb->prepare( "SELECT id FROM {$projects} WHERE client_id = %d", $client_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-		// $in is a prepared SELECT, so the three IN lists below need no further
-		// placeholders.
-		$deletes = array(
-			"DELETE FROM {$wpdb->prefix}masar_tasks WHERE project_id IN ( {$in} )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			"DELETE FROM {$wpdb->prefix}masar_phases WHERE project_id IN ( {$in} )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			"DELETE FROM {$wpdb->prefix}masar_budgets WHERE project_id IN ( {$in} )", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$wpdb->prefix}masar_kpi_readings WHERE kpi_id IN ( SELECT id FROM {$kpis} WHERE client_id = %d )", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$kpis} WHERE client_id = %d", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$wpdb->prefix}masar_updates WHERE client_id = %d", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$wpdb->prefix}masar_events WHERE client_id = %d", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$wpdb->prefix}masar_snapshots WHERE client_id = %d", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-			$wpdb->prepare( "DELETE FROM {$projects} WHERE client_id = %d", $client_id ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		);
-
-		foreach ( $deletes as $sql ) {
-			$wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		foreach ( Projects::for_client( $client_id ) as $project ) {
+			foreach ( array( 'tasks', 'phases', 'budgets' ) as $table ) {
+				DB::delete( $table, array( 'project_id' => $project['id'] ) );
+			}
+		}
+		foreach ( Kpis::for_client( $client_id ) as $kpi ) {
+			DB::delete( 'kpi_readings', array( 'kpi_id' => $kpi['id'] ) );
+		}
+		foreach ( array( 'projects', 'kpis', 'updates', 'events', 'snapshots' ) as $table ) {
+			DB::delete( $table, array( 'client_id' => $client_id ) );
 		}
 	}
 

@@ -96,7 +96,7 @@ final class Snapshots extends Model {
 		}
 
 		Logger::record( 'snapshot.lock', 'snapshot', $id, null, self::get( $id ), $source );
-		do_action( 'masar_snapshot_locked', $client_id, $period, $id );
+		do_action( 'masar_snapshot_locked', $client_id, $period, $id, $source );
 		return $id;
 	}
 

@@ -34,6 +34,15 @@ final class Clients_List {
 		$health = isset( $_GET['health'] ) ? sanitize_key( wp_unslash( $_GET['health'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$is_new = isset( $_GET['action'] ) && 'new' === $_GET['action']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
+		if ( $is_new ) {
+			echo '<div class="wrap masar-wrap masar-onboarding">';
+			\Masar\Workspace::bar();
+			echo '<a href="' . esc_url( Helpers::admin_url( 'masar-clients' ) ) . '">' . esc_html__( 'All clients', 'masar-client-portal' ) . '</a>';
+			self::new_form();
+			echo '</div>';
+			return;
+		}
+
 		$where = array();
 		if ( $status && array_key_exists( $status, Helpers::client_statuses() ) ) {
 			$where['status'] = $status;
@@ -68,7 +77,7 @@ final class Clients_List {
 		echo '</p>';
 		echo '</form>';
 
-		echo '<table class="wp-list-table widefat fixed striped masar-table">';
+		echo '<table class="widefat masar-table masar-directory">';
 		echo '<thead><tr>';
 		echo '<th>' . esc_html__( 'Client', 'masar-client-portal' ) . '</th>';
 		echo '<th>' . esc_html__( 'Status', 'masar-client-portal' ) . '</th>';
@@ -87,7 +96,7 @@ final class Clients_List {
 			$links = Access_Links::for_client( (int) $client['id'] );
 			$valid = null;
 			foreach ( $links as $link ) {
-				if ( Access_Links::is_valid( $link ) && ! Access_Links::needs_password( $link ) ) {
+				if ( 'portal' === ( $link['kind'] ?? 'portal' ) && Access_Links::is_valid( $link ) ) {
 					$valid = $link;
 					break;
 				}
@@ -101,9 +110,9 @@ final class Clients_List {
 				\Masar\Portal\Assets::the_markup( ' ' . UI::badge( __( 'Demo', 'masar-client-portal' ) ) );
 			}
 			echo '</td>';
-			echo '<td>' . esc_html( Helpers::label( Helpers::client_statuses(), $client['status'] ) ) . '</td>';
-			echo '<td>' . esc_html( Helpers::health_emoji( $client['health'] ) . ' ' . Helpers::label( Helpers::health_levels(), $client['health'] ) ) . '</td>';
-			echo '<td>' . esc_html( Helpers::number( $stats['progress'] ) . '%' ) . '</td>';
+			echo '<td data-label="' . esc_attr__( 'Status', 'masar-client-portal' ) . '">' . esc_html( Helpers::label( Helpers::client_statuses(), $client['status'] ) ) . '</td>';
+			echo '<td data-label="' . esc_attr__( 'Health', 'masar-client-portal' ) . '">' . esc_html( Helpers::health_emoji( $client['health'] ) . ' ' . Helpers::label( Helpers::health_levels(), $client['health'] ) ) . '</td>';
+			echo '<td data-label="' . esc_attr__( 'Progress', 'masar-client-portal' ) . '">' . esc_html( Helpers::number( $stats['progress'] ) . '%' ) . '</td>';
 			echo '<td>';
 			if ( $valid ) {
 				echo '<a href="' . esc_url( Helpers::portal_url( $valid['token'] ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open portal', 'masar-client-portal' ) . '</a>';
@@ -112,7 +121,7 @@ final class Clients_List {
 			}
 			echo '</td>';
 			echo '<td class="masar-actions">';
-			printf( '<a href="%s">%s</a>', esc_url( Helpers::client_url( (int) $client['id'] ) ), esc_html__( 'Edit', 'masar-client-portal' ) );
+			printf( '<a href="%s">%s</a>', esc_url( Helpers::client_url( (int) $client['id'], 'details' ) ), esc_html__( 'Edit', 'masar-client-portal' ) );
 
 			UI::form_open( 'client_clone', array( 'client_id' => (int) $client['id'] ), 'masar-inline-form' );
 			UI::submit( __( 'Clone', 'masar-client-portal' ), 'button-link' );
@@ -133,7 +142,7 @@ final class Clients_List {
 		}
 		echo '</tbody></table>';
 
-		if ( $is_new || empty( $clients ) ) {
+		if ( empty( $clients ) && ! $search && ! $status && ! $health ) {
 			self::new_form();
 		}
 
@@ -153,7 +162,7 @@ final class Clients_List {
 		}
 
 		echo '<div class="masar-panel" id="masar-new-client">';
-		echo '<h2>' . esc_html__( 'Add a client', 'masar-client-portal' ) . '</h2>';
+		echo '<h1>' . esc_html__( 'Add a client', 'masar-client-portal' ) . '</h1>';
 		UI::form_open( 'client_save' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		UI::row(
@@ -215,6 +224,7 @@ final class Clients_List {
 			}
 		);
 		echo '</tbody></table>';
+		\Masar\Workspace::wizard();
 		UI::submit( __( 'Create client', 'masar-client-portal' ) );
 		UI::form_close();
 		echo '</div>';

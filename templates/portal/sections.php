@@ -9,12 +9,40 @@
 
 defined( 'ABSPATH' ) || exit;
 
+( static function ( $data ) {
+
 $client  = $data['client'];
 $link    = $data['link'];
 $project = $data['project'];
 $phase   = $data['phase'];
 ?>
 
+<?php
+$masar_layout = Masar\Workspace::layout( $client['id'] );
+$masar_sections = Masar\Workspace::sections();
+?>
+<div class="mr-welcome">
+	<div><small><?php echo esc_html( Masar\Helpers::platform_name() ); ?></small>
+	<h2><?php echo esc_html( __( 'Welcome', 'masar-client-portal' ) . '، ' . ( $client['contact_name'] ?: $client['name'] ) ); ?></h2>
+	<?php if ( $phase && $masar_layout['phase'] ) : ?><p><?php echo esc_html( $phase['title'] ); ?></p><?php endif; ?>
+	<?php if ( $masar_layout['waiting'] && $data['waiting'] ) : ?><a href="#masar-waiting"><?php echo esc_html( __( 'Waiting on you', 'masar-client-portal' ) . '  ·  ' . count( $data['waiting'] ) ); ?></a><?php endif; ?>
+	</div>
+	<?php if ( $masar_layout['phase'] && $data['progress']['total'] ) : ?>
+	<div class="mr-ring" style="--pct:<?php echo absint( $data['progress']['percent'] ); ?>%"><b><?php echo absint( $data['progress']['percent'] ); ?>%</b></div>
+	<?php endif; ?>
+</div>
+<?php if ( $project && $masar_layout['plan'] ) : ?>
+<ol class="mr-road">
+<?php foreach ( Masar\Models\Phases::for_project( $project['id'] ) as $masar_phase ) : ?>
+	<li class="<?php echo $phase && $phase['id'] === $masar_phase['id'] ? 'active' : ''; ?>"><b><?php echo esc_html( $masar_phase['title'] ); ?></b><small><?php echo esc_html( Masar\Helpers::date( $masar_phase['start_date'] ) ); ?></small></li>
+<?php endforeach; ?>
+</ol>
+<?php endif; ?>
+<nav class="mr-anchor" hidden></nav>
+<?php foreach ( $masar_layout as $masar_key => $masar_on ) : ?>
+<?php if ( ! $masar_on ) { continue; } ?>
+<?php if ( 'summary' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-summary" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['summary'] ) ) : ?>
 <section class="masar-card masar-summary" aria-label="<?php esc_attr_e( 'Summary', 'masar-client-portal' ); ?>">
 	<ul class="masar-summary-list">
@@ -25,6 +53,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'focus' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-focus" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <section class="masar-two-col">
 	<article class="masar-card masar-now">
 		<?php Masar\Helpers::the_section_heading( 'now', __( 'Working on now', 'masar-client-portal' ) ); ?>
@@ -70,6 +101,9 @@ $phase   = $data['phase'];
 	</article>
 </section>
 
+<?php endif; ?>
+<?php if ( 'waiting' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-waiting" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['waiting'] ) ) : ?>
 <section class="masar-card masar-waiting" id="masar-waiting">
 	<?php Masar\Helpers::the_section_heading( 'waiting', __( 'Waiting on you', 'masar-client-portal' ) ); ?>
@@ -142,7 +176,7 @@ $phase   = $data['phase'];
 						?>
 					</label>
 					<div class="masar-response-actions">
-						<input id="masar-file-<?php echo esc_attr( (int) $task['id'] ); ?>" type="file" name="masar_file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip">
+						<input id="masar-file-<?php echo esc_attr( (int) $task['id'] ); ?>" type="file" name="masar_file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.csv,.txt,.docx,.xlsx">
 						<button type="submit" class="masar-button masar-button-quiet"><?php esc_html_e( 'Send the file', 'masar-client-portal' ); ?></button>
 					</div>
 				</form>
@@ -152,6 +186,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'phase' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-phase" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <section class="masar-card masar-phase">
 	<h2 class="masar-section-title">
 		<?php \Masar\Portal\Assets::the_markup( Masar\Portal\Graphics::icon( 'phase', 20 ) ); ?>
@@ -226,6 +263,9 @@ $phase   = $data['phase'];
 	</div>
 </section>
 
+<?php endif; ?>
+<?php if ( 'plan' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-plan" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <section class="masar-lanes" aria-label="<?php esc_attr_e( 'Plan', 'masar-client-portal' ); ?>">
 	<?php
 	$lane_labels = Masar\Helpers::lanes();
@@ -257,6 +297,9 @@ $phase   = $data['phase'];
 	<?php endforeach; ?>
 </section>
 
+<?php endif; ?>
+<?php if ( 'updates' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-updates" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['updates'] ) ) : ?>
 <section class="masar-card masar-timeline">
 	<?php Masar\Helpers::the_section_heading( 'timeline', __( 'Timeline', 'masar-client-portal' ) ); ?>
@@ -318,6 +361,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'results' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-results" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['hero'] ) ) : ?>
 	<?php
 	$hero        = $data['hero'];
@@ -394,6 +440,9 @@ $phase   = $data['phase'];
 			<article class="masar-card masar-kpi">
 				<h3><?php echo esc_html( $kpi['name'] ); ?></h3>
 				<p class="masar-kpi-latest"><?php echo esc_html( Masar\Models\Kpis::format_value( $kpi, $summary['latest_value'] ) ); ?></p>
+				<?php if ( null !== $summary['monthly'] ) : ?>
+					<p class="mr-change"><?php echo esc_html( Masar\Helpers::pct_label( $summary['monthly'] ) . ' ' . __( 'vs previous month', 'masar-client-portal' ) ); ?></p>
+				<?php endif; ?>
 				<p class="masar-kpi-change <?php echo esc_attr( $trend_class ); ?>">
 					<?php echo esc_html( Masar\Helpers::pct_label( $summary['change'] ) ); ?>
 					<span class="masar-muted"><?php esc_html_e( 'vs baseline', 'masar-client-portal' ); ?></span>
@@ -434,6 +483,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'budget' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-budget" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['budget'] ) && $data['budget']['rows'] ) : ?>
 <section class="masar-card masar-budget">
 	<?php Masar\Helpers::the_section_heading( 'budget', __( 'Budget', 'masar-client-portal' ) ); ?>
@@ -480,6 +532,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'scope' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-scope" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $client['scope_text'] ) || ! empty( $data['change_requests'] ) ) : ?>
 <section class="masar-card masar-scope">
 	<?php Masar\Helpers::the_section_heading( 'scope', __( 'What is included', 'masar-client-portal' ) ); ?>
@@ -502,6 +557,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'reports' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-reports" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <?php if ( ! empty( $data['snapshots'] ) ) : ?>
 <section class="masar-card masar-reports">
 	<?php Masar\Helpers::the_section_heading( 'reports', __( 'Monthly reports', 'masar-client-portal' ) ); ?>
@@ -517,6 +575,9 @@ $phase   = $data['phase'];
 </section>
 <?php endif; ?>
 
+<?php endif; ?>
+<?php if ( 'feedback' === $masar_key ) : ?>
+<div class="mr-marker" id="mr-feedback" data-title="<?php echo esc_attr( $masar_sections[ $masar_key ] ); ?>"></div>
 <section class="masar-card masar-nps" id="masar-feedback">
 	<?php Masar\Helpers::the_section_heading( 'feedback', __( 'How are we doing?', 'masar-client-portal' ) ); ?>
 	<?php if ( isset( $_GET['nps'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only. ?>
@@ -556,3 +617,8 @@ $phase   = $data['phase'];
 		</form>
 	<?php endif; ?>
 </section>
+
+<?php endif; ?>
+<?php endforeach; ?>
+<?php
+} )( $data );

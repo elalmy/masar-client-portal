@@ -48,8 +48,9 @@ final class Phases extends Model {
 	public static function create( array $data, $source = '' ) {
 		$data['status'] = ! empty( $data['status'] ) ? $data['status'] : 'planned';
 		if ( ! isset( $data['sort'] ) ) {
-			$table        = DB::table( 'phases' );
-			$data['sort'] = (int) DB::get_var( "SELECT MAX(sort) FROM {$table} WHERE project_id = %d", array( (int) ( $data['project_id'] ?? 0 ) ) ) + 1;
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+			$data['sort'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(sort) FROM %i WHERE project_id = %d', DB::table( 'phases' ), (int) ( $data['project_id'] ?? 0 ) ) ) + 1;
 		}
 		return parent::create( $data, $source );
 	}

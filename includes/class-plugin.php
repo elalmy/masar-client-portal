@@ -25,6 +25,7 @@ final class Plugin {
 		add_action( 'admin_init', array( __CLASS__, 'maybe_upgrade' ) );
 		add_action( 'init', array( __CLASS__, 'maybe_upgrade' ), 5 );
 
+		Workspace::init();
 		Admin\Menu::init();
 		Admin\Ajax::init();
 		Admin\Forms::init();

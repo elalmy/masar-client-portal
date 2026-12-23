@@ -37,16 +37,52 @@ final class Dashboard {
 		$waiting = Tasks::waiting( $scope );
 
 		echo '<div class="wrap masar-wrap">';
-		UI::heading( __( 'Masar dashboard', 'masar-client-portal' ), __( 'Every client, what is late, and what is waiting on them.', 'masar-client-portal' ) );
-		echo '<p><a class="button button-primary" href="' . esc_url( Helpers::admin_url( 'masar-clients', array( 'action' => 'new' ) ) ) . '">' . esc_html__( 'Add client', 'masar-client-portal' ) . '</a></p>';
-
+		?>
+		<?php \Masar\Workspace::bar(); ?>
+		<div class="masar-hero">
+			<div>
+				<span class="masar-brand"><span class="dashicons dashicons-chart-line" aria-hidden="true"></span> MASAR</span>
+				<h1><?php echo esc_html( __( 'Welcome', 'masar-client-portal' ) . '، ' . wp_get_current_user()->display_name ); ?></h1>
+				<p><?php echo esc_html( wp_date( 'd / m / Y' ) ); ?></p>
+			</div>
+			<div class="masar-actions">
+				<a class="button" href="<?php echo esc_url( Helpers::admin_url( 'masar-today' ) ); ?>"><?php esc_html_e( 'Today', 'masar-client-portal' ); ?></a>
+				<a class="button button-primary" href="<?php echo esc_url( Helpers::admin_url( 'masar-clients', array( 'action' => 'new' ) ) ); ?>">＋ <?php esc_html_e( 'Add client', 'masar-client-portal' ); ?></a>
+			</div>
+		</div>
+		<?php
+		\Masar\Workspace::insights( $clients, $today, $overdue, $waiting );
 		if ( empty( $clients ) ) {
-			UI::empty_state( __( 'No clients yet. Add your first client to get started.', 'masar-client-portal' ) );
+			echo '<div class="masar-panel"><h2>' . esc_html__( 'No clients yet. Add your first client to get started.', 'masar-client-portal' ) . '</h2>';
+			echo '<ol class="masar-steps"><li>' . esc_html__( 'Add a client', 'masar-client-portal' ) . '</li><li>' . esc_html__( 'Apply a template', 'masar-client-portal' ) . '</li><li>' . esc_html__( 'Create link', 'masar-client-portal' ) . '</li></ol></div>';
 			echo '</div>';
 			return;
 		}
 
-		echo '<div class="masar-client-grid">';
+		$metrics = array(
+			array( 'groups', __( 'Clients', 'masar-client-portal' ), count( $clients ), 'clients' ),
+			array( 'calendar-alt', __( 'Due today', 'masar-client-portal' ), count( $today ), 'due' ),
+			array( 'clock', __( 'Overdue', 'masar-client-portal' ), count( $overdue ), 'late' ),
+			array( 'format-chat', __( 'Waiting on the client', 'masar-client-portal' ), count( $waiting ), 'waiting' ),
+		);
+		?>
+		<div class="masar-metrics">
+			<?php foreach ( $metrics as $metric ) : ?>
+				<a href="#masar-<?php echo esc_attr( $metric[3] ); ?>">
+					<span class="dashicons dashicons-<?php echo esc_attr( $metric[0] ); ?>" aria-hidden="true"></span>
+					<strong><?php echo esc_html( Helpers::number( $metric[2] ) ); ?></strong>
+					<span><?php echo esc_html( $metric[1] ); ?></span>
+				</a>
+			<?php endforeach; ?>
+		</div>
+		<div class="masar-section-head" id="masar-clients">
+			<h2><?php esc_html_e( 'Clients', 'masar-client-portal' ); ?></h2>
+			<input hidden type="search" id="masar-find" aria-label="<?php esc_attr_e( 'Search clients', 'masar-client-portal' ); ?>" placeholder="<?php esc_attr_e( 'Search clients', 'masar-client-portal' ); ?>">
+			<a href="<?php echo esc_url( Helpers::admin_url( 'masar-clients' ) ); ?>"><?php esc_html_e( 'All clients', 'masar-client-portal' ); ?></a>
+		</div>
+		<p role="status" hidden id="masar-no-results"><?php esc_html_e( 'No clients match these filters.', 'masar-client-portal' ); ?></p>
+		<div class="masar-client-grid">
+		<?php
 		foreach ( $clients as $client ) {
 			$stats = Clients::stats( (int) $client['id'] );
 			echo '<div class="masar-client-card masar-health-border-' . esc_attr( $client['health'] ) . '">';
@@ -89,7 +125,7 @@ final class Dashboard {
 			$links = Access_Links::for_client( (int) $client['id'] );
 			$valid = 0;
 			foreach ( $links as $link ) {
-				if ( Access_Links::is_valid( $link ) ) {
+				if ( 'portal' === ( $link['kind'] ?? 'portal' ) && Access_Links::is_valid( $link ) ) {
 					++$valid;
 				}
 			}
@@ -100,32 +136,32 @@ final class Dashboard {
 				esc_html( Helpers::number( $valid ) )
 			);
 			echo '</p>';
-			echo '<p><a class="button" href="' . esc_url( Helpers::client_url( (int) $client['id'], 'plan' ) ) . '">' . esc_html__( 'Open plan', 'masar-client-portal' ) . '</a></p>';
+			echo '<p><a class="button" href="' . esc_url( Helpers::client_url( (int) $client['id'], 'plan' ) ) . '">' . esc_html__( 'Open plan', 'masar-client-portal' ) . '</a> <a class="button" href="' . esc_url( Helpers::client_url( (int) $client['id'], 'updates' ) ) . '">' . esc_html__( 'Updates', 'masar-client-portal' ) . '</a> <a class="button" href="' . esc_url( Helpers::client_url( (int) $client['id'], 'links' ) ) . '">' . esc_html__( 'Access links', 'masar-client-portal' ) . '</a></p>';
 			echo '</div>';
 		}
 		echo '</div>';
 
 		echo '<div class="masar-two-col">';
 
-		echo '<div class="masar-panel"><h2>' . esc_html__( 'Due today', 'masar-client-portal' ) . '</h2>';
+		echo '<div class="masar-panel" id="masar-due"><h2>' . esc_html__( 'Due today', 'masar-client-portal' ) . '</h2>';
 		if ( empty( $today ) ) {
 			UI::empty_state( __( 'Nothing due today.', 'masar-client-portal' ) );
 		} else {
 			echo '<ul class="masar-list">';
 			foreach ( $today as $task ) {
-				echo '<li><span>' . esc_html( $task['title'] ) . '</span><span class="description">' . esc_html( Clients::name( Tasks::client_id( (int) $task['id'] ) ) ) . '</span></li>';
+				echo '<li><a href="' . esc_url( Helpers::client_url( Tasks::client_id( (int) $task['id'] ), 'plan' ) . '#masar-task-' . (int) $task['id'] ) . '">' . esc_html( $task['title'] ) . '</a><span class="description">' . esc_html( Clients::name( Tasks::client_id( (int) $task['id'] ) ) ) . '</span></li>';
 			}
 			echo '</ul>';
 		}
 		echo '</div>';
 
-		echo '<div class="masar-panel"><h2>' . esc_html__( 'Overdue', 'masar-client-portal' ) . '</h2>';
+		echo '<div class="masar-panel" id="masar-late"><h2>' . esc_html__( 'Overdue', 'masar-client-portal' ) . '</h2>';
 		if ( empty( $overdue ) ) {
 			UI::empty_state( __( 'Nothing overdue. Good.', 'masar-client-portal' ) );
 		} else {
 			echo '<ul class="masar-list">';
-			foreach ( array_slice( $overdue, 0, 12 ) as $task ) {
-				echo '<li><span>' . esc_html( $task['title'] ) . '</span><span class="masar-late">';
+			foreach ( $overdue as $task ) {
+				echo '<li><a href="' . esc_url( Helpers::client_url( Tasks::client_id( (int) $task['id'] ), 'plan' ) . '#masar-task-' . (int) $task['id'] ) . '">' . esc_html( $task['title'] ) . '</a><span class="masar-late">';
 				printf(
 					/* translators: 1: days, 2: client name. */
 					esc_html__( '%1$s days late · %2$s', 'masar-client-portal' ),
@@ -138,13 +174,13 @@ final class Dashboard {
 		}
 		echo '</div>';
 
-		echo '<div class="masar-panel"><h2>' . esc_html__( 'Waiting on the client', 'masar-client-portal' ) . '</h2>';
+		echo '<div class="masar-panel" id="masar-waiting"><h2>' . esc_html__( 'Waiting on the client', 'masar-client-portal' ) . '</h2>';
 		if ( empty( $waiting ) ) {
 			UI::empty_state( __( 'Nothing is waiting on a client.', 'masar-client-portal' ) );
 		} else {
 			echo '<ul class="masar-list">';
 			foreach ( $waiting as $task ) {
-				echo '<li><span>' . esc_html( $task['title'] ) . '</span><span>';
+				echo '<li><a href="' . esc_url( Helpers::client_url( Tasks::client_id( (int) $task['id'] ), 'plan' ) . '#masar-task-' . (int) $task['id'] ) . '">' . esc_html( $task['title'] ) . '</a><span>';
 				printf(
 					/* translators: 1: days, 2: client name. */
 					esc_html__( '%1$s days · %2$s', 'masar-client-portal' ),

@@ -121,6 +121,9 @@ final class Data {
 
 		$updates = array();
 		foreach ( Updates::for_client( $client_id, true, 40 ) as $update ) {
+			if ( 'internal_note' === $update['type'] ) {
+				continue;
+			}
 			$update['attachments'] = Attachments::for_update( (int) $update['id'] );
 			$update['meta_data']   = Helpers::json( $update['meta'] );
 			$update['author']      = self::author_name( (int) $update['created_by'] );
@@ -271,14 +274,31 @@ final class Data {
 	 */
 	public static function snapshot_payload( $client_id, $period ) {
 		$client = Clients::get( $client_id );
-		$project = Clients::primary_project( $client_id );
-		$phase   = $project ? Clients::current_phase( (int) $project['id'] ) : null;
-		$tasks   = $project ? Tasks::for_project( (int) $project['id'], true ) : array();
-		$progress = $phase ? Phases::progress( (int) $phase['id'], true ) : array(
-			'total'   => 0,
-			'done'    => 0,
-			'percent' => 0,
-		);
+		$end = gmdate( 'Y-m-t', strtotime( $period . '-01' ) );
+		$previous = gmdate( 'Y-m', strtotime( $period . '-01 -1 month' ) );
+		$project = null;
+		$phase = null;
+		$tasks = array();
+		$done = 0;
+		foreach ( Projects::for_client( $client_id ) as $candidate ) {
+			if ( ! empty( $candidate['start_date'] ) && $candidate['start_date'] > $end ) {
+				continue;
+			}
+			foreach ( Tasks::for_project( $candidate['id'], true ) as $task ) {
+				$completed = substr( (string) $task['completed_at'], 0, 10 );
+				if ( $period !== substr( (string) $task['due_date'], 0, 7 ) && $period !== substr( $completed, 0, 7 ) && ( ! empty( $task['due_date'] ) || $period !== substr( (string) $task['created_at'], 0, 7 ) ) ) {
+					continue;
+				}
+				if ( $completed && $completed <= $end && 'done' === $task['status'] ) {
+					++$done;
+				} elseif ( $period < Helpers::current_period() ) {
+					$task['status'] = 'planned';
+				}
+				$tasks[] = $task;
+			}
+		}
+		$total = count( $tasks );
+		$progress = array( 'total' => $total, 'done' => $done, 'percent' => $total ? round( 100 * $done / $total ) : 0 );
 
 		$lanes = Tasks::by_lane( $tasks );
 
@@ -286,8 +306,10 @@ final class Data {
 		foreach ( Kpis::for_client( $client_id, true ) as $kpi ) {
 			$summary   = Kpis::summary( $kpi );
 			$readings  = array();
+			$monthly = array();
 			foreach ( $summary['readings'] as $reading ) {
 				if ( $reading['recorded_on'] <= gmdate( 'Y-m-t', strtotime( $period . '-01' ) ) ) {
+					$monthly[ substr( $reading['recorded_on'], 0, 7 ) ] = (float) $reading['value'];
 					$readings[] = array(
 						'date'  => $reading['recorded_on'],
 						'value' => (float) $reading['value'],
@@ -304,13 +326,18 @@ final class Data {
 				'target_value'   => null === $kpi['target_value'] ? null : (float) $kpi['target_value'],
 				'data_source'    => $kpi['data_source_label'],
 				'readings'       => $readings,
-				'latest'         => $summary['latest_value'],
-				'change'         => $summary['change'],
+				'latest' => $monthly[ $period ] ?? null,
+				'previous' => $monthly[ $previous ] ?? null,
+				'month_change' => isset( $monthly[ $period ], $monthly[ $previous ] ) ? Helpers::change_pct( $monthly[ $previous ], $monthly[ $period ] ) : null,
+				'change' => isset( $monthly[ $period ] ) ? Helpers::change_pct( $kpi['baseline_value'], $monthly[ $period ] ) : null,
 			);
 		}
 
 		$updates = array();
-		foreach ( Updates::for_client( $client_id, true, 50 ) as $update ) {
+		foreach ( Updates::for_client( $client_id, true, 0 ) as $update ) {
+			if ( 'internal_note' === $update['type'] || substr( $update['created_at'], 0, 7 ) !== $period ) {
+				continue;
+			}
 			$updates[] = array(
 				'type'    => $update['type'],
 				'title'   => $update['title'],
@@ -324,6 +351,9 @@ final class Data {
 		$budget = Budgets::totals( $client_id, $period );
 		$events = array();
 		foreach ( Events::for_client( $client_id, true ) as $event ) {
+			if ( substr( $event['event_date'], 0, 7 ) !== $period ) {
+				continue;
+			}
 			$events[] = array(
 				'date'  => $event['event_date'],
 				'label' => $event['label'],
@@ -340,7 +370,8 @@ final class Data {
 		}
 
 		return array(
-			'version'      => 1,
+			'version' => 2,
+			'metrics' => \Masar\Workspace::metrics( $client_id, $period ),
 			'period'       => $period,
 			'generated_at' => Helpers::now(),
 			'client'       => array(

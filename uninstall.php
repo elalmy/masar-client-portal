@@ -39,7 +39,7 @@ $masar_attachments = get_posts(
 		'post_status'    => 'any',
 		'posts_per_page' => -1,
 		'fields'         => 'ids',
-		'meta_key'       => '_masar_client_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key -- one time cleanup.
+		'meta_key'       => '_masar_client_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One-time cleanup of plugin-owned media across all clients.
 	)
 );
 foreach ( $masar_attachments as $masar_attachment_id ) {
@@ -79,14 +79,15 @@ $masar_tables = array(
 );
 
 foreach ( $masar_tables as $masar_table ) {
-	$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'masar_' . $masar_table ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.NotPrepared
+	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'masar_' . $masar_table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall removes the whole table.
 }
 
 // 4. Options and transients. Every option the plugin owns starts with masar_.
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 $wpdb->query(
 	$wpdb->prepare(
-		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+		'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s',
+		$wpdb->options,
 		$wpdb->esc_like( 'masar_' ) . '%',
 		$wpdb->esc_like( '_transient_masar_' ) . '%',
 		$wpdb->esc_like( '_transient_timeout_masar_' ) . '%'

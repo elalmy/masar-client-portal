@@ -63,8 +63,9 @@ final class Kpis extends Model {
 		$data['direction']         = ! empty( $data['direction'] ) ? $data['direction'] : 'higher_better';
 		$data['data_source_label'] = ! empty( $data['data_source_label'] ) ? $data['data_source_label'] : 'manual';
 		if ( ! isset( $data['sort'] ) ) {
-			$table        = DB::table( 'kpis' );
-			$data['sort'] = (int) DB::get_var( "SELECT MAX(sort) FROM {$table} WHERE client_id = %d", array( (int) ( $data['client_id'] ?? 0 ) ) ) + 1;
+			global $wpdb;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+			$data['sort'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(sort) FROM %i WHERE client_id = %d', DB::table( 'kpis' ), (int) ( $data['client_id'] ?? 0 ) ) ) + 1;
 		}
 		return parent::create( $data, $source );
 	}
@@ -86,7 +87,14 @@ final class Kpis extends Model {
 	 * @return array
 	 */
 	public static function summary( array $kpi ) {
-		$latest  = self::latest_reading( (int) $kpi['id'] );
+		$readings = Kpi_Readings::for_kpi( (int) $kpi['id'] );
+		$latest = $readings ? end( $readings ) : null;
+		$months = array();
+		foreach ( $readings as $reading ) {
+			$months[ substr( $reading['recorded_on'], 0, 7 ) ] = (float) $reading['value'];
+		}
+		$month = Helpers::current_period();
+		$previous = gmdate( 'Y-m', strtotime( $month . '-01 -1 month' ) );
 		$current = $latest ? (float) $latest['value'] : null;
 		$change  = Helpers::change_pct( $kpi['baseline_value'], $current );
 
@@ -96,7 +104,8 @@ final class Kpis extends Model {
 			'latest_value' => $current,
 			'change'       => $change,
 			'trend'        => Helpers::trend( $change, $kpi['direction'] ),
-			'readings'     => Kpi_Readings::for_kpi( (int) $kpi['id'] ),
+			'readings' => $readings,
+			'monthly' => isset( $months[ $previous ], $months[ $month ] ) ? Helpers::change_pct( $months[ $previous ], $months[ $month ] ) : null,
 		);
 	}
 

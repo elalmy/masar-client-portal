@@ -25,8 +25,10 @@ final class Client_Screen {
 	 * @return array
 	 */
 	public static function tabs() {
-		return array(
+		$tabs = array(
 			'overview' => array( __( 'Overview', 'masar-client-portal' ), array( __CLASS__, 'tab_overview' ) ),
+			'details'  => array( __( 'Client details', 'masar-client-portal' ), array( __CLASS__, 'tab_details' ) ),
+			'design'   => array( __( 'Portal appearance', 'masar-client-portal' ), array( __CLASS__, 'render_appearance' ) ),
 			'plan'     => array( __( 'Plan', 'masar-client-portal' ), array( 'Masar\Admin\Client_Plan', 'render' ) ),
 			'kpis'     => array( __( 'KPIs', 'masar-client-portal' ), array( 'Masar\Admin\Client_Kpis', 'render' ) ),
 			'events'   => array( __( 'Events', 'masar-client-portal' ), array( 'Masar\Admin\Client_Events', 'render' ) ),
@@ -38,6 +40,10 @@ final class Client_Screen {
 			'case'     => array( __( 'Case study', 'masar-client-portal' ), array( 'Masar\Admin\Client_Feedback', 'render_case' ) ),
 			'activity' => array( __( 'Activity', 'masar-client-portal' ), array( __CLASS__, 'tab_activity' ) ),
 		);
+		if ( Helpers::can_manage() ) {
+			$tabs['finance'] = array( __( 'Finances', 'masar-client-portal' ), array( 'Masar\Workspace', 'finance' ) );
+		}
+		return $tabs;
 	}
 
 	/**
@@ -64,6 +70,7 @@ final class Client_Screen {
 		}
 
 		echo '<div class="wrap masar-wrap">';
+		\Masar\Workspace::bar();
 		echo '<p class="masar-breadcrumb"><a href="' . esc_url( Helpers::admin_url( 'masar-clients' ) ) . '">&larr; ' . esc_html__( 'All clients', 'masar-client-portal' ) . '</a></p>';
 		echo '<h1 class="wp-heading-inline">' . esc_html( $client['name'] ) . '</h1>';
 		echo ' <span class="masar-health masar-health-' . esc_attr( $client['health'] ) . '">' . esc_html( Helpers::label( Helpers::health_levels(), $client['health'] ) ) . '</span>';
@@ -71,19 +78,35 @@ final class Client_Screen {
 			\Masar\Portal\Assets::the_markup( ' ' . UI::badge( __( 'Archived', 'masar-client-portal' ) ) );
 		}
 
-		echo '<nav class="nav-tab-wrapper masar-tabs">';
-		foreach ( $tabs as $slug => $definition ) {
-			printf(
-				'<a class="nav-tab%1$s" href="%2$s">%3$s</a>',
-				$tab === $slug ? ' nav-tab-active' : '',
-				esc_url( Helpers::client_url( $client_id, $slug ) ),
-				esc_html( $definition[0] )
-			);
+		$groups = array(
+			array( 'overview', 'plan', 'updates', 'feedback' ),
+			array( 'kpis', 'events', 'budget', 'reports', 'case', 'finance' ),
+			array( 'links', 'design', 'details', 'activity' ),
+		);
+		$icons = array( 'dashboard', 'screenoptions', 'edit', 'format-chat', 'chart-line', 'calendar-alt', 'money-alt', 'media-document', 'portfolio', 'money-alt', 'admin-links', 'art', 'admin-users', 'backup' );
+		echo '<div class="masar-workspace"><nav class="masar-side">';
+		foreach ( $groups as $group ) {
+			echo '<div>';
+			foreach ( $group as $slug ) {
+				$icon = array_shift( $icons );
+				if ( ! isset( $tabs[ $slug ] ) ) {
+					continue;
+				}
+				printf(
+					'<a href="%1$s" aria-current="%2$s"><span class="dashicons dashicons-%3$s" aria-hidden="true"></span>%4$s</a>',
+					esc_url( Helpers::client_url( $client_id, $slug ) ),
+					$tab === $slug ? 'page' : 'false',
+					esc_attr( $icon ),
+					esc_html( $tabs[ $slug ][0] )
+				);
+			}
+			echo '</div>';
 		}
 		echo '</nav>';
 
 		echo '<div class="masar-tab-panel">';
 		call_user_func( $tabs[ $tab ][1], $client );
+		echo '</div>';
 		echo '</div>';
 		echo '</div>';
 	}
@@ -95,8 +118,25 @@ final class Client_Screen {
 	 * @return void
 	 */
 	public static function tab_overview( array $client ) {
-		$stats = Clients::stats( (int) $client['id'] );
-		$links = \Masar\Models\Access_Links::for_client( (int) $client['id'] );
+		$id = (int) $client['id'];
+		$plan = Clients::primary_project( $id );
+		$live = false;
+		foreach ( \Masar\Models\Access_Links::for_client( $id ) as $link ) {
+			if ( 'portal' === ( $link['kind'] ?? 'portal' ) && \Masar\Models\Access_Links::is_valid( $link ) ) {
+				$live = true;
+				break;
+			}
+		}
+		$steps = array(
+			'plan' => $plan ? __( 'Open plan', 'masar-client-portal' ) : __( 'Apply a template', 'masar-client-portal' ),
+			'design' => __( 'Portal appearance', 'masar-client-portal' ),
+			'links' => $live ? __( 'Access links', 'masar-client-portal' ) : __( 'Create link', 'masar-client-portal' ),
+		);
+		echo '<ol class="masar-steps">';
+		foreach ( $steps as $slug => $label ) {
+			echo '<li><a href="' . esc_url( Helpers::client_url( $id, $slug ) ) . '">' . esc_html( $label ) . '</a></li>';
+		}
+		echo '</ol>';
 		$state = Helpers::engagement( (int) $client['id'] );
 
 		echo '<div class="masar-panel masar-engagement">';
@@ -143,6 +183,12 @@ final class Client_Screen {
 		}
 		echo '</div>';
 
+	}
+
+	/** Client profile and team assignments. */
+	public static function tab_details( array $client ) {
+		$stats = Clients::stats( (int) $client['id'] );
+		$links = array_filter( \Masar\Models\Access_Links::for_client( (int) $client['id'] ), array( 'Masar\Models\Access_Links', 'is_valid' ) );
 		echo '<div class="masar-two-col">';
 		echo '<div class="masar-panel">';
 		echo '<h2>' . esc_html__( 'Client details', 'masar-client-portal' ) . '</h2>';
@@ -304,7 +350,6 @@ final class Client_Screen {
 		echo '</div>';
 		echo '</div>';
 
-		self::render_appearance( $client );
 	}
 
 	/**
@@ -314,6 +359,7 @@ final class Client_Screen {
 	 * @return void
 	 */
 	public static function render_appearance( array $client ) {
+		\Masar\Workspace::designer( $client );
 		$current = \Masar\Portal_Themes::for_client( $client );
 		$brand   = \Masar\Portal_Themes::brand( $client );
 		$checks  = \Masar\Portal_Themes::contrast_checks( $client );
@@ -321,7 +367,7 @@ final class Client_Screen {
 		$links   = \Masar\Models\Access_Links::for_client( (int) $client['id'] );
 		$preview = '';
 		foreach ( (array) $links as $link ) {
-			if ( \Masar\Models\Access_Links::is_valid( $link ) ) {
+			if ( 'portal' === ( $link['kind'] ?? 'portal' ) && \Masar\Models\Access_Links::is_valid( $link ) ) {
 				$preview = Helpers::portal_url( $link['token'] );
 				break;
 			}

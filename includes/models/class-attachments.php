@@ -62,9 +62,9 @@ final class Attachments extends Model {
 		global $wpdb;
 
 		$table = \Masar\DB::table( self::table_name() );
-		$since = gmdate( 'Y-m-d H:i:s', time() - (int) $seconds );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name built here, values prepared.
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE access_link_id = %d AND created_at >= %s", (int) $link_id, $since ) );
+		$since = wp_date( 'Y-m-d H:i:s', time() - (int) $seconds );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read of a plugin table, every value prepared.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE access_link_id = %d AND created_at >= %s", $table, (int) $link_id, $since ) );
 	}
 
 	/**

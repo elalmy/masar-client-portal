@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+( static function ( $data ) {
+
 $client = $data['client'];
 $link   = $data['link'];
 $lang   = ( 'en' === $client['portal_language'] ) ? 'en' : 'ar';
@@ -48,3 +50,5 @@ $dir    = 'ar' === $lang ? 'rtl' : 'ltr';
 </main>
 </body>
 </html>
+<?php
+} )( $data );
