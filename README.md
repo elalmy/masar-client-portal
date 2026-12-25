@@ -1,4 +1,4 @@
-<a href="https://ahmed-abdelhamed.com/masar-client-portal/"><img src=".wordpress-org/banner-1544x500.png" alt="Masar – Client Portal"></a>
+<a href="https://ahmed-abdelhamed.com/en/masar-client-portal/"><img src=".wordpress-org/banner-1544x500.png" alt="Masar – Client Portal"></a>
 
 # Masar – Client Portal
 
@@ -11,7 +11,7 @@
 
 Gives every client one private link that shows the plan, the work in progress, what is waiting on them, and their KPIs before and after.
 
-**[WordPress.org](https://wordpress.org/plugins/masar-client-portal/)** · **[Product page](https://ahmed-abdelhamed.com/masar-client-portal/)** · **[All my products](https://ahmed-abdelhamed.com/products/)** · **[About the author](https://ahmed-abdelhamed.com/about/)**
+**[WordPress.org](https://wordpress.org/plugins/masar-client-portal/)** · **[Product page](https://ahmed-abdelhamed.com/en/masar-client-portal/)** · **[All my products](https://ahmed-abdelhamed.com/en/products/)** · **[About the author](https://ahmed-abdelhamed.com/en/about/)**
 
 ## Why this plugin
 
@@ -83,9 +83,9 @@ Data stays in your WordPress database. The only external service is the Telegram
 
 ## Author
 
-Built by **[Ahmed Abdelhamed](https://ahmed-abdelhamed.com/about/)**, a media buyer and WordPress developer. This plugin is one of the [products and free tools](https://ahmed-abdelhamed.com/products/) I build from problems I meet in client work.
+Built by **[Ahmed Abdelhamed](https://ahmed-abdelhamed.com/en/about/)**, a media buyer and WordPress developer. This plugin is one of the [products and free tools](https://ahmed-abdelhamed.com/en/products/) I build from problems I meet in client work.
 
-Found a bug or have an idea? [Open an issue](https://github.com/elalmy/masar-client-portal/issues). For guides and details, see the [Masar – Client Portal page](https://ahmed-abdelhamed.com/masar-client-portal/).
+Found a bug or have an idea? [Open an issue](https://github.com/elalmy/masar-client-portal/issues). For guides and details, see the [Masar – Client Portal page](https://ahmed-abdelhamed.com/en/masar-client-portal/).
 
 ## License
 
